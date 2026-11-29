@@ -78,12 +78,12 @@ public final class ResourceHandlerUtil {
             int inserted = 0;
             int size = handler.size();
             for (int index = 0; index < size && inserted < amount; index++) {
-                if (!handler.getResource(index).isEmpty()) {
+                if (handler.canStackInto(index, resource)) {
                     inserted += handler.insert(index, resource, amount - inserted, tx);
                 }
             }
             for (int index = 0; index < size && inserted < amount; index++) {
-                if (handler.getResource(index).isEmpty()) {
+                if (!handler.isOccupied(index)) {
                     inserted += handler.insert(index, resource, amount - inserted, tx);
                 }
             }

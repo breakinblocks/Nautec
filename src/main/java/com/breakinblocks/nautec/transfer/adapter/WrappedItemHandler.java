@@ -39,6 +39,17 @@ public final class WrappedItemHandler implements ResourceHandler<ItemResource> {
     }
 
     @Override
+    public boolean isOccupied(int index) {
+        return handler.getStackInSlot(index).getCount() > journal.taken(index);
+    }
+
+    @Override
+    public boolean canStackInto(int index, ItemResource resource) {
+        ItemStack stack = handler.getStackInSlot(index);
+        return stack.getCount() > journal.taken(index) && resource.matches(stack);
+    }
+
+    @Override
     public long getAmountAsLong(int index) {
         return Math.max(0, handler.getStackInSlot(index).getCount() - journal.taken(index));
     }

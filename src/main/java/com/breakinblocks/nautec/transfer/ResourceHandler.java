@@ -23,6 +23,14 @@ public interface ResourceHandler<T extends Resource> {
 
     boolean isValid(int index, T resource);
 
+    default boolean isOccupied(int index) {
+        return !getResource(index).isEmpty();
+    }
+
+    default boolean canStackInto(int index, T resource) {
+        return isOccupied(index);
+    }
+
     int insert(int index, T resource, int amount, TransactionContext transaction);
 
     default int insert(T resource, int amount, TransactionContext transaction) {
