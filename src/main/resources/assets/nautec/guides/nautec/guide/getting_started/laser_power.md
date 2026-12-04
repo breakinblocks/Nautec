@@ -17,9 +17,9 @@ item_ids:
   The Aquatic Catalyst burns prismarine and fires it as a laser beam.
 </Column>
 
-NauTec machines run on laser power, measured in AP per tick (AP/t). A beam carries two values: its power, and its purity. Machines use the power to run, and recipes check the purity before they start.
+A beam's power, measured in AP per tick (AP/t), determines which machines it can run. Some recipes also check the beam's purity before they start.
 
-A beam only forms between two laser blocks. The sending block needs something on that side that accepts a beam (a machine, a relay, a junction, a lens), no more than 16 blocks away (`laserDistance` in `config/nautec-common.toml`), or 64 from a relay, with no solid block in between. Beams pass through water and through glass, so you can wall a beam in glass.
+Aim the emitter at a face that can receive a beam on a machine, relay, junction or lens. Most laser blocks can reach 16 blocks (`laserDistance` in `config/nautec-common.toml`). A relay can reach 64. Keep the path clear of solid blocks. Water and glass let the beam through, so you can enclose it in glass.
 
 ***
 
@@ -28,11 +28,11 @@ A beam only forms between two laser blocks. The sending block needs something on
   ### <Color id="aqua">Aquatic Catalyst</Color>
 </Row>
 
-Your first power source. It burns prismarine items one at a time and fires a beam out of one face.
+Load prismarine into the catalyst. It burns one item at a time and fires from a single face.
 
 <Recipe id="nautec:aquatic_catalyst"/>
 
-Load fuel by right-clicking the catalyst with a stack, or feed it from a hopper. Right-click it with an empty hand to take back the fuel it has not started on yet.
+Load fuel by right-clicking the catalyst with a stack, or feed it from a hopper. Right-click it with an empty hand to take back the fuel it hasn't started on yet.
 
 | Fuel | Purity | Power | Burn time |
 |---|---|---|---|
@@ -40,17 +40,17 @@ Load fuel by right-clicking the catalyst with a stack, or feed it from a hopper.
 | Prismarine Crystals | 0.8 | 6 AP/t | 30 s |
 | <ItemLink id="prismarine_crystal_shard"/> | 1.2 | 20 AP/t | 75 s |
 
-The face you are looking at when you place it is the pale intake, with eight sockets that fill as you load fuel. The beam leaves from the opposite face, the dark one with the cyan lens. Look down while placing it to fire downward, look up to fire upward. An <ItemLink id="aquarine_steel_wrench"/> rotates a placed catalyst.
+When you place the catalyst, the pale intake faces you. Its eight sockets fill as you load fuel. The cyan lens on the opposite, dark face fires the beam. Look down as you place it to fire downward, or up to fire upward. Use an <ItemLink id="aquarine_steel_wrench"/> to turn it after placement.
 
-The catalyst only burns while a receiver is on its emitter side. With nothing there it holds its fuel and waits, so a catalyst with no target wastes nothing. It moves straight from one fuel item to the next, so the beam stays on as long as the stack lasts. A stack of 64 shards runs for 32 minutes.
+Without a receiver in front of its lens, the catalyst waits without burning fuel. Once connected, it burns one item after another for a continuous beam. A stack of 64 Prismarine Shards lasts 32 minutes.
 
-A redstone signal pauses it. A paused catalyst sends no beam and keeps its fuel and the progress on the item it was burning, then carries on where it left off once the signal stops.
+Power the catalyst with a redstone signal to pause the beam. When the signal stops, it resumes with the same fuel and burn progress.
 
-<ItemLink id="budding_prismarine"/> touching the catalyst on any face except the lens face boosts it. Each block adds 25% to its power and 0.1 to its purity, up to a purity of 2.0 (`catalystBuddingOutputBonus`, `catalystBuddingPurityBonus` and `catalystBuddingMaxPurity`). A boosting Budding Prismarine grows nothing: the catalyst breaks any Prismarine Cluster on it every second, with no drop.
+Place <ItemLink id="budding_prismarine"/> against any face except the lens. Each block adds 25% power and 0.1 purity, up to a purity of 2.0 (`catalystBuddingOutputBonus`, `catalystBuddingPurityBonus` and `catalystBuddingMaxPurity`). While boosting the catalyst, the block can't grow harvestable Prismarine Clusters. The catalyst breaks them every second without dropping shards.
 
-The two small lamps near the lens end of each side show whether it has found a receiver. Green means a laser block within range takes the beam. Red means it has not: nothing is in line with the lens, a solid block is in the way, or the block in front does not take a beam from that side (a relay facing the wrong way is the usual cause). Shift-right-click the catalyst with an empty hand for a chat readout of its fuel, which way it fires, what the beam hits and how to fix it.
+Check the two small lamps near the lens on each side. Green means a receiver is taking the beam. For red, check the lens has a clear line to the receiver, that it's in range and that it accepts a beam on that face. A backward relay is easy to miss. Shift-right-click the catalyst empty-handed for a chat readout of its fuel, firing direction, target and any suggested fix.
 
-<Color id="gold">Tip</Color>: the beam burns anything standing in it, you included, and a stronger beam burns harder (see [Moving Laser Power](nautec:laser_chemistry/laser_manipulation.md)). Walk around running beams, or run them through glass.
+<Color id="gold">Tip</Color>: the beam burns anything standing in it, you included, and a stronger beam deals more damage. (see [Moving Laser Power](nautec:laser_chemistry/laser_manipulation.md)). Walk around running beams, or run them through glass.
 
 ***
 
@@ -59,7 +59,7 @@ The two small lamps near the lens end of each side show whether it has found a r
   ### <Color id="aqua">Advanced Aquatic Catalyst</Color>
 </Row>
 
-An Aquatic Catalyst with a gold-trimmed frame that burns eight fuel items at once. Each burn lasts as long as one item does in the Aquatic Catalyst, and the beam carries eight times the power, so a stack of shards gives 160 AP per tick instead of 20 and runs out eight times as fast. The energy from each item is the same; you get it all sooner.
+The gold-trimmed catalyst burns up to eight fuel items together. Eight Prismarine Crystal Shards give 160 AP per tick for the same burn time as one shard at 20 AP per tick. A full stack runs out eight times as fast, with the same total energy per shard.
 
 <Recipe id="nautec:advanced_aquatic_catalyst"/>
 
@@ -69,7 +69,7 @@ An Aquatic Catalyst with a gold-trimmed frame that burns eight fuel items at onc
 | Prismarine Crystals | 0.88 | 48 AP/t | 30 s |
 | <ItemLink id="prismarine_crystal_shard"/> | 1.32 | 160 AP/t | 75 s |
 
-Its beam is 10% purer than the same fuel in an Aquatic Catalyst, before any Budding Prismarine boost. With fewer than eight items loaded it burns what is there, at that many times the power. Everything else works like the Aquatic Catalyst: placement, lamps, redstone pausing, Budding Prismarine and the shift-right-click readout. `advancedCatalystFuelMultiplier` and `advancedCatalystPurityMultiplier` set the eight and the 10%.
+Its beam is 10% purer than the same fuel in a standard catalyst before any Budding Prismarine bonus. Load fewer than eight items and the power scales with the number burning. Placement, lamps, redstone, Budding Prismarine and the shift-right-click readout all work as on the standard catalyst. `advancedCatalystFuelMultiplier` controls the batch size and `advancedCatalystPurityMultiplier` controls the purity bonus.
 
 ***
 
@@ -86,11 +86,11 @@ Higher purity comes from a <ItemLink id="prismarine_crystal"/> (3.0 in the wild,
   ### <Color id="aqua">Prismarine Crystal</Color>
 </Row>
 
-A six block tall crystal found standing inside Crystal Geodes under the ocean floor (see [Structures](structures.md)). It turns any beam into a purity 3.0 beam. Wild crystals are rooted in place, but you can grow a movable crystal that rolls 3.00-6.00 purity on maturity: see [Crystal Cultivation](nautec:deep_engineering/crystal_cultivation.md). A [Bacterial Enrichment Catalyst](nautec:deep_engineering/bacterial_enrichment_catalyst.md) can then raise it up to 12.
+Look for these six-block-tall crystals in Crystal Geodes beneath the ocean floor (see [Structures](structures.md)). A wild crystal turns any incoming beam into a purity 3.0 beam, but you can't move it. With [Crystal Cultivation](nautec:deep_engineering/crystal_cultivation.md) you can grow a movable crystal with 3.00-6.00 purity at maturity. A [Bacterial Enrichment Catalyst](nautec:deep_engineering/bacterial_enrichment_catalyst.md) can raise that to 12.
 
-Fire a beam into the crystal from the side. Any of its six blocks takes a beam on any of its four sides, and beams from several sources add together. The top block then fires straight up and the bottom block fires straight down, both at the crystal's purity: 3.0 for natural crystals, or the fixed value rolled when a cultivated crystal matures. If only one of them reaches a receiver, that beam carries the full incoming power. If both do, the power is split evenly between them, so a crystal never puts out more AP than goes in. These two beams run until they reach a receiver or a solid block, so they work into an empty floor or ceiling as well.
+Fire a beam into any horizontal side of any of the six blocks. The crystal adds the power from all sources and sends beams straight up from the top and down from the base. Both use the crystal's purity, 3.0 for a wild crystal or the value a cultivated crystal rolled at maturity. If just one beam reaches a receiver, it carries all the incoming power. If both connect, each gets half. Even without a receiver, the beams extend to the floor or ceiling until a solid block stops them.
 
-The crystal stays where it generated, so build around it. An Aquarine Steel Pickaxe with its ability on chips [Prismarine Crystal Shards](nautec:laser_chemistry/crystal_shards.md) off it, but every hit has a chance to shatter the whole crystal.
+The crystal stays where it generated, so build around it or setup teleportation as needed. An Aquarine Steel Pickaxe with its ability on chips [Prismarine Crystal Shards](nautec:laser_chemistry/crystal_shards.md) off it, but every hit has a chance to shatter the whole crystal.
 
 ***
 
@@ -106,4 +106,4 @@ Wear a <ItemLink id="prism_monocle"/> to read the power and purity arriving at a
 
 ## <Color id="gold">Stronger Beams</Color>
 
-A machine's AP figure is the least it needs to run, not a cost. A stronger beam than that is never wasted: most machines run faster on it, by the square root of (beam ÷ what they need), so four times the power runs a machine twice as fast. [Stronger Beams](nautec:getting_started/stronger_beams.md) has the full rule and the list of machines.
+A machine's AP figure tells you the minimum beam power it needs to run. Most machines speed up by the square root of (beam ÷ minimum), so four times the required power gives twice the speed. [Stronger Beams](nautec:getting_started/stronger_beams.md) lists the machines and their exceptions.

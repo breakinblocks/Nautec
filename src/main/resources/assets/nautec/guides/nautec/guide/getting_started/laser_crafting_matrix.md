@@ -12,18 +12,18 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="laser_crafting_matrix" scale="2"/>
-  Runs laser transformations inside a machine, so they can be automated.
+  Feed transformation ingredients into the matrix through pipes.
 </Column>
 
-Every [Item Transformation](item_transformation.md) can also be done in the matrix, one craft at a time, with items and fluids going in and out through pipes instead of off the floor.
+The matrix runs any [Item Transformation](item_transformation.md) one craft at a time. Pipes can supply the items and fluids and carry off the results.
 
 ## <Color id="gold">Setting It Up</Color>
 
-The matrix only takes a laser from the **top**. Point a relay or catalyst down onto it. Beams arriving at the sides or bottom are ignored.
+Aim a relay or catalyst down at the **top** of the matrix. That's its only laser input.
 
-Each recipe needs a beam of at least its AP and at least its purity. While either is short, the matrix waits and keeps its progress. A stronger beam than the recipe needs runs it faster, the same as the other machines (see [Stronger Beams](stronger_beams.md)).
+If the beam falls below the recipe's AP or purity, the matrix pauses and keeps its progress. A beam above the minimum AP speeds up the craft (see [Stronger Beams](stronger_beams.md)).
 
-Right-click it with an empty hand to open it.
+Right-click the matrix with an empty hand to open its controls.
 
 * Three input slots on the left of the arrow and three output slots on the right.
 * Two input tanks on the far left and two output tanks on the far right, each holding 16,000 mB (configurable).
@@ -31,7 +31,7 @@ Right-click it with an empty hand to open it.
 * Right-click with a filled bucket to fill an input tank, or with an empty bucket to take fluid out, output tanks first.
 * Hoppers and pipes insert into the inputs and pull from the outputs. [Side Configuration](utilities.md) sets each face separately for items and fluids.
 
-The panel shows the AP and purity the current recipe needs, green when the beam meets them and red when it does not. Hover over the arrow for the exact numbers. Jade shows the same, plus what the recipe makes and why the matrix is waiting.
+Check the AP and purity on the panel. Green means the beam meets the requirement and red means it falls short. Hover over the arrow for exact values. Jade also shows the recipe's output and why a craft is waiting.
 
 The middle band spins and the lens pulses while it works.
 

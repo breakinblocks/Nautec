@@ -8,7 +8,7 @@ navigation:
 
 # <Color id="light_purple">Stronger Beams</Color>
 
-Every NauTec machine that needs a laser beam has a minimum: the AP per tick it must receive before it runs at all. A beam stronger than that minimum is never wasted. Most machines run faster on it, and the Deep Sea Drain pumps more.
+Each laser-powered machine needs a minimum number of AP per tick to start. Above that, most machines run faster. The Deep Sea Drain pumps more Salt Water.
 
 ***
 
@@ -16,7 +16,7 @@ Every NauTec machine that needs a laser beam has a minimum: the AP per tick it m
 
 **Speed = the square root of (beam ÷ what the machine needs).**
 
-Four times the power runs a machine twice as fast. Nine times runs it three times as fast. There is no upper limit, but each extra step costs more power than the last.
+Four times the required power gives twice the speed. At nine times the power, you get three times the speed. There's no upper limit by default, but each speed increase takes more power than the last.
 
 | Beam, as a multiple of what the machine needs | Speed |
 |---|---|
@@ -31,7 +31,7 @@ Four times the power runs a machine twice as fast. Nine times runs it three time
 
 A machine on a 40 AP beam that needs 10 AP runs at ×2. The same machine on 90 AP runs at ×3.
 
-Purity does not speed anything up. A machine that needs a minimum purity (the Advanced Bacterial Analyzer, the Colony Replicator and the Grafting Station) still stops below it, however much power arrives.
+Extra AP won't make up for low purity. The Advanced Bacterial Analyzer, Colony Replicator and Grafting Station all stop below their required purity. Extra purity doesn't increase speed.
 
 ***
 
@@ -54,17 +54,17 @@ Purity does not speed anything up. A machine that needs a minimum purity (the Ad
 | [Deep Sea Drain](nautec:laser_chemistry/drain.md) | more than 20 AP | Salt Water pumped each second, in direct proportion to the beam |
 | [Osmosis Filter](nautec:laser_chemistry/osmosis_filter.md) | none | water output doubles every 40 AP |
 
-**Stacking.** The Bio Reactors work out what they need from their colonies and upgrades first, and a stronger beam then speeds up on top of their Speed Upgrades. A reactor whose upgrades make it run ×1.5 and that gets four times the power it needs runs ×3. A stronger beam does not make a colony eat its nutrient any faster, so it is pure extra output. The Advanced Grafting Anchor works the same way: it raises the station's need to 500 AP and grafts faster, and a beam above 500 AP speeds it up again.
+**Stacking.** On a Bio Reactor, use the power requirement after counting its colonies and upgrades. If Speed Upgrades give ×1.5 and you supply four times the required power, the reactor runs at ×3. The colonies still consume nutrients at the same rate. An Advanced Grafting Anchor raises the station's requirement to 500 AP and speeds up each graft. Extra AP above 500 increases that speed again.
 
 **No speed-up.** The [Laser Purification Smelter](nautec:deep_engineering/laser_purification_smelter.md) runs at the speed of its conduit upgrade, however strong the beam. A purer beam lowers the AP it needs instead.
 
-**Already scaling.** The [Resonance Chamber](nautec:deep_engineering/resonance_chamber.md) charges by however much power it receives, and a [Crystal Cradle](nautec:deep_engineering/crystal_cultivation.md) grows by the total power it has taken in, so both already go faster on a stronger beam, in direct proportion.
+**Already scaling.** The [Resonance Chamber](nautec:deep_engineering/resonance_chamber.md) charges in direct proportion to incoming power. A [Crystal Cradle](nautec:deep_engineering/crystal_cultivation.md) grows according to the total power it's received, so doubling the beam doubles its growth rate.
 
 ***
 
 ## <Color id="gold">Seeing It</Color>
 
-Jade shows the speed on any of these machines, with the beam it is getting and what it needs, for example "Speed x2.00 on a 40 AP beam (needs 10)". A beam that is too weak shows in red. A <ItemLink id="prism_monocle"/> shows the power and purity arriving at any laser block.
+Jade shows each machine's speed, incoming power and required AP. For example, "Speed x2.00 on a 40 AP beam (needs 10)". Red means the beam is too weak. A <ItemLink id="prism_monocle"/> shows the incoming power and purity at any laser block.
 
 To get a stronger beam, merge several sources with a [Laser Junction](nautec:laser_chemistry/laser_manipulation.md), or feed a machine from a stronger generator such as an [Energy Converter](nautec:laser_chemistry/energy_converter.md).
 
