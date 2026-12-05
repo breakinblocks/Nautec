@@ -407,6 +407,27 @@ public final class ReviewRegressionTests {
             item.discard();
             helper.succeed();
         });
+        tests.put("magnets_skip_demagnetized_items", helper -> {
+            Player player = recipient(helper);
+            var left = NTAugmentSlots.LEFT_ARM.get();
+            var right = NTAugmentSlots.RIGHT_ARM.get();
+            AugmentHelper.createAugment(NTAugments.MAGNET_AUGMENT.get(), player, left);
+            AugmentHelper.createAugment(NTAugments.ENDER_MAGNET_AUGMENT.get(), player, right);
+            var magnet = (ToggleableMagnetAugment) AugmentHelper.getAugmentBySlot(player, left);
+            var ender = (ToggleableMagnetAugment) AugmentHelper.getAugmentBySlot(player, right);
+            ItemEntity item = new ItemEntity(helper.getLevel(), player.getX() + 3, player.getY(), player.getZ(), Items.STONE.getDefaultInstance(), 0, 0, 0);
+            item.getPersistentData().putBoolean(ToggleableMagnetAugment.PREVENT_REMOTE_MOVEMENT, true);
+            helper.getLevel().addFreshEntity(item);
+            magnet.serverTick(null);
+            ender.serverTick(null);
+            helper.assertValueEqual(0.0, item.getDeltaMovement().x, "magnet leaves demagnetized items alone");
+            helper.assertTrue(item.isAlive() && item.getItem().getCount() == 1, "ender magnet leaves demagnetized items alone");
+            helper.assertFalse(player.getInventory().contains(Items.STONE.getDefaultInstance()), "demagnetized item stays out of the inventory");
+            item.getPersistentData().remove(ToggleableMagnetAugment.PREVENT_REMOTE_MOVEMENT);
+            ender.serverTick(null);
+            helper.assertFalse(item.isAlive(), "ender magnet collects the item once the coil releases it");
+            helper.succeed();
+        });
         tests.put("augmentation_screen_snapshot_round_trip", helper -> {
             var station = station(helper);
             var recipe = station.getRecipe().orElseThrow();

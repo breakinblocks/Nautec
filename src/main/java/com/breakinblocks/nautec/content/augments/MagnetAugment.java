@@ -19,7 +19,7 @@ public class MagnetAugment extends ToggleableMagnetAugment {
     @Override
     public void serverTick(PlayerTickEvent.Post event) {
         if (isPulling()) {
-            List<ItemEntity> nearbyItems = player.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(MAGNET_RADIUS));
+            List<ItemEntity> nearbyItems = player.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(MAGNET_RADIUS), ToggleableMagnetAugment::canAttract);
             for (ItemEntity itemEntity : nearbyItems) {
                 Vec3 pullVec = player.position().subtract(itemEntity.position()).normalize().scale(MAGNET_PULL_SPEED);
                 itemEntity.setPickUpDelay(0);

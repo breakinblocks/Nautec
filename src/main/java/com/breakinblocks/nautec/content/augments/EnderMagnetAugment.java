@@ -24,7 +24,7 @@ public class EnderMagnetAugment extends ToggleableMagnetAugment {
     @Override
     public void serverTick(PlayerTickEvent.Post event) {
         if (isPulling()) {
-            List<ItemEntity> nearbyItems = player.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(MAGNET_RADIUS));
+            List<ItemEntity> nearbyItems = player.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(MAGNET_RADIUS), ToggleableMagnetAugment::canAttract);
             for (ItemEntity itemEntity : nearbyItems) {
                 if (itemEntity.isRemoved()) {
                     continue;

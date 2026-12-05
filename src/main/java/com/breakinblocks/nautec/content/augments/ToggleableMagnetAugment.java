@@ -10,11 +10,14 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 
 public abstract class ToggleableMagnetAugment extends Augment {
+    public static final String PREVENT_REMOTE_MOVEMENT = "PreventRemoteMovement";
+
     private boolean enabled = true;
 
     protected ToggleableMagnetAugment(AugmentType<?> augmentType, AugmentSlot augmentSlot) {
@@ -27,6 +30,12 @@ public abstract class ToggleableMagnetAugment extends Augment {
 
     protected boolean isPulling() {
         return enabled && !player.isCrouching();
+    }
+
+    public static boolean canAttract(ItemEntity itemEntity) {
+        return itemEntity.isAlive()
+                && !itemEntity.getItem().isEmpty()
+                && !itemEntity.getPersistentData().contains(PREVENT_REMOTE_MOVEMENT);
     }
 
     @Override
