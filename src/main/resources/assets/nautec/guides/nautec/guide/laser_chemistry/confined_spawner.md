@@ -15,26 +15,26 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="spawner_confinement_matrix" scale="2"/>
-  Turns a mob spawner into a machine that makes the mob's drops straight into its own storage, without spawning a single mob.
+  Collect a spawner's drops and experience without releasing mobs into the room.
 </Column>
 
 ## <Color id="gold">Confining a Spawner</Color>
 
-Use a Spawner Confinement Matrix on a spawner. The cage gains a band of glowing runes and a metal frame, and becomes a Confined Spawner. It keeps everything about the original spawner: the mob, how many it spawns at once, how often, and any upgrades. Spawners improved with Apothic Spawners keep their spawn count and delay and run faster for them.
+Use a Spawner Confinement Matrix on a spawner. A metal frame and glowing runes appear around the cage. It keeps its mob, spawn count, delay, and upgrades. If you've improved the count or delay with Apothic Spawners, the Confined Spawner benefits from those changes too.
 
-Sneak and use the Confined Spawner with an empty hand, or with a Matrix, to release it. The cage returns to an ordinary spawner with its current mob and upgrades, and the Matrix returns to your inventory. It only releases once the storage and the experience tank are both empty; until then a message says to empty them first.
+To recover an ordinary spawner, empty its item storage and experience tank, then sneak and use the cage empty-handed or with a Matrix. If either still holds anything, a message will tell you to empty it first. The cage will keep its current mob and upgrades, and you'll get the Matrix back.
 
-Breaking a Confined Spawner with a pickaxe drops the Confined Spawner itself, with or without Silk Touch. It keeps the mob, the spawner's settings and upgrades, and the filter, so you can move it and place it back exactly as it was. The stored drops and experience go with it too, so nothing spills on the ground. To get a plain spawner back instead, empty it and release it.
+To move the Confined Spawner intact, mine it with a pickaxe. Silk Touch is optional. The dropped block keeps its mob, settings, upgrades, filter, stored drops, and experience.
 
 ## <Color id="gold">Changing the Mob</Color>
 
-Make a <ItemLink id="mob_sampler"/> in the Mixer with one Glass Vial, two Aquarine Copper Ingots, a diamond and 250 mB of Electrolyte Algae Serum. Each recipe makes one sampler.
+Make a <ItemLink id="mob_sampler"/> in the Mixer with one Glass Vial, two Aquarine Copper Ingots, a diamond, and 250 mB of Electrolyte Algae Serum. You'll get one sampler per craft.
 
-Use the sampler on a living mob to collect a <ItemLink id="mob_sample"/>. The creature stays alive and in place. The sampler is consumed, and the sample's tooltip names the mob it came from. Creatures added by other mods work too.
+Use the sampler on a living mob to get a <ItemLink id="mob_sample"/>. The sampler is spent, but the mob stays alive and in place. Read the sample's tooltip for the mob's name. Creatures from other mods work too.
 
-Use the sample on a Confined Spawner to change its mob. The sample is consumed. Spawn count, delay, upgrades, filters, stored drops and experience are kept; progress toward the next cycle starts over. Breaking and replacing the spawner keeps the new mob, as does releasing it back into an ordinary spawner. Samples cannot be applied directly to ordinary spawners.
+Use the sample on a Confined Spawner to set its mob. This consumes the sample and restarts the current cycle. You'll keep the spawner's settings, upgrades, filters, drops, and experience. The new mob stays with the cage if you move it or release the spawner. An ordinary spawner can't take a sample directly.
 
-Players, dead creatures and entities marked with the `c:capturing_not_supported` entity type tag cannot be sampled. The tag is checked again when applying a sample, so packs can also block samples that were collected before their rules changed.
+You can't sample players, dead creatures, or mobs your pack excludes from capture. If your pack no longer allows a mob, the spawner won't accept an old sample of it either.
 
 <RecipeFor id="mob_sampler"/>
 
@@ -42,37 +42,37 @@ Players, dead creatures and entities marked with the `c:capturing_not_supported`
 
 Guardians are a useful first target for sampling. A Guardian Confined Spawner supplies renewable Prismarine Shards and Prismarine Crystals for [Aquatic Catalyst fuel](nautec:getting_started/laser_power.md) and NauTec crafting, including Aquarine Copper Compound.
 
-It also has a chance to produce <ItemLink id="ancient_valve"/>, <ItemLink id="burnt_coil"/> and <ItemLink id="guardian_eye"/>. This gives you an automated supply of salvage parts and Guardian Eyes for augments and Impulse Laser Modules. See [Salvage](nautec:getting_started/salvage.md) for the extra mob drops and [Crates and Etching](nautec:getting_started/etching.md) for cleaning salvage parts.
+Other possible drops are an <ItemLink id="ancient_valve"/>, a <ItemLink id="burnt_coil"/>, and a <ItemLink id="guardian_eye"/>. Save the salvage for crafting and the eyes for augments or Impulse Laser Modules. [Salvage](nautec:getting_started/salvage.md) lists the extra mob drops, and [Crates and Etching](nautec:getting_started/etching.md) explains how to clean the parts.
 
 ## <Color id="gold">Power</Color>
 
 Aim a laser beam into any face. The spawner holds up to 500 AP and spends 50 AP each tick while it runs, so a beam of 50 AP or more keeps it running nonstop. A weaker beam still works, in bursts, as the buffer refills. See [Laser Power](nautec:getting_started/laser_power.md) for ways to supply it.
 
-It runs whenever it has power and a free storage slot, with no player needed nearby and no light or space rules. The runes brighten and the mob inside spins faster while it is working.
+It runs whenever it has power and a free storage slot, with no player needed nearby and no light or space rules. The runes brighten and the mob inside spins faster while it's working.
 
 ## <Color id="gold">Drops</Color>
 
-Each cycle takes as long as the spawner's own spawn delay. At the end of it, the spawner rolls the mob's loot once for every mob it would have spawned, counted as a player kill, so drops that need a player kill are included. The results go into 54 slots of storage, the same as a double chest.
+After the usual spawn delay, the spawner rolls loot once for each mob in its spawn count. Each roll counts as a player kill, including drops that require one. Its storage holds as much as a double chest.
 
-When every slot is taken, the spawner pauses and keeps its buffer full until a slot opens up. Any part of a roll that does not fit is lost.
+When every slot is taken, the spawner pauses and keeps its buffer full until a slot opens up. Any part of a roll that doesn't fit is lost.
 
 Hoppers and pipes pull drops out, from any face by default ([Side Configuration](nautec:getting_started/utilities.md)). Only the spawner puts items in.
 
 ## <Color id="gold">Experience</Color>
 
-The spawner also keeps the experience its mobs would drop, as liquid experience in a tank of 16,000 mB. Each experience point becomes 20 mB, the rate most mods use for liquid experience. Once the tank is full, new experience is lost; the spawner keeps running.
+Each experience point becomes 20 mB of liquid experience, the conversion most mods use. The tank holds 16,000 mB. When it's full, the spawner keeps producing drops and loses any new experience.
 
-By default the liquid is Experience Algae, a glowing green fluid. If your pack has another mod's liquid experience, list its fluid id first in `confinedSpawnerXpFluids` in `config/nautec-common.toml` and the spawner makes that instead. Experience Algae is in the `c:experience` fluid tag, so mods that accept liquid experience by tag take it too.
+You'll usually get Experience Algae, a glowing green fluid that works with machines that accept the common liquid experience tag. Some packs use another mod's liquid experience instead.
 
-Pipe the experience out of any face (fluids follow [Side Configuration](nautec:getting_started/utilities.md) separately from items), or right-click the spawner with an empty bucket. Pipes can only drain the tank. The third bar on the screen's left tab shows how full it is. Breaking the spawner keeps the experience in the dropped item.
+Use a pipe on any face to drain liquid experience, or right-click the spawner with an empty bucket. Fluids follow [Side Configuration](nautec:getting_started/utilities.md) separately from items, and the tank only supports extraction. The third bar on the left tab shows the amount stored. If you break the spawner, the experience stays in the dropped block.
 
 ## <Color id="gold">The Screen</Color>
 
-Right-click the spawner to see its storage and take items out. The tab on the left has three bars: stored AP, the progress of the current cycle, and liquid experience. Hover over a bar for its numbers. The status beside the title says why it is stopped when it is not running.
+Right-click to collect drops and check the three bars on the left tab. They show stored AP, cycle progress, and liquid experience. Hover for exact numbers. If the spawner stops, look beside the title for the reason.
 
 ## <Color id="gold">Filtering Drops</Color>
 
-The funnel button beside the title opens the filter panel, with 18 filter slots.
+Click the funnel beside the title to open the filter panel.
 
 * Click a slot while holding an item to filter that item. You can also drag an item in from JEI.
 * Right-click a filled slot to step through the item's tags, then back to the exact item. A tag filter matches every item in that tag and shows a gold **#**.
@@ -87,7 +87,7 @@ Filtered drops are never made, so they never take up storage. A whitelist with n
 
 ## <Color id="gold">Jade</Color>
 
-Looking at a Confined Spawner with Jade shows its mob, whether it is running, its stored AP and what is in its storage.
+Looking at a Confined Spawner with Jade shows its mob, whether it's running, its stored AP, and what's in its storage.
 
 ***
 

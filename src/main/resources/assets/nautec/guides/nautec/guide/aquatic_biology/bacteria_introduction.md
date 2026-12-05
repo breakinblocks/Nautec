@@ -12,10 +12,10 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="petri_dish" scale="2"/>
-  Bacteria colonies turn laser power into a steady supply of items or into a beam of their own.
+  A bacterial colony can produce items in a powered reactor or fuel a laser beam of its own.
 </Column>
 
-Every colony belongs to a strain, has a size, and carries four stats that decide how fast it grows, how well it produces and how long it keeps working. You carry colonies around in Petri Dishes and move them between the biology machines.
+Carry each colony in a Petri Dish. Its strain determines what it can make, while its size and four stats affect growth, production, and working life.
 
 ***
 
@@ -23,11 +23,11 @@ Every colony belongs to a strain, has a size, and carries four stats that decide
 
 * [Graft](bacteria_grafting.md) a first colony into an empty Petri Dish with a Grafting Tool.
 * [Analyze](bacterial_analyzer.md) the dish to see its size and stats.
-* [Mutate](mutator.md) it into the strain you want. The strains you graft from stone, sand, podzol and netherrack only exist to be mutated.
-* [Incubate](incubator.md) it to grow it and to restore its Vitality.
-* Put it to work in the [Bio Reactor](bio_reactor.md) for items, with its nutrient in the reactor so it does not age, or burn it in the [Bacterial Fuel Cell](bacterial_fuel_cell.md) for a beam.
+* [Mutate](mutator.md) the colony into the strain you want. Colonies grafted from stone, sand, podzol, or netherrack need a mutation before they can produce anything.
+* [Incubate](incubator.md) the colony to grow it and restore its Vitality.
+* Feed it its nutrient in a powered [Bio Reactor](bio_reactor.md) to produce items without aging. To produce a beam instead, burn the colony in a [Bacterial Fuel Cell](bacterial_fuel_cell.md).
 
-[Bacteria Stats](bacteria_stats.md) explains what each number does. [Bacteria Progression](bacteria_progression.md) is the step by step route from a first colony to a full reactor, with the power each stage needs, and [Strain Tree](strain_tree.md) shows which mutations lead where.
+See [Bacteria Stats](bacteria_stats.md) for the four stats, [Bacteria Progression](bacteria_progression.md) for reactor setup and power, or [Strain Tree](strain_tree.md) for mutation paths.
 
 ***
 
@@ -35,28 +35,28 @@ Every colony belongs to a strain, has a size, and carries four stats that decide
 
 <RecipeFor id="petri_dish"/>
 
-A Petri Dish holds one colony and does not stack. An empty dish shows "Empty" as its bacteria name. An unanalyzed colony shows its strain and "???" for stats.
+Petri Dishes don't stack. Each holds one colony. An empty dish shows "Empty" as its bacteria name. A dish with an unanalyzed colony shows the strain and "???" for stats.
 
-A colony in a dish is on hold: it neither grows nor ages there.
+A colony in a dish keeps its size and age.
 
 ***
 
 ## <Color id="gold">Moving Colonies</Color>
 
-The Incubator, Mutator and Bio Reactor screens have bacteria slots. Pick up a Petri Dish so it sits on your cursor and click a bacteria slot with it:
+To move a colony in the Incubator, Mutator, or Bio Reactor, pick up the dish with your cursor and click a bacteria slot.
 
 * An empty dish takes the whole colony out of the slot.
 * A dish holding a colony puts it into the slot if the slot is empty.
-* A dish holding a colony of the same strain with exactly the same stats takes the slot's colony into the dish and merges the two there.
+* If the dish and slot hold colonies of the same strain with identical stats, the colony in the slot joins the one in the dish.
 
-Two colonies merge only when they are the same strain with exactly the same stats, which in practice means two halves of the same colony. The merged colony keeps the older of the two ages. A colony never grows past the size cap (40,000 by default, configurable), and anything over the cap stays where it was.
+Two halves of the same colony are the easiest to merge. The combined colony keeps the older age. Any bacteria above the size cap (40,000 by default) stay in the slot.
 
-The Bacterial Analyzer takes the dish itself in an item slot, and the Bacterial Fuel Cell is loaded by right-clicking it with the dish or by piping dishes into it. The Incubator, Mutator, Colony Replicator and both Bio Reactors also have a Dish Port: dishes holding a colony go in, and colonies and empty dishes come out of separate slots.
+Put the dish itself in the Bacterial Analyzer. To load a Bacterial Fuel Cell, right-click it with the dish or pipe the dish in. The Incubator, Mutator, Colony Replicator, and both Bio Reactors have a Dish Port. Send filled dishes to its input and collect colonies and empty dishes from separate outputs.
 
 ***
 
 ## <Color id="gold">JEI</Color>
 
-JEI has a category for each step: Bacteria Grafting (where to graft each strain), Bacteria Mutations (catalyst and chance), Strain Lineage (the fastest route to a strain from one you can graft), Bacteria Incubation (nutrient, growth range and consume chance), Colony Feeding (the nutrient that keeps each strain from aging in a reactor) and Bio Reactor (what each strain makes, its Strain Yield, its starting Production Rate range and how many items a minute a new colony makes). Look there for per-strain details.
+In JEI, Bacteria Grafting lists blocks and biomes, Bacteria Mutations lists catalysts and chances, and Strain Lineage shows the fastest route from a graftable strain. Check Bacteria Incubation for a strain's nutrient, growth range, and consume chance. Colony Feeding lists reactor food. Bio Reactor shows each strain's product, Strain Yield, starting Production Rate range, and a new colony's output per minute.
 
 Strains for other mods' metals and gems only appear when a mod in the pack adds that material.

@@ -17,7 +17,7 @@ item_ids:
   Three augments come from the creatures of the NauTec ocean biomes.
 </Column>
 
-These creatures always drop their part, and Looting can add one more. [Life in the Deep](nautec:getting_started/deep_life.md) covers where each one spawns. All three parts can also come out of lucky fishing zones (see [Fishing](nautec:getting_started/fishing.md)).
+Each creature always drops its augment part. [Life in the Deep](nautec:getting_started/deep_life.md) covers where each one spawns. All three parts can also come out of lucky fishing zones as well (see [Fishing](nautec:getting_started/fishing.md)).
 
 ***
 
@@ -28,7 +28,7 @@ These creatures always drop their part, and Looting can add one more. [Life in t
 
 Part: Abyssal Organ, one from each Abyssal Maw. The Maw hunts in the Abyssal Trench below Y 40.
 
-Slot: Eyes. Gives you night vision while you are at or below Y 45 (configurable, `abyssalEyesDepth`). Above that it does nothing, and the effect wears off within about ten seconds of rising past it.
+Slot: Eyes. You'll have night vision at or below Y 45. If you rise above that depth, the effect will wear off within about ten seconds.
 
 It shares the Eyes slot with the <ItemLink id="guardian_eye"/>.
 
@@ -41,9 +41,9 @@ It shares the Eyes slot with the <ItemLink id="guardian_eye"/>.
 
 Part: Luminous Membrane, one or two from each Lantern Jelly in the Bioluminescent Grove.
 
-Slot: Body. While you are in water, every living thing within 12 blocks of you glows, and the outline shows through blocks (configurable, `photophoreSkinRadius`). Out of the water it does nothing.
+Slot: Body. While you're in water, you can see the outlines of living things within 12 blocks, even through walls. The glow will stop when you leave the water.
 
-It takes the Body slot, the same one as flight and the Dolphin Fin.
+Choose between Photophore Skin, flight, and the Dolphin Fin for your Body slot.
 
 ***
 
@@ -54,4 +54,4 @@ It takes the Body slot, the same one as flight and the Dolphin Fin.
 
 Part: four Chitin Plates, one in each of the four extensions. Each Vent Crawler in the Hydrothermal Vents drops one to three. Every extension holding a plate needs its own Claw Robot Arm and its own 25 AP beam (see [Augmentation Station](augmentation_station.md)).
 
-Slot: Head or Body. Adds 4 armor and 50% knockback resistance, and fire burns you for half as long. Put it in the Head slot to keep the Body slot for something else. A second carapace in the other slot adds nothing.
+Slot: Head or Body. Adds 4 armor and 50% knockback resistance, and fire burns you for half as long. Put it in the Head slot to keep the Body slot for something else. A second carapace in the other slot doesn't stack.

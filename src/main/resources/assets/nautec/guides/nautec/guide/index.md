@@ -11,10 +11,10 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="aquatic_catalyst" scale="2"/>
-  An ocean tech mod that runs on laser beams.
+  Explore the ocean floor for the parts to build your first laser.
 </Column>
 
-NauTec machines run on laser power (AP) fired from one block into another. This guide covers making and routing beams, the machines that use them, breeding bacteria for resources, fitting augments to your body, and the Sea Scout submersible.
+Laser beams carry power (AP) between blocks. You can route them to machines, breed bacteria for resources, fit augments to your body or take a Sea Scout submersible out to sea.
 
 New to the mod? Read [Introduction](getting_started/introduction.md), then [Laser Power](getting_started/laser_power.md) to fire your first beam.
 

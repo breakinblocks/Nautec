@@ -9,7 +9,7 @@ navigation:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="prismarine_crystal" scale="2"/>
-  Where to start: the ocean biomes and creatures, structures and salvage, diving gear, fishing, and your first laser beam.
+  Find prismarine for your first laser beam, make diving gear, and explore the ocean biomes for creatures, salvage and fishing spots.
 </Column>
 
 ***

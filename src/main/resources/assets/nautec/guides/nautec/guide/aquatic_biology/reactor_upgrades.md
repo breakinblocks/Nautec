@@ -15,12 +15,12 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="reactor_speed_upgrade" scale="2"/>
-  Upgrades make a reactor produce more or eat less, in exchange for a higher power draw.
+  Trade extra beam power for more items or longer-lasting nutrients.
 </Column>
 
-The [Bio Reactor](bio_reactor.md) has 2 upgrade slots and the [Industrial Bio Reactor](industrial_bio_reactor.md) has 4. Each slot holds one upgrade, you can mix types freely, and two of the same type count twice. Upgrades affect every colony in the reactor. Hoppers and pipes can insert them too; they only ever go into upgrade slots.
+The [Bio Reactor](bio_reactor.md) has 2 upgrade slots, the [Industrial Bio Reactor](industrial_bio_reactor.md) 4. Fit one upgrade per slot in any combination. The bonuses apply to every colony and duplicates stack. Hoppers and pipes put upgrades only into these slots.
 
-Each upgrade's tooltip shows its effect and power multiplier with the current config values.
+Check an upgrade's tooltip for its effect and the power multiplier in your pack.
 
 ***
 
@@ -31,32 +31,32 @@ Each upgrade's tooltip shows its effect and power multiplier with the current co
   ### <Color id="aqua">Reactor Speed Upgrade</Color>
 </Row>
 
-Adds 50% production speed per upgrade: one gives 1.5 times the speed, two give 2 times, four give 3 times. Multiplies the power draw by 1.6.
+Each Speed Upgrade adds 50% of the reactor's base production speed and multiplies the power draw by 1.6. Two upgrades double the speed, and four triple it.
 
 <Row>
   <ItemImage id="reactor_yield_upgrade"/>
   ### <Color id="aqua">Reactor Yield Upgrade</Color>
 </Row>
 
-Adds one item to every completed cycle: one upgrade gives 2 items per cycle, two give 3, four give 5. Multiplies the power draw by 1.8. The colony's output slot needs room for the whole batch before a cycle can finish.
+Each upgrade adds one item per completed cycle. One upgrade gives 2 items, two give 3, and four give 5. Multiplies the power draw by 1.8. The colony's output slot needs room for the whole batch before a cycle can finish.
 
 <Row>
   <ItemImage id="reactor_efficiency_upgrade"/>
   ### <Color id="aqua">Reactor Efficiency Upgrade</Color>
 </Row>
 
-Each colony spends 25% less of its [nutrient buffer](colony_feeding.md) per tick for each upgrade, and the reductions multiply: one leaves 75%, two 56%, three 42%, four 32%. A nutrient worth 1,200 ticks then lasts 80 seconds of work with one upgrade, 107 with two and 190 with four. It never goes below the floor of 25% (configurable), which four upgrades at the default values do not reach. Multiplies the power draw by 1.2. It changes nothing about how fast items come out.
+Each Efficiency Upgrade cuts [nutrient buffer](colony_feeding.md) use by 25% of the remaining rate without slowing production. A nutrient that normally lasts a minute will last 80 seconds with one upgrade, 107 with two, or 190 with four. Each upgrade multiplies the required power by 1.2.
 
-Speed and Yield Upgrades both cut the nutrients spent per item, because nutrients are spent per tick of work, not per item. For output per AP, a Yield Upgrade (twice the items for 1.8 times the power) beats a Speed Upgrade (1.5 times the items for 1.6 times the power).
+Speed and Yield Upgrades also save nutrients per item. The reactor feeds by time worked, so faster production gets more items from the same food. One Yield Upgrade doubles output for 1.8 times the power. One Speed Upgrade gives 1.5 times the output for 1.6 times the power.
 
 <Row>
   <ItemImage id="reactor_fusion_upgrade"/>
   ### <Color id="aqua">Reactor Fusion Upgrade</Color>
 </Row>
 
-Made from one of each of the other three. It counts as one Speed, one Yield and one Efficiency Upgrade, all in a single slot, and stacks with them and with other Fusion Upgrades. Multiplies the power draw by 2.5, less than the 3.46 the three separate upgrades would cost together.
+Craft a Fusion Upgrade from one Speed, one Yield, and one Efficiency Upgrade. It gives all three effects in one slot and stacks with individual or Fusion Upgrades. Its power multiplier is 2.5, compared with 3.46 for the three separate upgrades.
 
-It is for a reactor whose slots are already full. Four Fusion Upgrades in an Industrial Bio Reactor give 3 times the speed, 5 items per cycle and 32% nutrient use, for about 39 times the base power.
+With all four slots filled by Fusion Upgrades, an Industrial Bio Reactor runs at 3 times base speed, yields 5 items per cycle, and uses 32% of the usual nutrient per tick. Allow about 39 times the base power.
 
 ***
 
@@ -71,16 +71,8 @@ A Bio Reactor with 3 colonies:
 | Upgrades | AP needed |
 |---|---|
 | none | 50 |
-| 1 Speed | 80 |
-| 2 Speed | 128 |
 | 1 Yield | 90 |
-| 2 Yield | 162 |
 | 1 Speed, 1 Yield | 144 |
-| 1 Yield, 1 Efficiency | 108 |
-| 2 Efficiency | 72 |
-| 1 Fusion | 125 |
-| 1 Fusion, 1 Yield | 225 |
-| 2 Fusion | 313 |
 
 An Industrial Bio Reactor with 9 colonies:
 
@@ -88,16 +80,7 @@ An Industrial Bio Reactor with 9 colonies:
 |---|---|
 | none | 550 |
 | 4 Efficiency | 1,141 |
-| 2 Yield, 2 Efficiency | 2,567 |
-| 4 Speed | 3,605 |
-| 2 Speed, 2 Yield | 4,562 |
-| 4 Yield | 5,774 |
-| 1 Fusion | 1,375 |
-| 2 Fusion | 3,438 |
-| 2 Fusion, 2 Yield | 11,138 |
 | 4 Fusion | 21,485 |
-
-Every bonus and multiplier on this page is configurable.
 
 ***
 
@@ -109,9 +92,9 @@ The ingredients are covered on the [Deep Materials](nautec:deep_engineering/mate
 
 ## <Color id="gold">Stronger Beams</Color>
 
-A stronger beam than a reactor needs speeds it up on top of its Speed Upgrades, and the two multiply. Every upgrade that raises the power draw also raises the beam a reactor needs before it speeds up, so the beam speed is always measured against the reactor as upgraded.
+Calculate the upgraded reactor's power requirement first. Beam speed increases only above that amount, and multiplies the speed bonus already supplied by upgrades.
 
-See [Stronger Beams](nautec:getting_started/stronger_beams.md) for the rule and every machine it applies to.
+See [Stronger Beams](nautec:getting_started/stronger_beams.md) for beam speed calculations.
 
 <RecipeFor id="reactor_speed_upgrade"/>
 

@@ -10,16 +10,16 @@ navigation:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="prismatic_battery" scale="2"/>
-  What the cell pays for.
+  The Sea Scout's power cell supplies the thrusters, life support, and modules.
 </Column>
 
-The Sea Scout runs everything from one cell of 1,000,000 power: thrust, the crew's air and every module.
+A full cell holds 1,000,000 power.
 
 ***
 
 ## <Color id="gold">Running Costs</Color>
 
-The hull only draws power while someone is aboard. An empty hull, parked or drifting, keeps its charge.
+An empty hull keeps its charge, whether it's parked or drifting.
 
 | While aboard | Power per tick |
 |---|---|
@@ -28,9 +28,9 @@ The hull only draws power while someone is aboard. An empty hull, parked or drif
 | Keeping the crew breathing | 2 more |
 | Flying, with a [Flight Module](flight_module.md) | 4 more |
 
-A crewed hull under way uses 9 per tick, so a full cell gives about an hour and a half of travel. Modules draw on the same cell and cost far more per use, so a busy dive empties it much sooner (see [Modules](submarine_modules.md)).
+With the thrusters and life support running, you'll use 9 power per tick. A full cell lasts about an hour and a half at that rate. Firing [modules](submarine_modules.md) draws from the same cell and can shorten your trip considerably.
 
-All of these are configurable. Pilots in creative mode use no power.
+Piloting in creative mode uses no power.
 
 ***
 
@@ -38,9 +38,7 @@ All of these are configurable. Pilots in creative mode use no power.
 
 While the cell has any charge, the hull is sealed and everyone aboard keeps a full air bar, however deep you go.
 
-When the cell hits zero the seal goes with it. The readout reads CHG, the thrusters stop, and your air starts draining like normal swimming. Surface or get to a [Sea Scout Dock](submarine_dock.md) before that happens, or wear a [Diving Suit](nautec:getting_started/diving_gear.md) as a backup.
-
-The hull itself cannot drown.
+If the cell runs out of power, the readout will show CHG, the thrusters will stop, and you'll start using air just as you would while swimming. Surface or reach a [Sea Scout Dock](submarine_dock.md) before that happens. A [Diving Suit](nautec:getting_started/diving_gear.md) gives you a backup.
 
 ***
 
@@ -48,8 +46,8 @@ The hull itself cannot drown.
 
 | Source | Rate | Empty to full |
 |---|---|---|
-| [Sea Scout Dock](submarine_dock.md) | 40 per tick | about 21 minutes |
+| [Sea Scout Dock](submarine_dock.md) | 40 per tick with a 20 AP beam | about 21 minutes at 20 AP |
 | <ItemLink id="charger"/> (hull as an item) | what the beam delivers, up to 128 per tick | about 6 and a half minutes at 128 AP, longer with a weaker beam |
 | [Solar Module](solar_module.md) | 2,000 every 5 seconds in daylight (about 20 per tick) | about 42 minutes |
 
-The dock is the practical way to refill a hull: park it, leave it, come back. A Charger needs the hull picked up first, and how fast it fills depends on the beam feeding it: a beam of 40 AP matches the dock, and anything stronger beats it. A Solar Module keeps working whether or not anyone is aboard, so a hull parked in open water during the day refills itself.
+Park the hull on the dock to charge it. To use a Charger, pick up the hull first. A 40 AP beam in the Charger matches a dock running on 20 AP. A stronger beam speeds up either machine. If you leave the hull in open water during the day, a Solar Module can recharge it with nobody aboard.

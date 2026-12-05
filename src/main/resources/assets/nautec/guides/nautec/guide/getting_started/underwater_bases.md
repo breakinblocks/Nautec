@@ -13,20 +13,20 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="pressure_hatch" scale="2"/>
-  Blocks for a dry, permanent base on the sea floor.
+  Use a Pressure Hatch to keep your base dry and an Oxygen Diffuser to breathe in the water outside.
 </Column>
 
-Clear the space first with a [Bubble Anchor](bubble_anchor.md), wall it in, and set the anchor to leave air when it ends. These blocks keep the room dry afterwards.
+Clear the site with a [Bubble Anchor](bubble_anchor.md) and wall it in. Set the anchor to leave air when the field ends.
 
 ***
 
 ## <Color id="gold">Pressure Hatch</Color>
 
-A steel door with a porthole, two blocks tall. Open and close it by hand or with redstone.
+Open the two-block-tall Pressure Hatch by hand or with a redstone signal.
 
-* The sea never comes through it, open or closed, so you can swim in through an open hatch and the room behind it stays dry.
-* Every time it closes it pumps out the water on both sides of it, as long as that water is a small pocket: the water you dragged in, a flooded doorway, a leak. Up to 64 blocks of connected water are cleared at once.
-* Water that is part of the sea, or a flooded room bigger than 64 blocks, is left alone, so closing a hatch never drains the ocean outside.
+* Even when the hatch is open, you can swim through it without flooding the room.
+* Close the hatch to drain a flooded doorway or a small leak. It can clear up to 64 connected water blocks on either side.
+* The hatch leaves the ocean and flooded rooms larger than 64 blocks alone.
 
 Placing a hatch in water clears the two blocks it fills, so you can fit one straight into a flooded doorway.
 
@@ -38,13 +38,11 @@ Placing a hatch in water clears the two blocks it fills, so you can fit one stra
 
 <ItemImage id="oxygen_diffuser" scale="2"/>
 
-Gives every player within 12 blocks Water Breathing and keeps their air full, so you can work in the open water around your base without a helmet.
+The diffuser gives you Water Breathing and keeps your air full while you're within 12 blocks. Anyone working outside the base can breathe there without a helmet.
 
-* It needs a laser beam of at least 10 AP into any face. Purity does not matter, so the weakest early beam runs it.
-* It refreshes the effect every second while the beam holds. Step out of range and the effect runs out a few seconds later.
+* Supply at least 10 AP to any face. Any beam purity works.
+* The diffuser refreshes Water Breathing every second. If you swim out of range, you'll have a few seconds before it wears off.
 * It can sit underwater. Bubbles stream from its top while it runs.
 * If the beam drops for a moment, it keeps going for two seconds before it stops.
-
-The range and the power are in `config/nautec-common.toml`.
 
 <RecipeFor id="oxygen_diffuser"/>

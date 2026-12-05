@@ -12,7 +12,7 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="booster_module" scale="2"/>
-  Ten seconds of extra thrust.
+  Use the Booster Module for a burst of speed on a crossing or during an escape.
 </Column>
 
 Firing the Booster Module gives the thrusters 45% more push for 10 seconds.
@@ -30,11 +30,9 @@ Firing the Booster Module gives the thrusters 45% more push for 10 seconds.
 
 Select it and fire it while the throttle is open. The boost adds to your thrust, so it stacks with holding sprint, and the hull leaves a bright trail from the stern while it runs. Its slot shows a bright strip until the boost ends.
 
-The boost ends after 10 seconds, and the module is ready again 3 seconds later. At 20,000 a use it is cheap enough to fire freely on long crossings or to get clear of something.
+The boost lasts 10 seconds. Wait another 3 seconds before firing it again. Allow 20,000 power per use on a long crossing.
 
 Run it alongside the [Stealth Module](stealth_module.md) and the two multiply, leaving you about 23% faster than normal instead of slower.
-
-All the figures are configurable.
 
 ***
 

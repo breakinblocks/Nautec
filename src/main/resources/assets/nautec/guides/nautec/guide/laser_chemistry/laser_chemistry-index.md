@@ -9,7 +9,7 @@ navigation:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="eas_vial" scale="2"/>
-  Moving laser power (AP) between blocks, charging items, and the machines and materials that run on beams.
+  Route laser power (AP), charge your tools, and use beams to make chemicals and machine parts.
 </Column>
 
 ***

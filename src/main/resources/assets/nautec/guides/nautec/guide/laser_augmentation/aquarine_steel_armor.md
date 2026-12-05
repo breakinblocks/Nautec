@@ -15,7 +15,7 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="aquarine_steel_chestplate" scale="2"/>
-  Aquarine Steel Armor runs on stored power and protects far better while charged.
+  Charge each piece of Aquarine Steel Armor for extra armor and toughness.
 </Column>
 
 Each piece stores up to 512 AP. The power bar on the item shows its charge, and the tooltip gives the exact amount.
@@ -24,9 +24,9 @@ Each piece stores up to 512 AP. The power bar on the item shows its charge, and 
 
 ## <Color id="gold">Protection</Color>
 
-Uncharged, the set gives 3 armor for the helmet, 8 for the chestplate, 6 for the leggings and 3 for the boots, plus 3 armor toughness and 10% knockback resistance per piece.
+Uncharged, the set gives 3 armor for the helmet, 8 for the chestplate, 6 for the leggings, and 3 for the boots, plus 3 armor toughness and 10% knockback resistance per piece.
 
-Each piece that holds power adds its own 10 armor and 5 armor toughness on top of that. Vanilla caps still apply (30 armor, 20 toughness), so a fully charged set sits at both caps. A piece that runs empty loses only its own bonus; the charged pieces keep theirs.
+Each piece with power adds 10 armor and 5 armor toughness. With all four pieces charged, you'll reach both vanilla caps (30 armor and 20 toughness). If one piece runs dry, the others will keep their bonuses.
 
 ***
 
@@ -34,7 +34,7 @@ Each piece that holds power adds its own 10 armor and 5 armor toughness on top o
 
 The armor never loses durability. Damage that would wear it down drains its power instead, so a heavy fight empties it faster. Unbreaking cuts the power drain by 10% per level.
 
-Charge it in a <ItemLink id="charger"/>. It does not need repairing.
+Recharge each piece in a <ItemLink id="charger"/>.
 
 ***
 
@@ -52,4 +52,4 @@ Charge it in a <ItemLink id="charger"/>. It does not need repairing.
 
 ## <Color id="gold">Matching Tools</Color>
 
-The Aquarine Steel sword, pickaxe, axe, shovel and hoe also run on stored power. They are covered on [Aquarine Steel Tools](nautec:laser_chemistry/tools.md).
+The Aquarine Steel pickaxe and sword also run on stored power. Look up the equipment recipes in JEI or see [Aquarine Steel Tools](nautec:laser_chemistry/tools.md) for their abilities.

@@ -23,23 +23,23 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="magnetic_coil_arm" scale="2"/>
-  Twelve augment parts are made at the crafting table instead of dropped by mobs.
+  Craft these parts at a crafting table. Look up an effect in JEI's Augmentation Effects category to find the part that grants it.
 </Column>
 
-Install each one at the [Augmentation Station](augmentation_station.md) like any other part.
+Install the finished parts at the [Augmentation Station](augmentation_station.md).
 
 ***
 
 ## <Color id="gold">Legs</Color>
 
-Four parts compete for the Left Leg and Right Leg slots.
+Each of these parts fits either leg. You can install two different ones.
 
 <Row>
   <ItemImage id="hydraulic_leg"/>
   ### <Color id="aqua">Hydraulic Leg</Color>
 </Row>
 
-Augment: Leap. Press Left Alt while standing on the ground to launch yourself in the direction you are looking. Look straight up for a vertical jump. It has a cooldown of just over a second.
+**Leap.** Stand on the ground, aim, and press Left Alt. You'll jump in the direction you're looking. Look straight up for a vertical jump. There's a cooldown of just over a second.
 
 <Recipe id="nautec:hydraulic_leg"/>
 
@@ -48,7 +48,7 @@ Augment: Leap. Press Left Alt while standing on the ground to launch yourself in
   ### <Color id="aqua">Servo Knee</Color>
 </Row>
 
-Augment: Step Up. You walk up full blocks without jumping.
+**Step Up** lets you walk up full blocks without jumping.
 
 <Recipe id="nautec:servo_knee"/>
 
@@ -57,7 +57,7 @@ Augment: Step Up. You walk up full blocks without jumping.
   ### <Color id="aqua">Shock Absorber</Color>
 </Row>
 
-Augment: Prevent Fall Damage. You take no fall damage from any height. It pairs well with the Hydraulic Leg.
+With **Prevent Fall Damage**, you can land safely from any height, including a jump with the Hydraulic Leg.
 
 <Recipe id="nautec:shock_absorber"/>
 
@@ -66,7 +66,7 @@ Augment: Prevent Fall Damage. You take no fall damage from any height. It pairs 
   ### <Color id="aqua">Tendon Weave</Color>
 </Row>
 
-Augment: Walking Speed. Raises your base walking speed to two and a half times normal.
+**Walking Speed** raises your base walking speed to 2.5 times normal.
 
 <Recipe id="nautec:tendon_weave"/>
 
@@ -74,14 +74,14 @@ Augment: Walking Speed. Raises your base walking speed to two and a half times n
 
 ## <Color id="gold">Utility Arms</Color>
 
-Six parts compete for the Left Arm and Right Arm slots. These three work on their own.
+You have room for two of the six arm parts, one on each side. These three work automatically.
 
 <Row>
   <ItemImage id="magnetic_coil_arm"/>
   ### <Color id="aqua">Magnetic Coil Arm</Color>
 </Row>
 
-Augment: Magnet. Pulls dropped items within 5 blocks toward you. Crouch to pause it, for example when you want to throw something away. To turn it off until you turn it back on, set a key for Toggle Magnet Augments in the Controls screen.
+**Magnet** pulls dropped items within 5 blocks toward you. Crouch to pause it when you're throwing something away. For a longer pause, bind Toggle Magnet Augments in Controls. Press the key again to turn it back on.
 
 <Recipe id="nautec:magnetic_coil_arm"/>
 
@@ -90,7 +90,7 @@ Augment: Magnet. Pulls dropped items within 5 blocks toward you. Crouch to pause
   ### <Color id="aqua">Ender Coil Arm</Color>
 </Row>
 
-Augment: Ender Magnet. Teleports dropped items within 5 blocks straight into your inventory. Items that do not fit stay where they are. Crouch to pause it, or use the Toggle Magnet Augments key to turn it off.
+**Ender Magnet** teleports dropped items within 5 blocks straight into your inventory. If an item won't fit, it'll stay on the ground. Crouch to pause the magnet, or turn it off with Toggle Magnet Augments.
 
 <Recipe id="nautec:ender_coil_arm"/>
 
@@ -99,7 +99,7 @@ Augment: Ender Magnet. Teleports dropped items within 5 blocks straight into you
   ### <Color id="aqua">Hydro Drill Arm</Color>
 </Row>
 
-Augment: Underwater Mining Speed. Removes the mining slowdown for having your head under water, the same as Aqua Affinity without the helmet. Mining while floating is still slow, so stand on the bottom.
+With **Underwater Mining Speed**, you can mine with your head underwater as if you had Aqua Affinity. You'll still mine slowly while floating, so stand on the bottom.
 
 <Recipe id="nautec:hydro_drill_arm"/>
 
@@ -107,14 +107,14 @@ Augment: Underwater Mining Speed. Removes the mining slowdown for having your he
 
 ## <Color id="gold">Throwing Arms</Color>
 
-These three fire on a key press, each with a one second cooldown. They use no ammunition, and what they throw cannot be picked up.
+Each of these three arms has its own key and a one-second cooldown. You don't need ammunition, and you can't pick up the projectiles.
 
 <Row>
   <ItemImage id="trident_launcher_arm"/>
   ### <Color id="aqua">Trident Launcher Arm</Color>
 </Row>
 
-Augment: Bouncing Trident, on Y. Throws a trident that ricochets once off the first block it hits and carries on. Hitting a mob ends the bounce.
+Press Y for **Bouncing Trident**. If the trident hits a block, it'll ricochet once. If it hits a mob first, it won't bounce.
 
 <Recipe id="nautec:trident_launcher_arm"/>
 
@@ -123,7 +123,7 @@ Augment: Bouncing Trident, on Y. Throws a trident that ricochets once off the fi
   ### <Color id="aqua">Volley Trident Arm</Color>
 </Row>
 
-Augment: Spreading Trident, on U. Throws a trident that splits into three when it hits a block, fanning out from the point of impact. Aim at the floor or a wall near a group of mobs.
+Press U for **Spreading Trident**. Aim at a floor or wall near a group of mobs. When the trident hits the block, three tridents will fan out from the impact.
 
 <Recipe id="nautec:volley_trident_arm"/>
 
@@ -132,7 +132,7 @@ Augment: Spreading Trident, on U. Throws a trident that splits into three when i
   ### <Color id="aqua">Syringe Robot Arm</Color>
 </Row>
 
-Augment: Random Potion Throwing, on G. Throws a splash potion chosen at random from Healing, Harming, Regeneration, Swiftness and Slowness. Two of the five hurt or slow whatever they hit, so do not throw it at your feet.
+Press G for **Random Potion Throwing**. You might throw Healing, but two of the five possible splash potions are Harming and Slowness. Aim away from your feet.
 
 <Recipe id="nautec:syringe_robot_arm"/>
 
@@ -145,7 +145,7 @@ Augment: Random Potion Throwing, on G. Throws a splash potion chosen at random f
   ### <Color id="aqua">Buoyancy Tank</Color>
 </Row>
 
-Augment: Creative Flight, in the Body slot. You can fly the way you do in creative mode: double-tap jump to take off, in water or out of it. It takes the Body slot, so it replaces a Dolphin Fin or Photophore Skin.
+Install **Creative Flight** in the Body slot. Double-tap jump to take off, in or out of water, just as you would in creative mode. The tank replaces a Dolphin Fin or Photophore Skin fitted in that slot.
 
 <Recipe id="nautec:buoyancy_tank"/>
 
@@ -154,6 +154,6 @@ Augment: Creative Flight, in the Body slot. You can fly the way you do in creati
   ### <Color id="aqua">Auxiliary Ventricle</Color>
 </Row>
 
-Augment: Bonus Hearts, in the Heart slot. Doubles your maximum health, from 10 hearts to 20. It shares the Heart slot with the <ItemLink id="eldritch_heart"/> augment, so you choose between more health and healing in water.
+**Bonus Hearts** doubles your maximum health from 10 hearts to 20. It shares the Heart slot with the <ItemLink id="eldritch_heart"/>, so you can choose between extra health and healing in water.
 
 <Recipe id="nautec:auxiliary_ventricle"/>

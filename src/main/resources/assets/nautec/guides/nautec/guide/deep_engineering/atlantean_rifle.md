@@ -12,16 +12,16 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="atlantean_rifle" scale="2"/>
-  A powered weapon that fires a continuous particle beam while you hold use.
+  Fire a continuous particle beam using the rifle's stored AP.
 </Column>
 
-Hold use to spin the rifle up for half a second, then it fires a beam at whatever you are aiming at. The beam hits every 2 ticks for as long as you hold, and gets stronger the longer you keep firing. It runs on stored AP and does nothing while empty.
+Charge the rifle, then hold use and aim. After half a second, the beam will start hitting every 2 ticks. Its damage increases as long as you hold use.
 
 ***
 
 ## <Color id="gold">Damage and Power</Color>
 
-Over the first 10 seconds of continuous fire, the damage and the power drain both climb from their starting values to their maximum. Letting go resets both.
+Damage and power drain rise together over the first 10 seconds of continuous fire. If you release the trigger, both will return to their starting values.
 
 | | At first | After 10 seconds |
 |---|---|---|
@@ -30,27 +30,25 @@ Over the first 10 seconds of continuous fire, the damage and the power drain bot
 | AP per hit | 125 | 625 |
 | AP per second | 1,250 | 6,250 |
 
-* Each hit ignores the target's damage cooldown, so every hit counts.
+* Each hit ignores the target's damage cooldown.
 * The beam reaches 128 blocks. It passes through water, stops at the first solid block, and hits the first creature in its line.
-* A full rifle lasts about 164 seconds (2 minutes 45) of continuous fire. Short bursts stay at the cheap end of the ramp and last longer overall.
-* If the rifle does not have enough AP for the first hit, it shows "The Atlantean Rifle has no charge" and does not fire. It stops firing when it runs out.
-
-Every value in this table, the spin-up time and the range are in `config/nautec-common.toml` (`rifleBaseDamage`, `rifleMaxDamage`, `rifleBaseDrain`, `rifleMaxDrain`, `rifleRampTicks`, `rifleChargeTicks`, `rifleRange`).
+* A full charge lasts about 164 seconds (roughly 2 minutes 45 seconds) of continuous fire. Short bursts consume less AP per hit, extending total firing time.
+* If there isn't enough AP for the first hit, you'll see "The Atlantean Rifle has no charge". If the rifle runs dry mid-shot, the beam will cut out.
 
 ***
 
 ## <Color id="gold">Charging</Color>
 
-The rifle holds 1,000,000 AP (`riflePowerCapacity`) and comes out of the crafting table empty. The bar under it shows its charge, and the tooltip shows the exact amount.
+A freshly crafted rifle is empty and holds up to 1,000,000 AP. Check the charge bar under the item or hover for the exact amount.
 
-* A <ItemLink id="charger"/> charges it with whatever power its beam delivers each tick, up to 20,000 AP per tick (`rifleMaxInput`). A stronger beam into the Charger fills it faster.
-* A <ItemLink id="prismatic_battery"/> worn in its Curios slot with its ability switched on feeds it from the battery's own store, up to 100 AP per tick.
+* Aim a beam at a <ItemLink id="charger"/> to recharge the rifle. A stronger beam will fill it faster, up to 20,000 AP/t.
+* A <ItemLink id="prismatic_battery"/> worn in its Curios slot with its ability switched on charges the rifle from the battery's own store at up to 100 AP per tick.
 
 ***
 
 ## <Color id="gold">Enchantments</Color>
 
-The rifle takes Infinity and curses, nothing else. Infinity halves the power drain, so a full rifle lasts about 324 seconds (5 and a half minutes) of continuous fire. Its enchantability is very low, so use a book on an anvil rather than an enchanting table.
+The rifle accepts Infinity and curses. Infinity halves the power drain, bringing continuous firing time to about 324 seconds (roughly 5 and a half minutes). With its low enchantability, it's easier to apply a book at an anvil.
 
 With Apotheosis installed, the rifle counts as a bow for affixes and gems, and the bow stats apply to the beam:
 
@@ -63,6 +61,6 @@ With Apotheosis installed, the rifle counts as a bow for affixes and gems, and t
 
 ## <Color id="gold">Getting One</Color>
 
-The recipe uses materials from the [Abyssal Pressure Forge](pressure_forge.md), so get one running first. See [Deep Materials](materials.md).
+Craft the rifle with materials from the [Abyssal Pressure Forge](pressure_forge.md). For their recipes, see [Deep Materials](materials.md).
 
 <Recipe id="nautec:atlantean_rifle"/>

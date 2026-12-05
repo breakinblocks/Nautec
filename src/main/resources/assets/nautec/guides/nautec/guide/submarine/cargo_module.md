@@ -15,7 +15,7 @@ item_ids:
   Gives the Sea Scout a hold to carry loot home in.
 </Column>
 
-One Cargo Hold Module gives the hull a 27 slot hold, the size of a chest. A second one makes it 54, the size of a double chest. A third adds nothing.
+One Cargo Hold Module gives the hull a 27 slot hold, the size of a chest. You can add a max of 2 cargo modules.
 
 ***
 
@@ -24,14 +24,14 @@ One Cargo Hold Module gives the hull a 27 slot hold, the size of a chest. A seco
 * While piloting, select the module on the bar and fire it (left-click or F). It costs no power and has no cooldown.
 * From outside, stand behind the hull and right-click it. Right-clicking from the front or the sides still climbs in.
 
-A Sea Scout cannot be stored in a hold, its own or another's.
+A Sea Scout can't be stored in a hold, its own or another's.
 
 ***
 
 ## <Color id="gold">Keeping the Cargo</Color>
 
-The cargo stays in the hull. Picking the hull up keeps it, and so does a hull that is wrecked and drops as an item, so placing it again gives you everything back.
+Cargo stays in the hull when you pick it up, even if it dropped as a wreck. Launch the hull again to get to your items.
 
-Taking a Cargo Hold Module out keeps the cargo too, but you cannot reach it until the module goes back in. With two modules, taking one out hides the second half of the hold until you fit it again.
+Removing a Cargo Hold Module hides its slots with the items still inside. Refit it to get them back. If you remove one of two modules, you can still reach the first half of the hold.
 
 <Recipe id="nautec:cargo_module"/>

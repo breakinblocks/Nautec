@@ -10,10 +10,10 @@ navigation:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="submarine" scale="2"/>
-  Damage, breaching and repair.
+  Check the Sea Scout's hull health and repair it before launching after a breach.
 </Column>
 
-The hull has its own health and armour, and while you are aboard it is what gets attacked, not you.
+While you're aboard, attackers hit the hull. Its own health and armor protect the crew.
 
 ***
 
@@ -22,30 +22,30 @@ The hull has its own health and armour, and while you are aboard it is what gets
 | | Default |
 |---|---|
 | Hull points | 80 (40 hearts) |
-| Armour | 20, the same as full diamond |
-| Armour toughness | 8, the same as full diamond |
+| Armor | 20, the same as full diamond |
+| Armor toughness | 8, the same as full diamond |
 
-All three are configurable. The [Armour Module](armor_module.md) raises toughness and stops knockback, and the [Shield Module](shield_module.md) spends power to absorb hits.
+Fit an [Armor Module](armor_module.md) to increase toughness and prevent knockback, or a [Shield Module](shield_module.md) to absorb hits using the hull's power.
 
-When you board, any creature within 32 blocks that was hunting you switches to the hull, and while you ride, anything that tries to target you targets the hull instead. The [Stealth Module](stealth_module.md) is the way to shake them.
+When you board, creatures hunting you within 32 blocks will switch to the hull. New attackers will target it too. Fire the [Stealth Module](stealth_module.md) to shake them.
 
-The hull takes no damage from drowning, freezing, suffocating in blocks, crowding or falling, and nobody aboard can damage it. Potions and healing have no effect on it.
+The hull takes no damage from drowning, freezing, suffocating in blocks, crowding, or falling, and nobody aboard can damage it. Potions and healing have no effect on it.
 
 ***
 
 ## <Color id="gold">Self Repair</Color>
 
-The hull restores 1% of its points every 10 seconds, whether or not anyone is aboard, so a scratched hull left alone for a while comes back to full. The interval and amount are configurable, and a pack can turn self repair off.
+By default, the hull recovers 1% of its health every 10 seconds, even while it's empty. You can leave a lightly damaged Sea Scout parked to let it recover.
 
-The HULL row of the readout shows where you stand (see [Piloting](submarine_controls.md)).
+Check the HULL row on the pilot's readout for the remaining hull percentage (see [Piloting](submarine_controls.md)).
 
 ***
 
 ## <Color id="gold">Breaching</Color>
 
-When the hull runs out of points it throws the crew out unharmed and drops as an item with all its modules and charge. That item is breached: using it gives "The hull is breached. Repair it on an anvil before launching", and its tooltip says the same.
+If the hull runs out of points, you and your passenger will land outside unharmed. Pick up the breached hull to recover its modules and stored charge. You'll need to repair it on an anvil before you can launch it again.
 
-<Color id="gold">Tip</Color>: the crew are dumped wherever the hull broke, often deep under water. Keep a [Diving Suit](nautec:getting_started/diving_gear.md) on if you are pushing a damaged hull.
+<Color id="gold">Tip</Color>: Wear a [Diving Suit](nautec:getting_started/diving_gear.md) if you plan to keep piloting a damaged hull. If it breaks, you'll be in the water where it went down.
 
 ***
 
@@ -53,6 +53,6 @@ When the hull runs out of points it throws the crew out unharmed and drops as an
 
 <ItemImage id="deep_steel_plating" scale="1"/>
 
-Put the hull in the left slot of an anvil and <ItemLink id="deep_steel_plating"/> in the right. Each plating restores 20% of the hull and costs 2 levels, and the anvil uses only as many as the repair needs, so five take a breached hull back to full.
+Put the damaged hull in the left anvil slot and <ItemLink id="deep_steel_plating"/> in the right. Each plate repairs 20% of the hull for 2 levels. Five will restore a breached hull to full health. The anvil uses only as many as the hull needs.
 
-This works on any damaged hull item, not only a breached one. Deep Steel Plating is pressed in the [Abyssal Pressure Forge](nautec:deep_engineering/pressure_forge.md). The repair item and the amount per item are configurable, and a pack may have switched the repair item to diamonds.
+You can also use the anvil before a breach. Make Deep Steel Plating in the [Abyssal Pressure Forge](nautec:deep_engineering/pressure_forge.md).

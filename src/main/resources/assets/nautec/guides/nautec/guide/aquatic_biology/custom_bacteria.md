@@ -10,10 +10,10 @@ navigation:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="minecraft:command_block" scale="2"/>
-  An admin command makes a new bacteria strain for any item.
+  Generate a new bacterial strain for an item in your pack.
 </Column>
 
-This page is for server admins and pack makers. The commands need operator permission (level 2).
+You need level 2 operator permission to run these commands.
 
 ***
 
@@ -21,7 +21,7 @@ This page is for server admins and pack makers. The commands need operator permi
 
 `/nautec bacteria generate <name> <item> [rarity]`
 
-Creates a strain called `<name>` that produces `<item>`, together with an incubation recipe that uses the item itself as the nutrient, a colony feeding recipe with the same nutrient, and a mutation recipe that uses it as the catalyst. The rarity sets the starting stats, the incubation growth, the mutation chance and the [Strain Yield](production_rates.md), and picks the strain it mutates from:
+The new strain, `<name>`, produces `<item>`. The command creates recipes that use the item as its incubation nutrient, reactor food, and mutation catalyst. Rarity determines the parent strain, starting stats, incubation growth, mutation chance, and [Strain Yield](production_rates.md).
 
 | Rarity | Mutates from | Strain Yield |
 |---|---|---|
@@ -33,7 +33,7 @@ Creates a strain called `<name>` that produces `<item>`, together with an incuba
 
 `/nautec bacteria generate-tag <name> <item> <tag> [rarity]` does the same but uses a whole item tag as the nutrient.
 
-Add `preview` to the end of either command to print the files in chat, click to copy, without writing anything.
+Append `preview` to either command to see the files in chat before writing them. Click the text to copy it.
 
 ***
 
@@ -41,13 +41,13 @@ Add `preview` to the end of either command to print the files in chat, click to 
 
 `/nautec bacteria obtain <name> <block> <biometag> <chance>`
 
-Lets players graft the strain from `<block>` in any biome in `<biometag>`, with a chance from 0 to 1. Pick a block NauTec does not already graft from.
+Players can graft the strain from `<block>` in a biome matching `<biometag>`. Set the chance from 0 to 1 and choose a block NauTec doesn't already use for grafting.
 
 ***
 
 ## <Color id="gold">Managing Them</Color>
 
-* `/nautec bacteria list-generated` lists every generated strain, what it makes and which recipes it has.
+* `/nautec bacteria list-generated` lists every generated strain, what it makes, and which recipes it has.
 * `/nautec bacteria delete-generated <name>` removes a strain's files and its grafting entries.
 
-Everything goes in `config/nautec/generated_pack`, which every world in the instance shares. Run `/reload` to pick up new recipes and grafting sources. A new strain itself loads the next time you join a world.
+Generated strains are shared by every world in this instance. You'll find their files in `config/nautec/generated_pack`. Run `/reload` for new recipes and grafting sources. To load a new strain, leave the world and rejoin.

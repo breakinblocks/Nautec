@@ -16,7 +16,7 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="chiseled_dark_prismarine" scale="2"/>
-  Prismarine building blocks, some of which NauTec machines are built from.
+  Use prismarine to build machines, frame a Bio Reactor, or decorate an underwater base.
 </Column>
 
 ***
@@ -26,7 +26,7 @@ item_ids:
   ### <Color id="aqua">Polished Prismarine</Color>
 </Row>
 
-The main NauTec building block. Beyond building, it goes into the Aquatic Catalyst, relays, most early machines and the Augmentation Station and Bio Reactor multiblocks.
+Polished Prismarine goes into an Aquatic Catalyst and forms part of the Augmentation Station and Bio Reactor structures. Its Uses in JEI show the crafting recipes.
 
 <Recipe id="nautec:polished_prismarine"/>
 
@@ -37,7 +37,7 @@ The main NauTec building block. Beyond building, it goes into the Aquatic Cataly
   ### <Color id="aqua">Chiseled Dark Prismarine</Color>
 </Row>
 
-A decorative dark prismarine block, one of the blocks the Ocean Ruins arches are built from.
+Look for this decorative dark prismarine in the arches at Ocean Ruins.
 
 <Recipe id="nautec:chiseled_dark_prismarine"/>
 
@@ -48,7 +48,7 @@ A decorative dark prismarine block, one of the blocks the Ocean Ruins arches are
   ### <Color id="aqua">Dark Prismarine Pillar</Color>
 </Row>
 
-A pillar that faces the way you place it, like a log. The [Bio Reactor](nautec:aquatic_biology/bio_reactor.md) uses it in its frame.
+Place the pillar like a log to set its direction. The [Bio Reactor](nautec:aquatic_biology/bio_reactor.md) uses it in its frame.
 
 <Recipe id="nautec:dark_prismarine_pillar"/>
 
@@ -59,9 +59,9 @@ A pillar that faces the way you place it, like a log. The [Bio Reactor](nautec:a
   ### <Color id="aqua">Decorative Prismarine Crystal</Color>
 </Row>
 
-A six block tall crystal that glows as brightly as a Sea Lantern. It is purely decorative.
+A six block tall crystal that glows as brightly as a Sea Lantern. It's purely decorative.
 
-It builds upward from the block you place it in and fills the five blocks above, so it only places where all six blocks are clear. Break any part of it to pick it up: the whole crystal comes down and drops as one item.
+Leave all six spaces clear, from the placement block to the fifth block above it. You can break any part of the crystal to collect the whole crystal as an item.
 
 <Recipe id="nautec:decorative_prismarine_crystal"/>
 

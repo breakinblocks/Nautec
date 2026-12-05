@@ -12,10 +12,10 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="nautechnical_distributor" scale="2"/>
-  Collects outputs from machines all over your base and keeps them supplied, with no pipes.
+  The Distributor collects machine outputs and supplies the items and fluids each machine requests.
 </Column>
 
-The Distributor links to blocks up to 256 blocks away in the same dimension. Every few ticks it collects their outputs and puts them into the chests and tanks next to it, and keeps their inputs stocked with what they ask for. It moves as much as fits each time, with no rate limit. It works with items and fluids, and with machines from any mod.
+Link the Distributor to machines in the same dimension, up to 256 blocks away. Every few ticks it takes their outputs to adjacent chests and tanks and restocks their inputs on request. It can move as many items or as much fluid as will fit in one transfer. Machines from other mods work too.
 
 ***
 
@@ -23,44 +23,40 @@ The Distributor links to blocks up to 256 blocks away in the same dimension. Eve
 
 1. Sneak and right-click the Distributor with an empty hand.
 2. Sneak and right-click each block you want to link, also with an empty hand. The face you click is the face the Distributor uses, just like the side a pipe connects to.
-3. Sneak and right-click the Distributor again when you are done.
+3. Sneak and right-click the Distributor again when you're done.
 
-Sneak and right-clicking a linked block again unlinks it. Linking ends by itself after a minute with no new link. You can also unlink blocks from the Distributor's screen. One Distributor holds up to 64 links.
+To remove a link, sneak and right-click the linked block again or remove it from the Distributor's screen. Linking mode ends after a minute without a new link. A Distributor can keep up to 64 links.
 
-For machines from other mods the face matters: pick the face that gives out results, such as the bottom of a furnace. NauTec machines follow their [Side Configuration](utilities.md), so only their outputs are ever collected.
+For machines from other mods the face matters so pick the face that outputs the results, such as the bottom of a furnace. NauTec machines follow their [Side Configuration](utilities.md), so only their outputs are ever collected.
 
 ***
 
 ## <Color id="gold">Collecting Outputs</Color>
 
-The Distributor takes everything it can pull through each link's face and puts it into the inventories and tanks on its own six sides. It only takes what it can place, so a full chest makes it wait instead of losing anything. Linked blocks are never treated as one of its neighbours.
+Each link collects from the face you clicked and delivers to inventories or tanks on the Distributor's six sides. If there's no room, the output stays in the machine. The Distributor skips linked blocks when checking adjacent storage.
 
 ***
 
 ## <Color id="gold">Supplying Inputs</Color>
 
-There are two ways to ask for inputs.
+There are two ways to set inputs.
 
-On a NauTec machine, open its screen, hold Sneak and click an empty input slot with an item, or drag the item onto the slot from JEI. The slot now shows that item faintly: it is a ghost input. The Distributor keeps that slot as full as it can, and the slot only accepts that item. A ghost input or a request matches the exact item, enchantments and other data included. Petri Dishes are matched by what they hold: a ghost of an empty dish only takes empty dishes, and a ghost of a dish holding a colony takes any colony of that strain, whatever its size or stats. The Bacterial Analyzers are the exception: a ghost of an empty dish there takes any colony that still needs analysis. Sneak and click it with an empty hand to clear it. Hover over an input slot for a reminder.
+Open a NauTec machine and hold Sneak as you click an empty input slot with an item, or drag the item onto the slot from JEI. The faint copy is a ghost input. The slot now takes only the requested item, and the Distributor tries to keep it full. Sneak and click it empty-handed to clear it, or hover over the slot for a reminder.
 
-For any linked block, NauTec or not, select it in the Distributor's screen and set requests on the right: up to nine items and three fluids, each with an amount to keep in the block. Click a request slot with an item or a filled bucket, or drag one in from JEI. Scroll over a request to change its amount (hold Shift to change items by 16 and fluids by 10,000 mB) and right-click it to clear it. This is also how you supply NauTec machines that have no screen, such as Etching Acid for the Abyssal Pressure Forge.
+Ghost inputs and requests match the exact item, including enchantments and other data. For a Petri Dish, the contents matter. An empty ghost dish accepts empty dishes. A dish with a colony accepts any colony of that strain, regardless of size or stats. In a Bacterial Analyzer, an empty ghost dish accepts any colony that still needs analysis.
 
-Inputs come first from other linked machines' outputs, then from the chests and tanks next to the Distributor, then from a storage network next to it (see below). So one machine's product can feed the next machine directly, and only what is left over is exported. Anything a link requests is never collected back out of it.
+To supply any linked block, select it in the Distributor's screen. On the right you can request up to nine items and three fluids and say how much to keep on hand. Click a request slot with an item or filled bucket, or drag one in from JEI. Scroll to adjust the amount. Hold Shift to adjust items by 16 or fluids by 10,000 mB. Right-click to clear the request. This also works on machines without a screen, for example to supply Etching Acid to an Abyssal Pressure Forge.
+
+For each request, the Distributor tries other linked machines' outputs first, then adjacent chests and tanks, then an adjacent storage network. The Distributor can move output straight from one machine into another. Only leftover output goes into storage, and the Distributor leaves requested supplies in their destination.
 
 ***
 
 ## <Color id="gold">Storage Networks</Color>
 
-Place an Applied Energistics 2 ME Interface or a Refined Storage Interface against the Distributor, and it pulls the ghost inputs and requests its links ask for straight out of that whole network, items and fluids alike. An ME Interface part on a cable works too, as long as it faces the Distributor. The interface needs a channel and power, as it would for anything else.
+Place an Applied Energistics 2 ME Interface or a Refined Storage Interface against the Distributor, and it pulls the ghost inputs and requests its materials directly from the network. An ME Interface part on a cable works too, as long as it faces the Distributor. The interface needs a channel and power, as it would for anything else.
 
-It only takes what the machine has room for, and only after checking the machine will accept it, so nothing is lost or copied if the machine fills up. A machine that is still waiting on an item checks less often, up to every 5 seconds, so a network that does not hold it costs almost nothing.
-
-Outputs the Distributor collects still go into the interface like into any other neighbour, which puts them into the network. `distributorStorageNetworks` in `config/nautec-common.toml` turns the network pull off.
+The Distributor checks how much the destination can accept before taking anything out of network storage. If an item is missing, it gradually backs off to checking every 5 seconds.
 
 ***
-
-## <Color id="gold">Settings</Color>
-
-The range, the number of links and how often it moves (every 4 ticks) are in `config/nautec-common.toml`.
 
 <RecipeFor id="nautechnical_distributor"/>

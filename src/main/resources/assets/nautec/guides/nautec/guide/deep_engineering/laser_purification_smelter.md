@@ -12,32 +12,32 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="laser_purification_smelter" scale="2"/>
-  Smelts up to nine stacks side by side on a laser beam instead of fuel.
+  Power the smelter with a laser to smelt up to nine stacks side by side.
 </Column>
 
-The Laser Purification Smelter cooks anything a vanilla furnace can, and its input slots only take items that a furnace can smelt. It has nine input slots, each paired with its own output slot, and a slot for a conduit upgrade. The upgrade decides how many slots are open and how fast the whole smelter works. A purer beam makes it cheaper to run.
+The Laser Purification Smelter accepts the same inputs as a vanilla furnace. Each of its nine input slots has a matching output. Fit a conduit upgrade to open more slots and smelt faster. A purer beam uses less AP for the same job.
 
 ***
 
 ## <Color id="gold">Power</Color>
 
-The smelter takes beams on its top and on the three sides that are not its front. It needs no fuel.
+Aim the beam at the top, back, or either side of the smelter. You don't need fuel.
 
-Each tick it is working, it needs this much AP:
+Each tick the smelter draws this much AP:
 
 **busy slots × the upgrade's AP per slot ÷ the beam's purity**, rounded up.
 
-A busy slot is an open slot holding something it can smelt, with room in its output. Empty slots, locked slots and slots with a full output cost nothing, and an idle smelter needs no beam at all.
+Count an open slot if it has something to smelt and room for the result. The smelter only draws AP for those slots.
 
-* A beam weaker than the cost stops it. It holds its place and carries on when the beam is strong enough again.
-* A beam stronger than the cost does not make it any faster. Only the upgrade sets the speed.
-* Purity above 1.0 divides the cost. A purity 2.0 beam halves it. Purity is never required, and a beam below 1.0 is treated as 1.0, so it gives no discount and costs no extra.
+* If your beam falls below that cost, smelting will pause. Restore the beam and it'll pick up where it left off.
+* A stronger beam won't speed up the smelter. The fitted upgrade sets its speed.
+* A purity 2.0 beam halves the AP cost. A beam below purity 1.0 will work at the same cost as purity 1.0.
 
 ***
 
 ## <Color id="gold">Upgrades and Speed</Color>
 
-Put one <ItemLink id="eddy_upgrade"/>, <ItemLink id="surge_upgrade"/>, <ItemLink id="riptide_upgrade"/> or <ItemLink id="maelstrom_upgrade"/> in the upgrade slot. These are the same upgrades a [Current Conduit](current_conduits.md) tap uses.
+Put a [Current Conduit](current_conduits.md) tap upgrade in the upgrade slot. An <ItemLink id="eddy_upgrade"/> opens two extra furnace slots. Check JEI for the upgrade recipes.
 
 | Upgrade | Open slots | Smelts | AP per busy slot |
 |---|---|---|---|
@@ -47,52 +47,46 @@ Put one <ItemLink id="eddy_upgrade"/>, <ItemLink id="surge_upgrade"/>, <ItemLink
 | Riptide | 7 | 64 items every 2 ticks | 8 |
 | Maelstrom | 9 | 64 items every tick | 16 |
 
-The speed is for the whole smelter, not for each slot. At the end of each interval it smelts one item from each busy slot in turn, then goes round again, until it has smelted that many items or runs out of work. So a Maelstrom smelter with all nine slots busy smelts about 7 items from each slot every tick, on 144 AP at purity 1.0 or 72 AP at purity 2.0.
+All the slots share the speed shown in the table. At the end of each interval the smelter processes one item per busy slot, cycling through them until it reaches its limit or runs out of work. With a Maelstrom Upgrade and all nine slots busy, that's about 7 items per slot each tick. The beam needs to supply 144 AP at purity 1.0 or 72 AP at purity 2.0.
 
-Each item goes to the output slot paired with its input slot. An output only takes more of the same item, and only when the whole result fits, so a full output stops just its own slot.
+Each input has its own output slot. If the output holds a different item or the whole result won't fit, only that input will stop smelting.
 
 ***
 
 ## <Color id="gold">Locked Slots</Color>
 
-Slots past the number the upgrade opens are locked and drawn with a padlock. Hover one to see which upgrade opens it. A locked input slot takes nothing from you or from automation.
+Hover over a padlock to see which upgrade opens the slot. Neither you nor a pipe can put items into a locked input.
 
-If you take out an upgrade while locked slots hold items, the items stay where they are. They are not smelted until the slot opens again, but you can still take them out.
+If you remove an upgrade, any items in the slots it opened will stay there. You can still take them out. To smelt them in place, reinstall the upgrade.
 
 ***
 
 ## <Color id="gold">Auto-Distribute</Color>
 
-The Auto button between the two grids turns auto-distribute on and off. When it is on, the smelter spreads its input items evenly over the open input slots every half second, so every slot smelts at once.
+The Auto button between the two grids turns auto-distribute on and off. When it's on, the smelter spreads its input items evenly over the open input slots every half second, so every slot smelts at once.
 
-* One kind of item is split as evenly as it can be. 10 Cobblestone over 3 open slots becomes 4, 3 and 3.
+* One kind of item is split as evenly as it can be. 10 Cobblestone over 3 open slots becomes 4, 3, and 3.
 * Several kinds share the open slots in proportion to how many of each there are. Every kind keeps at least one slot, and each kind is then spread evenly over its own slots.
-* Nothing is ever lost or added, and no slot goes over its stack size. Items in locked slots are left alone.
+* Auto-distribute leaves items in locked slots where they are.
 
-It is off on a new smelter. A <ItemLink id="configuration_card"/> copies the setting, along with the fitted upgrade, onto another smelter.
+Auto-distribute starts off. A <ItemLink id="configuration_card"/> copies the setting and the fitted upgrade onto another smelter.
 
 ***
 
 ## <Color id="gold">Using It</Color>
 
-Right-click it with an empty hand to open it. The input grid is on the left and the output grid on the right, with a progress arrow between them showing how far it is through the current interval. The panel below shows:
+Right-click the smelter empty-handed. The input grid sits on the left and the output grid on the right. Between them, an arrow shows progress through the current interval. The panel below shows:
 
-* the beam it is getting against what it needs right now
+* incoming beam power and the power the active slots need
 * the beam's purity and the discount it gives
 * how many items it smelts per interval with the fitted upgrade
 * how many slots are open
 
-Its status is shown beside the Inventory label: Smelting, Waiting for beam, Outputs full or Idle. Hover a line in the panel for more detail. Click the arrow to see every smelting recipe in JEI.
+Look beside the Inventory label to see whether the smelter is running. The status reads Smelting, Waiting for beam, Outputs full, or Idle. Hover over a line in the panel for details or click the arrow to see every smelting recipe in JEI.
 
-Hoppers and pipes can put items into the input slots and take them from the output slots, through any face by default. [Side Configuration](nautec:getting_started/utilities.md) sets each face separately. Automation never reaches the upgrade slot. Breaking the smelter drops everything inside it, upgrade included.
+Hoppers and pipes can load inputs and empty outputs through any face by default. Use [Side Configuration](nautec:getting_started/utilities.md) to set up the faces. Fit or remove the upgrade by hand.
 
-The smelter does not give experience.
-
-***
-
-## <Color id="gold">For Pack Makers</Color>
-
-In `config/nautec-common.toml`, `smelterSlots` lists the open slots for no upgrade, Eddy, Surge, Riptide and Maelstrom (default 1, 3, 5, 7, 9), and `smelterApMultipliers` lists the AP per busy slot in the same order (default 1, 2, 4, 8, 16). The speed follows the Conduit Tap item settings (`conduitItemIntervalBase` to `conduitItemIntervalMaelstrom` and `conduitItemsPerOpBase` to `conduitItemsPerOpMaelstrom`), so changing those changes both.
+Smelting here doesn't give experience.
 
 ***
 

@@ -10,16 +10,16 @@ navigation:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="mutator" scale="2"/>
-  Which strain mutates into which, with the catalyst and its chance.
+  Follow a mutation route from a wild colony to the resource you want.
 </Column>
 
-Every strain except the grafted ones comes from the [Mutator](mutator.md). Each row below is one mutation: put a colony of the parent strain in the Mutator with the catalyst. The catalyst is never used up. Packs can change these recipes; JEI's Bacteria Mutations category always shows the current ones, and its Strain Lineage category shows the fastest route to any strain from one you can graft. Look up the recipes for a strain's dish to see it.
+Start with a grafted colony. In the [Mutator](mutator.md), combine it with the catalyst for the next strain on your route. Catalysts are reusable. Look up the target strain's dish in JEI. **Strain Lineage** traces the fastest route from a graftable strain in your pack, and **Bacteria Mutations** gives each parent, catalyst, and base chance.
 
 ***
 
 ## <Color id="gold">How Long a Mutation Takes</Color>
 
-On average, for a fresh colony on a 10 AP beam (12 seconds a try):
+On a 10 AP beam, the Mutator gets one try every 12 seconds. The table shows how long a fresh colony takes to mutate on average.
 
 | Chance | Tries | Time | With a booster vial |
 |---|---|---|---|
@@ -30,7 +30,7 @@ On average, for a fresh colony on a 10 AP beam (12 seconds a try):
 | 5% | 20 | 4 minutes | about 7 tries |
 | 3% | 33 | about 7 minutes | about 11 tries |
 
-A 40 AP beam halves every time. An Electrolyte Algae Serum Vial in the booster slot triples the chance, stops failures shrinking the colony, and is used up only on a success.
+A 40 AP beam halves the time per attempt. Add an Electrolyte Algae Serum Vial to triple the chance of success. If the attempt fails, you'll keep the vial and your colony won't shrink.
 
 ***
 
@@ -41,67 +41,34 @@ A 40 AP beam halves every time. An Electrolyte Algae Serum Vial in the booster s
 | Thermophiles | Netherrack | the Nether |
 | Lithophiles | <ItemLink id="budding_prismarine"/> | Prismarine Reef, Bioluminescent Grove, Abyssal Trench, Warm Ocean, Deep Lukewarm Ocean |
 | Halobacteria | Sand | any beach |
-| Cyanobacteria | Stone, or a Glow Polyp in a Bioluminescent Grove | any ocean |
-| Methanogens | Podzol | any forest |
 
-[Bacteria Grafting](bacteria_grafting.md) lists every graft, including the deep ocean strains that skip the first mutation.
+See [Bacteria Grafting](bacteria_grafting.md) for the tool and biome requirements. Some deep ocean strains can be grafted directly, skipping the first mutation.
 
 ***
 
-## <Color id="gold">Stone, Minerals and Metals</Color>
+## <Color id="gold">Stone, Minerals, and Metals</Color>
 
-The most valuable branch. Graft Lithophiles from Budding Prismarine to skip its first step. Every step up to iron, redstone and lapis is 15%; gold, diamond and emerald stay at 5%.
+Grafting Lithophiles from Budding Prismarine skips the first mutation. The steps through iron, redstone, and lapis each have a 15% base chance. The gold, diamond, and emerald steps each have a 5% chance.
 
 | Strain | Makes | Parent | Catalyst | Chance |
 |---|---|---|---|---|
-| Lithophiles | Stone | Thermophiles | Stone | 15% |
-| Calciophiles | Bone Meal | Lithophiles | Bone Meal | 15% |
-| Silicophiles | Sand | Lithophiles | Sand | 15% |
 | Carbophages | Coal | Lithophiles | Coal | 15% |
 | Metallophiles | Copper Ingot | Carbophages | Copper Ingot | 15% |
 | Ferrophiles | Iron Ingot | Metallophiles | Iron Ingot | 15% |
-| Acidophiles | Redstone | Metallophiles | Redstone | 15% |
-| Azuritophiles | Lapis Lazuli | Metallophiles | Lapis Lazuli | 15% |
-| Sulfurophiles | Gunpowder | Acidophiles | Gunpowder | 15% |
-| Aurrophiles | Gold Ingot | Ferrophiles | Gold Ingot | 5% |
-| Adamantophiles | Diamond | Aurrophiles | Diamond | 5% |
-| Smaragdophiles | Emerald | Adamantophiles | Emerald | 5% |
-| Prismatophiles | Nothing | Smaragdophiles | Atlantic Gold Ingot | 5% |
-| Prismatophiles (refine) | Nothing | Prismatophiles | Prismarine Crystal Shard | 25% |
 
 Sulfurophiles can also be grafted from a Vent Tubeworm in the Hydrothermal Vents.
 
-Shortest routes from a grafted Lithophiles colony:
+Reaching iron from grafted Lithophiles takes three mutations. Start with Thermophiles and you'll need one extra mutation to get Lithophiles first. Bring one of each catalyst on your route. A single Iron Ingot can produce any number of Ferrophiles colonies.
 
-| Target | Route | Mutations |
-|---|---|---|
-| Coal | Lithophiles, Carbophages | 1 |
-| Copper | then Metallophiles | 2 |
-| Iron, Redstone or Lapis | then Ferrophiles, Acidophiles or Azuritophiles | 3 |
-| Gold or Gunpowder | then Aurrophiles or Sulfurophiles | 4 |
-| Diamond | then Adamantophiles | 5 |
-| Emerald | then Smaragdophiles | 6 |
-| Prismatophiles | then Prismatophiles | 7 |
-
-Starting from Thermophiles adds one more. You need one of each catalyst along the way, and since a catalyst is never used up, one iron ingot unlocks Ferrophiles for good.
-
-Prismatophiles make nothing in a Bio Reactor. They feed the [Bacterial Enrichment Catalyst](nautec:deep_engineering/bacterial_enrichment_catalyst.md).
+For crystal enrichment, mutate Smaragdophiles with an Atlantic Gold Ingot (5% base chance). The [Bacterial Enrichment Catalyst](nautec:deep_engineering/bacterial_enrichment_catalyst.md) consumes the resulting Prismatophiles. They make nothing in a Bio Reactor. Use a Prismarine Crystal Shard to refine them (25%).
 
 ***
 
 ## <Color id="gold">Other Mods' Materials</Color>
 
-Strains for other mods' metals and gems only exist when a mod in the pack adds that material. The catalyst is always the material's own ingot or gem, and the parent depends on how rare it is:
+Strains for modded metals and gems appear only when your pack includes that material. Use its ingot or gem as the catalyst. For example, tin comes from Lithophiles at a 30% base chance, while platinum comes from Aurrophiles at 5%. Find the parent for another material in JEI’s **Bacteria Mutations** category.
 
-| Parent | Chance | Materials |
-|---|---|---|
-| Lithophiles | 30% | aluminum, bauxite, brass, bronze, graphite, lead, pig iron, steel, tin, zinc, apatite |
-| Metallophiles | 30% | silver, nickel, antimony, bismuth, boron, constantan, electrum, invar, rose gold, stainless steel, amethyst bronze, and gems such as ruby, sapphire, peridot and topaz |
-| Ferrophiles | 5% | osmium, uranium, cobalt, titanium, tungsten and most other mid-tier metals, certus and black quartz |
-| Aurrophiles | 5% | platinum, iridium, palladium, enderium and other precious metals |
-| Adamantophiles | 3% | netherite, allthemodium, vibranium, unobtainium and the other top-tier metals |
-
-[Production Rates](production_rates.md) has the full list with each one's Strain Yield.
+See [Production Rates](production_rates.md) to work out what a colony will yield.
 
 ***
 
@@ -110,47 +77,24 @@ Strains for other mods' metals and gems only exist when a mod in the pack adds t
 | Strain | Makes | Parent | Catalyst | Chance |
 |---|---|---|---|---|
 | Halotrophs | Kelp | Halobacteria | Kelp | 75% |
-| Algaeformers | Seagrass | Halobacteria | Seagrass | 75% |
 | Lipophiles | Algal Lipid | Halotrophs | Kelp Slurry | 30% |
-| Phototrophs | Sugar Cane | Halotrophs | Sugar Cane | 15% |
-| Phototrophs | Sugar Cane | Cyanobacteria | Sugar Cane | 30% |
-| Cryobionts | Ice | Algaeformers | Blue Ice | 15% |
 
-Lipophiles make the lipids that become oil for the [Combustion Dynamo](nautec:getting_started/combustion_dynamo.md), which makes it the first step toward power that pays for itself.
+Process the lipids from Lipophiles into oil to run a [Combustion Dynamo](nautec:getting_started/combustion_dynamo.md).
 
 ***
 
 ## <Color id="gold">Crops</Color>
 
-| Strain | Makes | Parent | Catalyst | Chance |
-|---|---|---|---|---|
-| Cactophyles | Cactus | Phototrophs | Cactus | 30% |
-| Rhizobacteria | Wheat | Phototrophs | Wheat | 15% |
-| Bamboophages | Bamboo | Rhizobacteria | Bamboo | 30% |
-| Beta Phylobacteria | Beetroot | Rhizobacteria | Beetroot | 30% |
-| Carotophyles | Carrot | Rhizobacteria | Carrot | 30% |
-| Solanophiles | Potato | Rhizobacteria | Potato | 30% |
-| Cucurbitophiles | Pumpkin | Rhizobacteria | Pumpkin | 30% |
-| Melophages | Melon Slice | Cucurbitophiles | Melon Slice | 30% |
-| Bryophytophiles | Moss Block | Rhizobacteria | Moss Block | 15% |
+For wheat, use Wheat on Phototrophs to breed Rhizobacteria (15%). From there, use a Carrot for Carotophyles (30%) or Bamboo for Bamboophages (30%). Look up a crop in JEI's **Bio Reactor** category to identify the strain that produces it, then use **Strain Lineage** for its route.
 
 ***
 
-## <Color id="gold">Wood, Fungi and Flesh</Color>
+## <Color id="gold">Wood, Fungi, and Flesh</Color>
 
-| Strain | Makes | Parent | Catalyst | Chance |
-|---|---|---|---|---|
-| Lignocytes | Oak Log | Methanogens | Oak Log | 15% |
-| Betulophiles, Boreophiles, Acaciophyles, Junglophiles, Dark Lignocytes, Prunus Lignocytes, Rhizophora Lignocytes | Birch, Spruce, Acacia, Jungle, Dark Oak, Cherry and Mangrove Logs | Lignocytes | that log | 15% |
-| Crimson Lignocytes, Warped Lignocytes | Crimson and Warped Stems | Lignocytes | that stem | 9% |
-| Cocoaphiles | Cocoa Beans | Junglophiles | Cocoa Beans | 30% |
-| Carnivorous Bacteria | Rotten Flesh | Methanogens | Rotten Flesh | 15% |
-| Brown Mycotrophic Bacteria | Brown Mushroom | Methanogens | Brown Mushroom Block | 60% |
-| Red Mycotrophic Bacteria | Red Mushroom | Methanogens | Red Mushroom Block | 60% |
-| Crimson Microbes, Warped Microbes | Crimson and Warped Fungus | either Mycotrophic strain | that fungus | 9% |
+Use an Oak Log on Methanogens for Lignocytes (15%) or Rotten Flesh for Carnivorous Bacteria (15%). If you want Brown Mycotrophic Bacteria, use a Brown Mushroom Block (60%). The colony will produce ordinary mushrooms.
 
 ***
 
 ## <Color id="gold">Refining</Color>
 
-Any strain that makes something can also mutate into itself. Use the storage block of the item it makes as the catalyst (an Iron Block for Ferrophiles, a Hay Bale for Rhizobacteria), or the item itself if it has no block. A refine has a 25% base chance, keeps the strain and the colony's size, and shifts its stats a little. It is how you breed a better colony of the strain you already have. See [Mutator](mutator.md).
+To refine a productive strain, use the storage block of its product (an Iron Block for Ferrophiles or a Hay Bale for Rhizobacteria). Use the product itself if it has no storage block. A successful refinement keeps the strain and size and shifts the stats slightly. The base chance is 25%. See [Mutator](mutator.md).

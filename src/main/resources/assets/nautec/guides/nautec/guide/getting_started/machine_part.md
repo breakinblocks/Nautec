@@ -18,10 +18,10 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="ancient_valve" scale="2"/>
-  Broken parts from the sea floor that you repair before a recipe will take them.
+  Bring damaged parts up from the seabed and repair them for crafting.
 </Column>
 
-Gears, valves, coils, chips and whisks come from the sea floor already damaged, and each kind is repaired in its own way. [Salvage](salvage.md) lists where they turn up. Once you reach a Crystal Geode you can also make every one of them yourself, so you never have to wait on a lucky find: see Making Them Yourself at the bottom of this page.
+Find damaged machine parts on the sea floor. See [Salvage](salvage.md) for loot sources and the table below for repairs. Once you can use a Crystal Geode, you can make all five parts yourself.
 
 | Found | Repaired | How |
 |---|---|---|
@@ -38,7 +38,7 @@ Gears, valves, coils, chips and whisks come from the sea floor already damaged, 
   ### <Color id="aqua">Gear</Color>
 </Row>
 
-Drop Rusty Gears into Etching Acid. Gears go into the Aquarine Steel pickaxe, axe and shovel, the Mixer, the Fishing Station, the Deep Sea Drain and two augments.
+Drop Rusty Gears into Etching Acid. Save a few Gears for your Mixer and Deep Sea Drain.
 
 ***
 
@@ -47,7 +47,7 @@ Drop Rusty Gears into Etching Acid. Gears go into the Aquarine Steel pickaxe, ax
   ### <Color id="aqua">Valve</Color>
 </Row>
 
-Drop Ancient Valves into Etching Acid. Valves go into the Aquarine Steel chestplate and leggings, the Deep Sea Drain, the Thermal Vent Tap, the Oxygen Diffuser, the Pressure Hatch, the Cargo Hold Module and the Fusion Port.
+Drop Ancient Valves into Etching Acid to recover usable Valves. You need one for a Deep Sea Drain or a Thermal Vent Tap. To see what else takes a Valve or another repaired part, open its Uses in JEI.
 
 ***
 
@@ -56,7 +56,7 @@ Drop Ancient Valves into Etching Acid. Valves go into the Aquarine Steel chestpl
   ### <Color id="aqua">Laser Channeling Coil</Color>
 </Row>
 
-Hold a Burnt Coil in a purity 1.5 beam for 10 seconds. Reach that purity with a Prismarine Crystal, a Bacterial Fuel Cell or a Focusing Lens, as [Item Transformation](item_transformation.md) explains. The coil goes into Aquarine Steel tools, the Charger, the Prismatic Battery and many machines.
+Drop a Burnt Coil into a beam of at least purity 1.5 for 10 seconds. A Prismarine Crystal, Bacterial Fuel Cell, or Focusing Lens can supply that purity (see [Item Transformation](item_transformation.md)). Use the finished coil in a Charger or Prismatic Battery.
 
 ***
 
@@ -65,7 +65,7 @@ Hold a Burnt Coil in a purity 1.5 beam for 10 seconds. Reach that purity with a 
   ### <Color id="aqua">Aquatic Chip</Color>
 </Row>
 
-Craft a Damaged Aquatic Chip with Prismarine Shards. Aquatic Chips go into the Incubator, Bio Reactor and Bacterial Fuel Cell, the Pressure Forge, the Resonance Chamber, most Sea Scout modules and most crafted augments. Lucky zone treasure in the Bioluminescent Grove sometimes gives one ready made.
+Craft a Damaged Aquatic Chip with Prismarine Shards. Keep Aquatic Chips for your Incubator and Bio Reactor. Lucky zone treasure in the Bioluminescent Grove sometimes gives one ready made.
 
 <Recipe id="nautec:aquatic_chip"/>
 
@@ -73,7 +73,7 @@ Craft a Damaged Aquatic Chip with Prismarine Shards. Aquatic Chips go into the I
 
 ## <Color id="gold">Whisk</Color>
 
-Craft a Broken Whisk with Cast Iron Nuggets. The Whisk is needed for the [Mixer](nautec:laser_chemistry/mixer.md). Broken Whisks come from Drowned, ocean ruin chests and lucky zone treasure.
+Repair a Broken Whisk with Cast Iron Nuggets to make the Whisk for your [Mixer](nautec:laser_chemistry/mixer.md). Look for a Broken Whisk in ocean ruin chests, lucky zone treasure, or drops from Drowned.
 
 <Recipe id="nautec:whisk"/>
 
@@ -81,13 +81,13 @@ Craft a Broken Whisk with Cast Iron Nuggets. The Whisk is needed for the [Mixer]
 
 ## <Color id="gold">Making Them Yourself</Color>
 
-Every part has a guaranteed route that opens up as you progress. Each one leads into the next:
+Start with Cast Iron and a high-purity beam. The first three parts let you build the machines for the other two.
 
 1. **Gears**: hold a Cast Iron Block in a beam of purity 2.5 or higher for 8 seconds and it becomes four Gears. Only a <ItemLink id="prismarine_crystal"/> or a <ItemLink id="bacterial_fuel_cell"/> reaches 2.5; see [Item Transformation](item_transformation.md).
 2. **Valves and Whisks**: craft them from Cast Iron, a Gear or Aquarine Steel, and a Prismarine Crystal Shard.
 3. With a Valve and a Whisk you can build the [Deep Sea Drain](nautec:laser_chemistry/drain.md) and the [Mixer](nautec:laser_chemistry/mixer.md).
-4. **Burnt Coils**: in the Mixer, 4 Copper Ingots, 2 Redstone, an Aquarine Steel Ingot and a Prismarine Crystal Shard with 1,000 mB of Salt Water make a Burnt Coil. Repair it in a purity 1.5 beam as above.
-5. **Aquatic Chips**: in the Mixer, 2 Gold Ingots, 4 Redstone, 2 Prismarine Crystal Shards and a Laser Channeling Coil with 1,000 mB of Salt Water make two finished Aquatic Chips.
+4. **Burnt Coils**: in the Mixer, 4 Copper Ingots, 2 Redstone, an Aquarine Steel Ingot, and a Prismarine Crystal Shard with 1,000 mB of Salt Water make a Burnt Coil. Repair it in a purity 1.5 beam as above.
+5. **Aquatic Chips**: in the Mixer, 2 Gold Ingots, 4 Redstone, 2 Prismarine Crystal Shards, and a Laser Channeling Coil with 1,000 mB of Salt Water make two finished Aquatic Chips.
 
 JEI shows the Mixer and beam recipes.
 

@@ -96,7 +96,7 @@ public class EnUsProvider extends LanguageProvider {
         addItem(SOLAR_MODULE, "Solar Module");
         addItem(BOOSTER_MODULE, "Booster Module");
         addItem(STEALTH_MODULE, "Stealth Module");
-        addItem(ARMOR_MODULE, "Armour Module");
+        addItem(ARMOR_MODULE, "Armor Module");
         addItem(SONAR_MODULE, "Sonar Module");
         addItem(SHIELD_MODULE, "Shield Module");
         addItem(IMPULSE_LASER_MODULE, "Impulse Laser Module");
@@ -180,7 +180,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.gateway.title", "Gateway Address");
         add("nautec.gateway.apply", "Set");
         add("nautec.gateway.cancel", "Cancel");
-        add("nautec.gateway.no_change", "Pick a colour for each of the four address chevrons");
+        add("nautec.gateway.no_change", "Pick a color for each of the four address chevrons");
         add("nautec.gateway.free", "Changing the address is free");
         add("nautec.gateway.status.open", "Open");
         add("nautec.gateway.status.ready", "Ready: opens when a player or submarine comes within 12 blocks");
@@ -229,7 +229,7 @@ public class EnUsProvider extends LanguageProvider {
         add("subtitles.nautec.dock.clamp", "Dock clamps hull");
         add("subtitles.nautec.dock.release", "Dock releases hull");
         add("subtitles.nautec.optics.hum", "Optics hum");
-        add("subtitles.nautec.fuel_cell.burn", "Colony feeds the cell");
+        add("subtitles.nautec.fuel_cell.burn", "Fuel Cell burns bacteria");
         add("subtitles.nautec.wave_jet.start", "Wave Jet spins up");
         add("subtitles.nautec.wave_jet.loop", "Wave Jet drives");
         add("subtitles.nautec.wave_jet.stop", "Wave Jet winds down");
@@ -274,7 +274,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.submarine.module.booster.desc", "Dumps the reserve into the thrusters for a short sprint");
         add("nautec.submarine.module.stealth", "Stealth Module");
         add("nautec.submarine.module.stealth.desc", "Masks the hull so the deep stops noticing it, at the cost of speed");
-        add("nautec.submarine.module.armor", "Armour Module");
+        add("nautec.submarine.module.armor", "Armor Module");
         add("nautec.submarine.module.armor.desc", "Plates the hull to shrug off heavier hits");
         add("nautec.submarine.module.sonar", "Sonar Module");
         add("nautec.submarine.module.sonar.desc", "Pings the surrounding rock and lights up ore and anything hunting you");
@@ -576,7 +576,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.wrench.mode.fluid_sides", "Fluid Sides");
         add("nautec.wrench.mode.fluid_sides.desc", "Right-click a machine face to change its fluid mode, sneak to go back.");
         add("nautec.wrench.mode.link", "Link");
-        add("nautec.wrench.mode.link.desc", "Right-click a laser source, then the block it should feed, to aim them at each other. Right-click the air to start over.");
+        add("nautec.wrench.mode.link.desc", "Right-click a laser source, then the block that should receive its beam, to aim them at each other. Right-click the air to start over.");
         add("nautec.wrench.link.tooltip.none", "Link start: not set");
         add("nautec.wrench.link.tooltip.start", "Link start: %s");
         add("nautec.wrench.link.start", "Link start: %s at %s");
@@ -673,7 +673,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.resonant_storage.tab.storage", "Storage");
         add("nautec.resonant_storage.tab.storage.desc", "What this channel holds, shared by every block on it");
         add("nautec.resonant_storage.tab.channel", "Channel");
-        add("nautec.resonant_storage.tab.channel.desc", "Pick the colour code and who can use it");
+        add("nautec.resonant_storage.tab.channel.desc", "Pick the color code and who can use it");
         add("nautec.resonant_storage.tab.sides", "Sides");
         add("nautec.resonant_storage.tab.sides.desc", "Pipe access and automatic transfer for each side");
         add("nautec.resonant_storage.side", "%s: %s");
@@ -975,9 +975,9 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.bubble_anchor.button.water.desc", "When the field ends, every space you left open fills with water again.");
         add("nautec.bubble_anchor.button.air", "Ends as: Air");
         add("nautec.bubble_anchor.button.air.desc", "When the field ends, every space you left open stays as air. Wall it in first, or the sea outside flows back in.");
-        add("nautec.bubble_anchor.button.centred", "Cube: Centred");
+        add("nautec.bubble_anchor.button.centred", "Cube: Centered");
         add("nautec.bubble_anchor.button.above", "Cube: On top");
-        add("nautec.bubble_anchor.button.position.desc", "Centred puts the anchor in the middle of the cube. On top sits the cube on the anchor, so an anchor on the sea floor clears the water above it.");
+        add("nautec.bubble_anchor.button.position.desc", "Centered puts the anchor in the middle of the cube. On top sits the cube on the anchor, so an anchor on the sea floor clears the water above it.");
         add("nautec.ghost_input.title", "Ghost input");
         add("nautec.ghost_input.how", "Sneak and click with an item, or drag one from JEI, to ask a linked Nautechnical Distributor to keep this slot stocked.");
         add("nautec.ghost_input.set", "Kept stocked with %s");
@@ -1041,7 +1041,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.dish_port.title", "Dish Port");
         add("nautec.dish_port.load", "A dish holding a colony loads it into the machine.");
         add("nautec.dish_port.unload", "An empty dish takes a finished colony back out.");
-        add("nautec.dish_port.automation", "Hoppers and pipes can feed it and empty it.");
+        add("nautec.dish_port.automation", "Hoppers and pipes can insert and remove dishes.");
         add("nautec.dish_port.ready", "It only takes a dish it can use right now, so a pipe waits instead of jamming it.");
         add("nautec.dish_port.colony_out", "Dishes holding a colony come out here.");
         add("nautec.dish_port.empty_out", "Empty dishes come out here.");
@@ -1144,7 +1144,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.confined_spawner.status.full.desc", "Paused until a storage slot is free");
         add("nautec.confined_spawner.status.no_mob.desc", "The confined spawner has no mob set");
         add("nautec.confined_spawner.status.filtered.desc", "The whitelist is empty, so nothing can be made");
-        add("nautec.confined_spawner.power_source", "Filled by laser beams into any face");
+        add("nautec.confined_spawner.power_source", "Receives laser power through any face");
         add("nautec.confined_spawner.cycle.desc", "Each cycle takes as long as the spawner's spawn delay");
         add("nautec.confined_spawner.filter.right_click", "Right-click with an item to filter by its tags");
         add("nautec.confined_spawner.power", "AP: %s / %s");
@@ -1157,7 +1157,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.tuning_fork.linked", "Linked %s (%s machines).");
         add("nautec.tuning_fork.unlinked", "Unlinked %s (%s machines).");
         add("nautec.tuning_fork.too_far", "%s is out of the emitter's range.");
-        add("nautec.tuning_fork.full", "This emitter has as many machines as it can feed.");
+        add("nautec.tuning_fork.full", "This emitter can't power any more machines.");
         add("nautec.tuning_fork.no_energy", "%s does not take FE.");
         add("nautec.tuning_fork.loop", "%s already sends power back to this emitter.");
         add("nautec.tuning_fork.invalid", "That cannot be linked.");
@@ -1244,7 +1244,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.resonance_node.status.no_core.desc", "The network needs an Uplink Array with a launched satellite and clear sky, in any dimension.");
         add("nautec.resonance_node.mode.input", "Input");
         add("nautec.resonance_node.mode.output", "Output");
-        add("nautec.resonance_node.mode.input.desc", "Takes laser beams fired into any side and FE from cables, and sends both to the network's core.");
+        add("nautec.resonance_node.mode.input.desc", "Receives laser beams through any face and FE from cables, and sends both to the network's core.");
         add("nautec.resonance_node.mode.output.desc", "Takes AP and FE from the network's core, fires the AP out of its crystal's tip as a beam and pushes FE into anything touching it.");
         add("nautec.resonance_node.taking", "Taking %s AP, purity %s");
         add("nautec.resonance_node.sending", "Firing %s AP, purity %s");
@@ -1324,7 +1324,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.fusion.status.no_fuel", "No fuel");
         add("nautec.fusion.status.no_fuel.desc", "Pipe Salt Water into the controller or a Fusion Port. The plasma cools while it has none.");
         add("nautec.fusion.status.no_beam", "No beam");
-        add("nautec.fusion.status.no_beam.desc", "Fire a beam into the back of a Laser Injector. Its beam must reach both Fusion Collectors through the crystal.");
+        add("nautec.fusion.status.no_beam.desc", "Send a beam through the back of a Laser Injector. Its beam must reach both Fusion Collectors through the crystal.");
         add("nautec.fusion.status.low_purity", "Low purity");
         add("nautec.fusion.status.low_purity.desc", "The injected beams are too weak in purity to fuse. Raise them with a crystal, a fuel cell or a lens.");
         add("nautec.fusion.status.igniting", "Igniting");
@@ -1358,7 +1358,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.fusion.chamber", "Chamber: %s x 6 x %s");
         add("nautec.fusion.chamber.desc", "The space inside the walls. Wider chambers hold more plasma.");
         add("nautec.fusion.parts", "Injectors: %s/%s, Coils: %s");
-        add("nautec.fusion.parts.desc", "Laser Injectors feeding the crystal, and Containment Coils in the shell.");
+        add("nautec.fusion.parts.desc", "Laser Injectors aimed at the crystal, and Containment Coils in the shell.");
         add("nautec.fusion.satellites", "Satellites: %s/%s");
         add("nautec.fusion.satellites.desc", "Cultivated Prismarine Crystals standing in the inner corners of a 7 x 7 or 9 x 9 chamber. Each adds %s FE/t to the ceiling and the maximum output, and %s FE for each AP injected.");
         add("nautec.fusion.burn", "Burn: %s mB/t");
@@ -1389,7 +1389,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.drain.message.moving", "The drain is still moving");
         add("nautec.drain.message.port_set", "Laser port set on this wall. Aim a beam at its outer side");
         add("nautec.drain.status.not_formed", "Not formed");
-        add("nautec.drain.status.not_formed.desc", "Right-click the centre with an Aquarine Steel Wrench to form it");
+        add("nautec.drain.status.not_formed.desc", "Right-click the center with an Aquarine Steel Wrench to form it");
         add("nautec.drain.status.no_power", "Not enough power");
         add("nautec.drain.status.no_power.desc", "Aim a stronger beam into the laser port on a middle wall");
         add("nautec.drain.status.closed", "Closed");
@@ -1418,7 +1418,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.jade.ap.sending", "Sending %s AP/t at purity %s");
         add("nautec.jade.ap.sending.none", "Sending no AP");
         add("nautec.crystal_seed.dormant.tooltip", "Awaken it in a Resonance Chamber at purity 3.0");
-        add("nautec.crystal_seed.awakened.tooltip", "Set it in a Crystal Cradle and feed the cradle high-purity laser power");
+        add("nautec.crystal_seed.awakened.tooltip", "Set it in a Crystal Cradle and aim a high-purity beam at the cradle");
         add("nautec.cultivated_crystal.tooltip.place", "Needs six blocks of free space to place");
         add("nautec.cultivated_crystal.tooltip.move", "Sneak and right-click it with a wrench to pick it up again");
         add("nautec.cultivated_crystal.natural", "This crystal grew wild and is rooted in place. Only cultivated crystals can be moved");
@@ -1444,7 +1444,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.jade.crystal.natural", "Natural: rooted in place");
         add("nautec.jade.crystal.purity", "Purity: %s");
         add("nautec.jei.crystal_seed", "Craft a Dormant Crystal Seed, then awaken it in a Resonance Chamber at purity 3.0. Set the awakened seed in a Crystal Cradle.");
-        add("nautec.jei.crystal_cradle", "Feed the cradle laser beams of purity 2.0 or higher. After %s AP the seed becomes a Cultivated Prismarine Crystal with a random purity from 3.00 to 6.00. A Bacterial Enrichment Catalyst can raise it further, up to 12. It can be moved with a wrench without changing its purity.");
+        add("nautec.jei.crystal_cradle", "Aim laser beams of purity 2.0 or higher at the cradle. After %s AP the seed becomes a Cultivated Prismarine Crystal with a random purity from 3.00 to 6.00. A Bacterial Enrichment Catalyst can raise it further, up to 12. It can be moved with a wrench without changing its purity.");
         add("nautec.jei.cultivated_crystal", "Grow a Cultivated Prismarine Crystal from an awakened seed in a Crystal Cradle. When growth finishes, its purity is randomly set between 3.00 and 6.00, compared with 3.0 for natural crystals. A Bacterial Enrichment Catalyst can raise it further, up to 12. Both output beams use this purity. The value stays the same when the crystal is moved with a wrench; its item tooltip shows the purity.");
         add("nautec.jade.confined_spawner.mob", "Mob: %s");
         add("nautec.jade.generator.output", "Output: %s FE/t");
@@ -1612,7 +1612,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.jade.status.burning", "Status: Burning");
         add("nautec.jade.status.waiting", "Status: Waiting for receiver");
         add("nautec.jade.status.no_fuel", "Status: No fuel");
-        add("nautec.jade.status.paused", "Status: Paused by redstone");
+        add("nautec.jade.status.paused", "Status: Paused by a redstone signal");
         add("nautec.jade.receiver.connected", "Receiver: %s, %s");
         add("nautec.jade.receiver.wrong_side", "Receiver: %s is facing the wrong way");
         add("nautec.jade.receiver.blocked", "Receiver: beam blocked by %s");
@@ -1624,10 +1624,10 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.catalyst.diagnostics.fuel.empty", "Fuel: empty. Right-click it with prismarine shards, prismarine crystals or crystal shards.");
         add("nautec.catalyst.diagnostics.emitter", "Emitter: the lens face, firing %s");
         add("nautec.catalyst.diagnostics.beam.connected", "Beam: connected to %s, %s");
-        add("nautec.catalyst.diagnostics.beam.wrong_side", "Beam: %s is %s, but it does not take a beam from this side");
+        add("nautec.catalyst.diagnostics.beam.wrong_side", "Beam: %s is %s, but it cannot receive a beam through this face");
         add("nautec.catalyst.diagnostics.beam.blocked", "Beam: blocked by %s, %s");
         add("nautec.catalyst.diagnostics.beam.no_target", "Beam: no laser receiver within %s blocks %s");
-        add("nautec.catalyst.diagnostics.hint.wrong_side", "Turn it with an Aquarine Steel Wrench so its input faces this catalyst. A relay takes its beam in at the back.");
+        add("nautec.catalyst.diagnostics.hint.wrong_side", "Turn it with an Aquarine Steel Wrench so its input faces this catalyst. A relay receives its beam through the back.");
         add("nautec.catalyst.diagnostics.hint.blocked", "A beam needs a clear path. Move that block, or put the receiver in front of it.");
         add("nautec.catalyst.diagnostics.hint.no_target", "Put a machine, relay or optic in line with the lens face, or turn the catalyst with an Aquarine Steel Wrench.");
         add("nautec.catalyst.diagnostics.status.burning", "Status: burning, sending %s AP/t");
@@ -1665,8 +1665,8 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.beam_faces.dir.up", "Up");
         add("nautec.beam_faces.dir.down", "Down");
         add("nautec.beam_faces.tooltip", "%s face (%s): %s");
-        add("nautec.beam_faces.hint.relay", "Click a face to fire the beam out of it, or right-click a face to take the beam in there. The opposite face takes the other role. Front is the face pointing at you.");
-        add("nautec.beam_faces.hint.junction", "Click a face to switch it between Off, Input and Output. Right-click to step back. Scroll over an output to cap the AP it sends; whatever a capped output does not use goes to the other outputs. Front is the face pointing at you.");
+        add("nautec.beam_faces.hint.relay", "Click the face the beam should exit through, or right-click the face it should enter through. The opposite face takes the other role. The face labeled Front points toward you.");
+        add("nautec.beam_faces.hint.junction", "Click a face to switch it between Off, Input and Output. Right-click to step back. Scroll over an output to cap the AP it sends; whatever a capped output does not use goes to the other outputs. The face labeled Front points toward you.");
         add("nautec.beam_faces.limit", "Max %s");
         add("nautec.beam_faces.limit.none", "No limit");
         add("nautec.beam_faces.tooltip.limit", "Sends at most %s AP per tick");

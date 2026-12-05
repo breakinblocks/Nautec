@@ -18,7 +18,7 @@ item_ids:
 
 ## <Color id="gold">Building It</Color>
 
-Lay a flat 3x3: the Deep Sea Drain in the middle and eight Deep Sea Drain Walls around it. Right-click the Deep Sea Drain with an <ItemLink id="aquarine_steel_wrench"/> to form it.
+Place the Deep Sea Drain in the middle of a flat 3x3 square. Surround it with eight Deep Sea Drain Walls. Right-click the Deep Sea Drain with an <ItemLink id="aquarine_steel_wrench"/> to form it.
 
 <GameScene zoom="4" background="#333333" interactive={true}>
   <Block id="nautec:deep_sea_drain_wall" x="0" y="0" z="0"/>
@@ -33,33 +33,33 @@ Lay a flat 3x3: the Deep Sea Drain in the middle and eight Deep Sea Drain Walls 
   <IsometricCamera yaw="225" pitch="30"/>
 </GameScene>
 
-It pumps in an ocean-like biome with all nine blocks directly above it water. Building it on the sea floor covers both. Any biome tagged as an ocean or sea counts, including modded ones, and it is enough for either the drain or the top of the water above it to be in one, so a sea floor that a worldgen mod gives a cave or trench biome still works.
+Cover all nine blocks above the drain with water. Either the drain or the surface of the water above it must be in a biome tagged as an ocean or sea. That includes modded oceans, even when the seabed belongs to a cave or trench biome.
 
 ***
 
 ## <Color id="gold">Powering It</Color>
 
-The drain needs more than 20 AP per tick (configurable). An <ItemLink id="aquatic_catalyst"/> gives:
+The drain needs more than 20 AP per tick. If you power it with an <ItemLink id="aquatic_catalyst"/>, the fuel determines how many catalysts you'll need.
 
 | Fuel | AP per tick |
 |---|---|
 | Prismarine Crystals | 6 |
 | Prismarine Shard | 12 |
-| Prismarine Crystal Shard | 12 |
+| Prismarine Crystal Shard | 20 |
 
 Two catalysts burning shards, merged in a [Laser Junction](laser_manipulation.md), give 24 and run the drain. Four are needed on Prismarine Crystals. A junction splits its power evenly between its outputs, so give it a single output toward the drain.
 
-The beam goes in through a laser port. With the wrench, right-click one of the four middle wall pieces (not a corner). Any face works: the port always faces outward, away from the drain, and a message confirms it. Aim the beam at that wall's outer side. The drain has one port at a time, so wrenching another middle wall moves it, and wrenching the same wall again sets it afresh.
+Right-click any face of one of the four middle wall pieces with the wrench. A message confirms you've set the port. Aim the beam at the wall's outward face. The drain has one port. Wrench another middle wall to move it, or wrench the same piece to set it again.
 
 ***
 
 ## <Color id="gold">Running It</Color>
 
-Shift-right-click the drain with both hands empty to open it. It opens once it has enough power. The valve turns, then the lid swings open over a few seconds. Shift-right-click again to close it.
+With both hands empty, shift-right-click the powered drain to open it. Watch the valve turn and the lid swing up over a few seconds. Shift-right-click again to close it.
 
-If it does not open, a message says how much power it is receiving against what it needs. If it opens but something will stop it pumping, such as missing water or the wrong biome, the message says that too.
+If the drain stays shut, check the message for its incoming AP and the AP it needs. Once it opens, it also tells you about problems such as missing water or the wrong biome.
 
-While open and powered it pumps Salt Water into a 128,000 mB tank. A beam just over 20 AP pumps 500 mB every second, and a stronger beam pumps more in direct proportion with no upper limit: every AP pumps 25 mB a second, so four times the beam pumps four times as much.
+An open, powered drain fills its 128,000 mB tank with Salt Water. Near the threshold of 20 AP it pumps about 500 mB per second. By default each AP adds 25 mB per second, with no upper limit on the pumping rate.
 
 | Beam | Salt Water per second |
 |---|---|
@@ -69,12 +69,12 @@ While open and powered it pumps Salt Water into a 128,000 mB tank. A beam just o
 | 2,000 AP | 50,000 mB |
 | 20,000 AP | 500,000 mB |
 
-Jade shows the drain's current rate. The base rate, the power it needs, how fast the rate grows with the beam (`drainPowerScaling`) and the tank size are all configurable. It is the steady source of Salt Water for the [Mixer](mixer.md), since ocean water in a Bucket stays plain water unless a pack has turned on `collectSaltWater` in `config/nautec-common.toml`.
+Check Jade for the current pumping rate. The drain will supply your [Mixer](mixer.md) even when a bucket dipped in the ocean only collects plain water.
 
-* Take Salt Water out with a pipe on the bottom of the centre block.
+* Take Salt Water out with a pipe on the bottom of the center block.
 * Or right-click any part of the drain with a Bucket or other fluid container. A Bucket fills once the tank holds at least 1,000 mB.
 
-Look at a wall piece with the <ItemLink id="prism_monocle"/> to see how much fluid is stored. With Jade, looking at any part of the drain shows its state (Closed, Opening, Pumping Salt Water, Not enough power, No water above, Not in an ocean, or Tank full) and the power it receives.
+Look at a wall piece with the <ItemLink id="prism_monocle"/> to see how much Salt Water is stored. Jade shows incoming power and the drain's status on any part. If it stops pumping, check for missing water, the wrong biome, or a full tank.
 
 <Color id="gold">Careful</Color>: an open, powered drain pulls everything above it down in a bubble column. Anything that gets into the drain takes drowning damage, dropped items included. Close it before you swim over it.
 
@@ -85,8 +85,6 @@ Look at a wall piece with the <ItemLink id="prism_monocle"/> to see how much flu
 ***
 
 ## <Color id="gold">Stronger Beams</Color>
-
-The Deep Sea Drain pumps more Salt Water on a stronger beam, in direct proportion rather than by the square root rule the machines follow: four times the beam pumps four times as much. The table above lists the rates. A pack can change this with `drainPowerScaling` in `config/nautec-common.toml`; 0.5 gives the square root rule.
 
 See [Stronger Beams](nautec:getting_started/stronger_beams.md) for the rule and every machine it applies to.
 

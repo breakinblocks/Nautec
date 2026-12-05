@@ -18,7 +18,7 @@ item_ids:
   <ItemImage id="atlantic_gold_dish_storage" scale="2"/>
 </Row>
 
-A cabinet for Petri Dishes. Each dish keeps its own slot, so colonies of different strains, sizes and stats never get mixed up.
+Store each Petri Dish in its own slot. Colonies keep their strain, size, and stats even when neighboring slots hold the same strain.
 
 | Block | Dishes |
 |---|---|
@@ -26,13 +26,13 @@ A cabinet for Petri Dishes. Each dish keeps its own slot, so colonies of differe
 | Deep Steel Dish Storage | 96 |
 | Atlantic Gold Dish Storage | 192 |
 
-Each tier is crafted from the one before it, and only Petri Dishes go in, empty or full.
+Craft each tier from the previous one. All tiers accept only Petri Dishes, empty or full.
 
-Right-click it to open it. The screen shows 48 dishes at a time: scroll with the mouse wheel or drag the bar on the right to see the rest. Shift-clicking a dish from your inventory puts it in the first free slot, even one that is scrolled out of view. The count in the corner shows how many dishes it holds.
+Right-click the cabinet to view up to 48 dishes at once. Scroll with the mouse wheel or drag the bar on the right to see more. Shift-click a dish in your inventory to use the first free slot, including slots offscreen. The corner counter shows how many dishes are stored.
 
-Hoppers, pipes and the [Nautechnical Distributor](nautec:getting_started/distributor.md) can put dishes in and take them out through any face. A comparator next to it gives a signal for how full it is.
+Hoppers, pipes, and the [Nautechnical Distributor](nautec:getting_started/distributor.md) can put dishes in and take them out through any face. A comparator next to it gives a signal for how full it is.
 
-Breaking it drops every dish it holds.
+If you break the cabinet, every dish inside will drop where the block was.
 
 <RecipeFor id="aquarine_dish_storage"/>
 

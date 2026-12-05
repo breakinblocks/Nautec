@@ -36,7 +36,7 @@ public final class NTKeybinds {
             "key.nautec.activate_laser", GLFW.GLFW_KEY_L);
 
     public static final Lazy<KeyMapping> TOGGLE_MAGNET_KEYBIND = keyBind(
-            "key.nautec.toggle_magnet", GLFW.GLFW_KEY_UNKNOWN);
+            "key.nautec.toggle_magnet", GLFW.GLFW_KEY_K);
 
     public static final Lazy<KeyMapping> SUBMARINE_DESCEND_KEYBIND = keyBind(
             "key.nautec.submarine_descend", GLFW.GLFW_KEY_C);

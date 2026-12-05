@@ -14,7 +14,7 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="rusty_crate" scale="2"/>
-  Open Crates like a chest, and clean rusty ones in Etching Acid first.
+  A Crate opens like a chest. If it's rusted shut, drop it in Etching Acid first.
 </Column>
 
 ***
@@ -24,9 +24,9 @@ item_ids:
   ### <Color id="aqua">Crate</Color>
 </Row>
 
-A 27 slot container found in geodes and in vanilla shipwreck and ruin loot. Right-click it to open it like a chest. Hoppers can move items in and out of it too.
+Look for this container in geodes and in vanilla shipwreck and ruin loot. Right-click to open it like a chest. Hoppers can insert or remove items.
 
-Breaking a crate drops the crate itself with its contents still inside, opened or not, so you can carry a find home before opening it.
+Break the crate to pick it up. Its contents stay inside even if you've already opened it.
 
 ***
 
@@ -35,9 +35,9 @@ Breaking a crate drops the crate itself with its contents still inside, opened o
   ### <Color id="aqua">Rusty Crate</Color>
 </Row>
 
-A crate rusted shut, found in ruins. It will not open, and hoppers cannot reach its contents, until you etch it: drop it in Etching Acid and it turns into an ordinary Crate with the same loot. Its tooltip and the message you get when you try to open it say the same, and JEI shows the conversion under Item Etching.
+You'll find these in ruins. A Rusty Crate won't open or let hoppers reach the loot. Drop it in Etching Acid to get an ordinary Crate with the same contents. The tooltip and the message when you try to open it both point you to the acid. JEI shows the recipe under Item Etching.
 
-Rusty Crates hold better salvage than plain ones. Break one to carry it; it keeps its loot the same way a Crate does.
+Rusty Crates hold better salvage than plain ones. You can break one to carry its loot to your etching pool.
 
 ***
 
@@ -53,7 +53,7 @@ Drop an item into Etching Acid and it comes out cleaned after the recipe time, 8
 
 JEI lists these under Item Etching.
 
-One etching in three uses up the Etching Acid source block the item is in. Flowing acid is never used up, and neither is the block under the pool. A single acid source in a one block deep pit is enough, as long as you keep a spare bucket to refill it.
+Each etching has a one-in-three chance to use up the acid source the item sits in. Flowing acid and the block under the pool stay in place. A pit one block deep works. Keep a spare bucket handy to refill it.
 
 ***
 
@@ -64,4 +64,4 @@ One etching in three uses up the Etching Acid source block the item is in. Flowi
 
 <RecipeFor id="etching_acid_bucket"/>
 
-The [Mixer](nautec:laser_chemistry/mixer.md) makes it from Salt Water once you have one, either from a Pufferfish, Gunpowder and Bone Meal or from 2 <ItemLink id="crude_glycerin"/> and Bone Meal, a byproduct of [refining biodiesel](nautec:getting_started/combustion_dynamo.md). Etching Acid is thick: you sink in it and wade slowly, and mobs path around it. The [Abyssal Pressure Forge](nautec:deep_engineering/pressure_forge.md) also runs on it.
+In a [Mixer](nautec:laser_chemistry/mixer.md), mix Salt Water and Bone Meal with a Pufferfish and Gunpowder, or use 2 <ItemLink id="crude_glycerin"/> from [refining biodiesel](nautec:getting_started/combustion_dynamo.md) in place of the fish and Gunpowder. You'll sink and move slowly in the acid. Mobs walk around it. The [Abyssal Pressure Forge](nautec:deep_engineering/pressure_forge.md) also uses it.

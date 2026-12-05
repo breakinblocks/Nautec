@@ -9,7 +9,7 @@ navigation:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="submarine" scale="2"/>
-  The Sea Scout submersible, its modules and dock, and the Wave Jet.
+  Take a passenger out in a Sea Scout, or swim with a handheld Wave Jet on a solo dive.
 </Column>
 
 ***

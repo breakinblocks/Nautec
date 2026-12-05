@@ -12,20 +12,18 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="shield_module" scale="2"/>
-  Power instead of hull.
+  Use the Sea Scout's power cell to absorb hits or drive nearby creatures back.
 </Column>
-
-The Shield Module spends stored power to absorb damage to the hull, and can be fired to blast everything around the hull away.
 
 ***
 
 ## <Color id="gold">Passive Shield</Color>
 
-While the module is installed, in any slot, hits on the hull are paid for from the cell first: 10,000 power for every heart the shield absorbs. The hull's armour reduces the hit before the shield takes it, so the power only covers what gets through. If the cell cannot cover all of it, the rest goes to the hull.
+Install the shield in any slot. The hull's armor reduces each hit first. The shield then draws 10,000 power from the Sea Scout's cell for each heart it absorbs. If there's too little charge left, the hull takes the remaining damage.
 
 A full cell absorbs up to 100 hearts, but the same cell also runs the thrusters and keeps the crew breathing. Watch the PWR row in a fight, because a long one can drain the cell and cut your air.
 
-The shield covers hits that armour reduces. Damage that ignores armour, such as magic, fire or a Warden's sonic boom, goes straight to the hull.
+Damage that bypasses armor goes straight through the shield to the hull. That includes magic, fire, and a Warden's sonic boom.
 
 ***
 
@@ -39,11 +37,9 @@ The shield covers hits that armour reduces. Damage that ignores armour, such as 
 | Stun | 3 seconds |
 | Cooldown | 5 seconds |
 
-Fire the module and a ring bursts out from the hull. Every living thing within 5 blocks, apart from the hull's own crew, takes 10 damage, is knocked away from the hull and is Stunned for 3 seconds. A stunned creature cannot move or attack, and forgets what it was chasing.
+Fire the module to send a ring out from the hull. It knocks back every living thing within 5 blocks except your crew, deals 10 damage, and applies Stunned for 3 seconds. A stunned creature loses its target and can't move or attack.
 
-The discharge hits players, pets and passive creatures as well as hostile ones, so make sure only what you want hurt is near the hull.
-
-All the figures are configurable.
+Other players, pets, and passive creatures can all be hit. Give them room before you fire.
 
 ***
 
