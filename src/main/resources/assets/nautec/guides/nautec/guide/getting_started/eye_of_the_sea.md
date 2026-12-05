@@ -12,16 +12,16 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="eye_of_the_sea" scale="2"/>
-  An ocean Eye of Ender that you keep. Throw it and it flies toward the nearest structure it is seeking.
+  Throw this reusable eye to find a structure or ocean biome.
 </Column>
 
 ***
 
 ## <Color id="gold">Throwing It</Color>
 
-Right-click to throw the eye. It hums for a moment while it searches (a message above your hotbar says so, and you cannot throw it again until the search ends), then it rises and flies toward the nearest matching structure, the same way an Eye of Ender does, then bursts into bubbles after about four seconds. It never drops and is never used up, so you can throw it as often as you like, with a two second wait between throws.
+Right-click to throw the eye. It hums while it searches, and a message appears above your hotbar. Once it finds a match, it flies toward the target like an Eye of Ender, then bursts into bubbles after about four seconds. The eye should never be destroyed unlike an eye of ender.. Wait for the search to finish and allow the cooldown to complete between throws.
 
-If nothing matching is within about 1,600 blocks (3,200 blocks for a biome), the eye stays in your hand and a message says so.
+If nothing matching is within about 1,600 blocks (3,200 blocks for a biome), the eye stays in your hand and a message will tell you it didn't find a target.
 
 Crystal Geodes are buried under the ocean floor, so when the eye starts circling or dropping, the middle of the geode is under you. Dig straight down from there.
 
@@ -44,20 +44,16 @@ Sneak and right-click to switch what the eye seeks. The tooltip and a message ab
 | Bioluminescent Groves | the nearest Bioluminescent Grove biome |
 | Hydrothermal Vents | the nearest Hydrothermal Vents biome |
 
-A new eye starts on Crystal Geodes, and each eye remembers its own target. Gateways you build yourself are not targets. A biome target flies to the edge of the nearest patch of that biome. See [Structures](structures.md) for what each one holds.
+Each eye keeps the last target you assigned to it. It skips player-built Gateways. When searching for a biome, the eye points to the nearest edge of that biome, not the center. See [Structures](structures.md) for what you can find at the structure targets.
 
 ***
 
 ## <Color id="gold">Luck on the Water</Color>
 
-Every throw that finds a target also stirs up the water around you. For the next 5 minutes, [lucky fishing zones](fishing.md) form near you twice as often. Throwing again restarts the 5 minutes.
+After a successful throw, [lucky fishing zones](fishing.md) form near you twice as often for 5 minutes. Another successful throw restarts the timer.
 
 ***
 
 ## <Color id="gold">Crafting</Color>
 
-An Ender Pearl and a Prismarine Shard, crafted together in any arrangement.
-
 <Recipe id="nautec:eye_of_the_sea"/>
-
-The search range, the wait between throws, and the length and strength of the fishing boost are in `config/nautec-common.toml`.

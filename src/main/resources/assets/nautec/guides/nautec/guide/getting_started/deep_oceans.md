@@ -12,12 +12,12 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="luminescent_algae" scale="2"/>
-  NauTec adds four ocean biomes, each with its own plants and creatures.
+  In the four NauTec ocean biomes, water clarity and depth can help you tell where you're diving.
 </Column>
 
-The four biomes are added alongside the vanilla oceans rather than replacing them. They only generate in chunks that have not been generated yet, so in an existing world you find them past the edge of explored ground.
+NauTec's four biomes generate alongside the vanilla oceans. If Nautec was added to an existing world, explore beyond the chunks you've already visited to find them.
 
-All four count as oceans. The [Deep Sea Drain](nautec:laser_chemistry/drain.md), lucky fishing zones, NauTec structures, vanilla ocean ruins and shipwrecks all work in them, and so does bucket Salt Water collection when a pack turns on `collectSaltWater` in `config/nautec-common.toml`.
+All four support the [Deep Sea Drain](nautec:laser_chemistry/drain.md), lucky fishing zones, NauTec structures, vanilla ocean ruins, and shipwrecks. If your pack enables `collectSaltWater` in `config/nautec-common.toml`, you can also collect Salt Water there with a bucket.
 
 NauTec also makes oceans deeper than vanilla. With Tectonic installed, Tectonic decides ocean depth instead.
 
@@ -32,10 +32,10 @@ NauTec also makes oceans deeper than vanilla. With Tectonic installed, Tectonic 
 
 ## <Color id="gold">Abyssal Trench</Color>
 
-The deepest and darkest of the four, with near-black water and drifting motes.
+The deepest and darkest of the four, with near-black water and sparse drifting motes scattered about.
 
 * Drowned spawn far more often than in other oceans, and the Abyssal Maw hunts in the dark below y 40.
-* Abyssal Coral grows on the floor. Silt Skippers, cod, squid and glow squid swim here.
+* Abyssal Coral grows on the floor. Look for Silt Skippers and glow squid nearby.
 * <ItemLink id="budding_prismarine"/> forms in the top of the sea floor. Look for its faint glow.
 * The best place for the [Abyssal Pressure Forge](nautec:deep_engineering/pressure_forge.md), which needs depth and a column of water above it.
 
@@ -45,13 +45,13 @@ The deepest and darkest of the four, with near-black water and drifting motes.
 
 Clear teal water with glowing spores drifting through it.
 
-* Deep Kelp, Luminescent Algae, seagrass and sea pickles on the floor, and Glow Polyp spreading over stone on floors, walls and ceilings.
-* Lantern Jellies, Silt Skippers and extra glow squid.
+* Deep Kelp and Luminescent Algae grow on the floor. Look for Glow Polyp on stone walls and ceilings as well as underfoot.
+* Lantern Jellies, Silt Skippers, and extra glow squid.
 * Budding Prismarine forms in the top of the sea floor, as in the Trench.
 
 ### Glow Grottos
 
-Flooded caves hollowed out under the grove floor, reached by a narrow shaft down from the sea bed. Glow Polyp covers the walls and Luminescent Algae and sea pickles light the floor, so they are bright enough to find from the shaft.
+Look for a narrow shaft in the grove floor. Below it's a flooded cave with Glow Polyp on the walls. Luminescent Algae and sea pickles light the floor enough for you to see it from the shaft.
 
 * Each grotto holds one <ItemLink id="budding_prismarine"/> in its floor, often with Prismarine Clusters already grown.
 * About one in three has a <ItemLink id="rusty_crate"/> on the floor with salvage inside.
@@ -69,11 +69,11 @@ Murky brown water over a floor patched with basalt and magma, with bubbles risin
 
 ### Vent Fields
 
-Clusters of two to five black chimneys of basalt and blackstone rising from the floor, the tallest up to eight blocks. Each is capped with a <ItemLink id="hydrothermal_vent"/> pouring out smoke and bubbles, with magma inside and under it and Vent Tubeworms crowded around the base.
+Look for groups of two to five basalt and blackstone chimneys, up to eight blocks tall. A <ItemLink id="hydrothermal_vent"/> at each tip gives off smoke and bubbles. There's magma inside and below each chimney, with Vent Tubeworms around the base.
 
-* The chimney walls are studded with copper, iron and gold ore.
+* The chimney walls are studded with copper, iron, and gold ore.
 * A Hydrothermal Vent burns anything that stands on it, like magma. Sneak to cross it safely.
-* Mine it with a pickaxe to take it home. A [Thermal Vent Tap](nautec:getting_started/ocean_generators.md) sitting over it counts it as three heat sources, as much as three magma blocks.
+* Mine the vent with a pickaxe to move it. A [Thermal Vent Tap](nautec:getting_started/ocean_generators.md) placed above the vent gets as much heat as it would from three magma blocks.
 
 ***
 
@@ -81,16 +81,10 @@ Clusters of two to five black chimneys of basalt and blackstone rising from the 
 
 Bright, clear shallow water.
 
-* Coral, sea pickles and patches of prismarine in the sea floor, with Prismarine Fronds growing between them.
-* <ItemLink id="budding_prismarine"/> sits in the top of the sea floor and in the prismarine patches. It is the easiest place to find one.
-* Tropical fish, Silt Skippers, squid and dolphins.
+* Coral, sea pickles, and patches of prismarine in the sea floor, with Prismarine Fronds growing between them.
+* <ItemLink id="budding_prismarine"/> sits in the top of the sea floor and in the prismarine patches. It's the easiest place to find one.
+* Tropical fish, Silt Skippers, squid, and dolphins.
 
 ***
-
-## <Color id="gold">For Pack Makers</Color>
-
-`enableBiomeInjection` in `config/nautec-worldgen.toml` turns the biomes off. Packs using a custom overworld preset should add it to `injectableWorldPresets`. With Lithostitched installed, placement comes from the biome injector files in `data/nautec/lithostitched/biome_injector` instead, which also covers Terralith and Tectonic.
-
-The biome tag `nautec:has_budding_prismarine` lists the non-NauTec biomes that get the odd Budding Prismarine in their sea floor, Warm Ocean and Deep Lukewarm Ocean by default. Add another mod's warm oceans to it to give them the same. `nautec:budding_prismarine_grafting` lists where Lithophiles can be grafted from it, and already includes the first tag.
 
 Plants and creatures are covered in [Life in the Deep](deep_life.md).

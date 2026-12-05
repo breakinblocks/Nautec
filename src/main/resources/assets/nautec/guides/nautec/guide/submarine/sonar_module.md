@@ -12,10 +12,10 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="sonar_module" scale="2"/>
-  Ore and hostiles through rock.
+  Scan for ore veins and hostile creatures on the far side of rock.
 </Column>
 
-One Sonar Module ping marks every ore vein within 48 blocks and every hostile creature within 32 blocks, through solid rock, and gives the crew night vision.
+Ping to see ore veins within 48 blocks and hostile creatures within 32 blocks, even through rock. Everyone aboard also gets night vision.
 
 ***
 
@@ -28,13 +28,13 @@ One Sonar Module ping marks every ore vein within 48 blocks and every hostile cr
 | Hostile range | 32 blocks |
 | Cooldown | 45 seconds |
 
-Fire it and a ring sweeps out from the hull through the terrain. Each ore vein is outlined as the ring reaches it, coloured by the kind of ore, and stays marked through the rock for 45 seconds, fading at the end. Anything that counts as ore in the common ore tag shows up, so ores from other mods appear too.
+Fire it and a sphere of light will sweep out from the hull through the terrain. Each ore vein is outlined as the scan reaches it, colored by the kind of ore, and stays marked through the rock for 45 seconds, fading at the end. Anything that counts as ore in the common ore tag shows up, so ores from other mods appear too.
 
 Hostile creatures within 32 blocks of the ping are outlined in red for the same 45 seconds, following them as they move, and also glow for 15 seconds.
 
-Everyone aboard gets 45 seconds of night vision, which matters in deep water where little light reaches.
+Everyone aboard gets 45 seconds of night vision with each ping.
 
-Both ranges are measured from where the hull was when it pinged, so ping again after moving to scan new ground. The power cost, hostile range and cooldown are configurable.
+Both ranges are measured from where the hull was when it pinged, so ping again after moving to scan new ground. Your pack can change the cost per ping, hostile detection radius, and cooldown.
 
 ***
 
