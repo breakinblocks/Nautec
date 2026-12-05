@@ -30,7 +30,7 @@ Wear the monocle in your helmet slot or the Monocle curio slot. Look at a NauTec
 | <ItemLink id="bacterial_fuel_cell"/> | Output (AP per tick), Purity, and Fuel, or No colony |
 | <ItemLink id="pressure_forge"/> | Any synthesizer fitted, then Under pressure, Acid (mb), and Purity, or what depth and water it still needs |
 | <ItemLink id="resonance_chamber"/> | Charge, Ceiling, and Purity, or Cracked while it cools down |
-| <ItemLink id="gateway"/> and its ring | Its Address; whether it is open, ready, idle, out of power, held shut by redstone, or blocked; whether it is a wild ring; and its stored power |
+| <ItemLink id="gateway"/> and its ring | Its Address; whether it is open, ready, idle, out of power, held shut by a redstone signal, or blocked; whether it is a wild ring; and its stored power |
 | <ItemLink id="submarine_dock"/> | Whether a Sea Scout is docked |
 | Deep Sea Drain wall | Power and Fluid Stored |
 | <ItemLink id="bubble_anchor"/> | Its status, the field size, and the fuel left or what it ends as |

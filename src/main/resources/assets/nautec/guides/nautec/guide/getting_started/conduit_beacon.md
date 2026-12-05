@@ -12,28 +12,26 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="conduit_beacon" scale="2"/>
-  A laser powered Conduit that also keeps mobs from spawning around your base.
+  A laser-powered Conduit that keeps mobs from spawning around your base.
 </Column>
 
-Build it the way you build a vanilla Conduit: the beacon sits in water, with the 3 x 3 x 3 space around it all water, inside a frame of Prismarine, Prismarine Bricks, Dark Prismarine or Sea Lanterns. It needs at least 16 frame blocks to start, and a full frame is 42.
+Build the frame like you would for a vanilla Conduit. Surround the beacon with water in a 3 x 3 x 3 space and use Prismarine, Prismarine Bricks, Dark Prismarine, or Sea Lanterns for the frame. It takes at least 16 frame blocks to activate. A full frame has 42.
 
-While it runs, it does two things:
+The frame size sets how far Conduit Power reaches. Spawn prevention has its own radius.
 
-* It gives Conduit Power to players in water or rain, the same as a Conduit with the same frame. A 16 block frame reaches 32 blocks, and a full frame reaches 96.
-* No hostile, passive or ambient mob spawns naturally within 128 blocks of it, horizontally, at any height. Spawners, spawn eggs, breeding, raids and water creatures such as fish and squid are not affected.
+* If you're in water or rain, a 16-block frame gives you Conduit Power within 32 blocks. A full frame reaches 96 blocks.
+* The beacon prevents natural spawns of hostile, passive, and ambient mobs within 128 blocks horizontally. That protection extends all the way above and below the beacon. Spawners, spawn eggs, breeding, raids, and water creatures such as fish and squid aren't affected.
 
 ***
 
 ## <Color id="gold">Power</Color>
 
-Point a laser beam at the beacon. Every frame position in line with it is part of the frame, so leave one gap for the beam: a frame slot with a beam coming through it counts as filled, so a full frame still reaches 96 blocks.
+Leave a gap in the frame and aim the beam through it at the beacon. The beam counts as a frame block where it passes through, so you can still reach the full 96 blocks.
 
-The beacon stores up to 5,000 AP. Incoming power fills the store, and the beacon runs from it at 50 AP per tick, so it keeps going for about 5 seconds after the beam stops. Any purity works.
+The beacon stores up to 5,000 AP and uses 50 AP per tick. A full store keeps it running for about 5 seconds after the beam stops. Any purity works.
 
 A redstone signal on the beacon or on any of its frame blocks turns it off. Since the beacon is always surrounded by water, put a lever or a redstone line on a frame block.
 
-Look at it through a <ItemLink id="prism_monocle"/> to see its status, frame size, reach and stored power.
-
-The power use, the store and the spawn radius are `conduitBeaconPowerUsage`, `conduitBeaconBuffer` and `conduitBeaconSpawnRadius` in `config/nautec-common.toml`.
+Look at it through a <ItemLink id="prism_monocle"/> to see its status, frame size, reach, and stored power.
 
 <RecipeFor id="conduit_beacon"/>

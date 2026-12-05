@@ -10,10 +10,10 @@ navigation:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="submarine" scale="2"/>
-  Keys, steering and the readout.
+  Steer the Sea Scout, switch to free look, and check the pilot's readout.
 </Column>
 
-The pilot drives the Sea Scout with the normal movement keys and steers it by looking, and gets a power and hull readout plus a module bar in place of the hotbar.
+Use your movement keys to drive and look where you want to steer. Your module bar takes the place of your hotbar.
 
 ***
 
@@ -24,46 +24,46 @@ The pilot drives the Sea Scout with the normal movement keys and steers it by lo
 | W | Throttle forward |
 | S | Reverse, at half thrust |
 | Sprint (Ctrl) held with W or S | 60% more thrust |
-| Mouse | Steer: the nose follows your view |
+| Mouse | Point the nose where you want to go |
 | Space | Rise |
 | C | Dive |
-| Hold right mouse (use) | Free look: look around without steering, and see through the hull in first person |
+| Hold right mouse (use) | Look around without steering. In first person you can see through the hull. |
 | 1 to 9, or mouse wheel | Select a module slot |
 | Left mouse, or F | Fire the selected module |
 | Ctrl + H | Move the readout |
 | Sneak (Shift) | Climb out |
 
-C, F and Ctrl + H are NauTec key bindings, listed in the Controls screen as Sea Scout Descend, Fire Sea Scout Module and Reposition Sea Scout HUD. Rebind them there. While you pilot, F only fires modules, so it does not swap your hands or toggle a Wave Jet light.
+C, F, and Ctrl + H are NauTec key bindings, listed in the Controls screen as Sea Scout Descend, Fire Sea Scout Module, and Reposition Sea Scout HUD. Rebind them there. While you pilot, F only fires modules, so it doesn't swap your hands or toggle a Wave Jet light.
 
 ***
 
 ## <Color id="gold">Steering</Color>
 
-There is no turn key. The hull turns to follow where you look, and under water it pitches up or down as far as 75 degrees. Let go of the right mouse button after free look and your view snaps back to the nose.
+Underwater, look up or down to pitch the hull as far as 75 degrees. After free look, release the right mouse button and your view will return to the nose.
 
-In first person the hull fades while you hold free look, so you can look straight down through the floor. Set how solid it stays with the client config option `submarineFreeLookHullOpacity`.
+In first person, the hull fades when you hold free look. Use it to check the seafloor directly beneath you.
 
-The hull only turns if it has room to. Look into rock and it holds its heading rather than clipping through, so back off or rise before turning in a tight cave. Its collision follows the real shape of the hull as it turns. It only collides with blocks: fish and other creatures in the way get shoved aside.
+If a cave wall leaves too little room to turn, the hull will hold its heading. Back off or rise before trying again. Fish and other creatures will move aside as you pass.
 
-On the surface the hull stays level and the thrusters work at about a third of their strength, with rising and diving weaker too. Get under water before you expect speed.
+On the surface the hull stays level. The thrusters give about a third of their usual thrust, and rising and diving are weaker too. Submerge for full speed.
 
-With a [Flight Module](flight_module.md) installed, the hull flies instead: out of the water it steers and pitches just as it does under water, Space and C rise and dive at full strength, and it moves half again as fast.
+With a [Flight Module](flight_module.md) fitted, you can steer and pitch in the air just as you would underwater. Space and C give full thrust up and down, and you fly 50% faster.
 
-Thrust needs power. With the cell empty the hull drifts.
+If the cell runs dry, the thrusters will cut out and the hull will drift.
 
-The third person camera sits 10 blocks back while you ride, so you can see the whole hull. The distance is configurable (`submarineCameraDistance`).
+Switch to third person for a view of the whole hull.
 
 ***
 
 ## <Color id="gold">The Readout</Color>
 
-Taking the pilot's seat puts a panel on screen with two rows, PWR for the cell and HULL for the hull, each with a percentage. The control scheme is listed under it.
+When you take the pilot's seat, the readout shows your remaining charge (PWR) and hull health (HULL) as percentages. You'll find the controls just below those two rows.
 
 * PWR flashes below 20% and reads CHG when the cell is empty.
 * HULL turns red below 35% and flashes below 15%.
 
-The panel replaces the vanilla vehicle hearts, the hotbar and the experience level while you pilot. The nine module slots take the hotbar's place at the bottom of the screen (see [Modules](submarine_modules.md)).
+While you're piloting, the panel replaces the vehicle hearts and experience display. Use the nine slots at the bottom of the screen to select a [module](submarine_modules.md).
 
-Press Ctrl + H at any time to open the positioning screen, drag the panel where you want it, and press Esc or Ctrl + H again to save. The position is kept in the client config.
+Press Ctrl + H, drag the readout where you want it, then press Esc or Ctrl + H again to save its position.
 
-The passenger in the back sees none of this and keeps their normal hotbar.
+Passengers keep their normal hotbar and don't see the pilot's readout.

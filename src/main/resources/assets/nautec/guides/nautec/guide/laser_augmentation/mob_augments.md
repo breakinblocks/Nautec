@@ -15,10 +15,10 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="dolphin_fin" scale="2"/>
-  Four augments come from organs dropped by vanilla ocean mobs.
+  You can use organs from four vanilla ocean mobs as body augments.
 </Column>
 
-Each organ is installed at the [Augmentation Station](augmentation_station.md) as it drops, with no crafting.
+Install the dropped organ directly at the [Augmentation Station](augmentation_station.md).
 
 ***
 
@@ -29,7 +29,7 @@ Each organ is installed at the [Augmentation Station](augmentation_station.md) a
 
 Slot: Eyes. Drops from Guardians, about one kill in forty.
 
-Hold L to fire a guardian beam at the first living thing along your line of sight, up to 15 blocks away. It stops at the first solid block, so you need a clear line to the target. Water does not stop it. Each hit deals 3 magic damage (configurable, `guardianAugmentDamage`), and it keeps firing for as long as you hold the key, with no cooldown and no power cost.
+Hold L to fire a guardian beam up to 15 blocks. The beam can pass through water and hits the first living thing in its path for 3 magic damage per hit. A solid block will stop it. You can keep firing as long as you hold L, with no cooldown or power cost.
 
 It shares the Eyes slot with Abyssal Eyes.
 
@@ -42,7 +42,7 @@ It shares the Eyes slot with Abyssal Eyes.
 
 Slot: Body. Drops from Dolphins, about one kill in five.
 
-Gives you Dolphin's Grace II whenever your head is under water, so you swim much faster. It takes the Body slot, the same one as flight and Photophore Skin.
+While your head is underwater, you'll get Dolphin's Grace II for faster swimming. Choose between the fin, flight, and Photophore Skin for your Body slot.
 
 ***
 
@@ -53,7 +53,7 @@ Gives you Dolphin's Grace II whenever your head is under water, so you swim much
 
 Slot: Lungs. Drops from Drowned, about one kill in twenty.
 
-Keeps your air bar full while you are under water, so you never drown. It is the only augment for the Lungs slot, so it never competes with anything.
+Your air bar stays full underwater, so you can't drown. This is the only augment that uses the Lungs slot.
 
 ***
 
@@ -62,8 +62,8 @@ Keeps your air bar full while you are under water, so you never drown. It is the
   ### <Color id="aqua">Eldritch Heart</Color>
 </Row>
 
-Slot: Heart. Drops from Elder Guardians: each one has roughly a three in five chance to drop at least one.
+Slot: Heart. About three in five Elder Guardians will drop at least one.
 
-While you are in water it heals you half a heart every second.
+While you're in water, the Eldritch Heart heals you for half a heart every second.
 
 You also need one to craft the Augmentation Station, so keep the first one for that. It shares the Heart slot with the Auxiliary Ventricle from [Crafted Augments](crafted_augments.md), which doubles your maximum health instead.

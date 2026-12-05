@@ -68,6 +68,6 @@ In each Crystal Geode (see [Structures](structures.md)), there's room to drop it
 * Load the catalyst with any fuel. The crystal's bottom block now fires a purity 3.0 beam straight down into the floor.
 * Drop your items into the gap under the crystal so they lie on the floor inside that beam.
 
-Keep the catalyst fed. When it runs dry the crystal's beams stop and every item in them starts over.
+Keep the catalyst stocked with fuel. When it runs dry the crystal's beams stop and every item in them starts over.
 
 <Color id="gold">Tip</Color>: beams burn anything standing in them. Drop items in from the side instead of stepping under the crystal.

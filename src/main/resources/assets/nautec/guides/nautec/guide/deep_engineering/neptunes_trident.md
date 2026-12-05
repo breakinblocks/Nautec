@@ -12,10 +12,10 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="neptunes_trident" scale="2"/>
-  An unbreakable trident that returns to you and releases a tidal shockwave where it hits.
+  Throw Neptune's Trident for a tidal shockwave on impact. It returns to you and never breaks.
 </Column>
 
-Neptune's Trident works like a vanilla trident with higher damage. It never breaks, and it always flies back to you at the speed of Loyalty III. Hold use and let go to throw it; attack with it to use it in melee.
+Hold use and release to throw, or attack normally for a melee strike. The trident deals more damage than a vanilla trident and flies back at Loyalty III speed.
 
 ***
 
@@ -33,35 +33,33 @@ Melee swings sweep like a sword, hitting creatures next to your target.
 
 ## <Color id="gold">Tidal Shockwave</Color>
 
-The first thing a thrown trident hits, a creature or a block, releases a tidal shockwave there. A lightning strike shows where it went off; that strike is only visual and starts no fires.
+The first block or creature a thrown trident hits triggers a tidal shockwave. A flash of lightning marks the impact without starting fires.
 
-* It hits everything within 5 blocks for 14 damage at the centre, falling to 7 at the edge, and knocks them away from the centre.
+* The wave knocks targets away from the center. Damage falls from 14 at the center to 7 at its 5-block edge.
 * Each level of Sharpness adds 3 damage. Each level of Knockback adds to the push.
-* It does not hit you, your tamed pets, your teammates, or players in creative or spectator mode.
-* After a shockwave, the trident needs 3 seconds before it can release another. You can keep throwing it during that time; those throws just hit without a shockwave. The trident's inventory slot shows the time left.
-
-Radius, damage, the per-level bonuses and the cooldown are in `config/nautec-common.toml` (`tridentShockwaveRadius`, `tridentShockwaveDamage`, `tridentShockwaveDamagePerSharpness`, `tridentShockwaveKnockback`, `tridentShockwaveKnockbackPerLevel`, `tridentShockwaveCooldown`).
+* You're safe from your shockwave, as are your tamed pets, teammates, and players in creative or spectator mode.
+* The shockwave has a 3-second cooldown, shown on the trident's inventory slot. You can still throw and hit targets while it recharges.
 
 ***
 
 ## <Color id="gold">Enchantments</Color>
 
-It takes the trident enchantments and the sword ones:
+You can use the following enchantments on Neptune's Trident.
 
-* Impaling, Riptide and Channeling
-* Sharpness, Smite, Bane of Arthropods, Knockback, Fire Aspect, Looting and Sweeping Edge
+* Impaling, Riptide, and Channeling
+* Sharpness, Smite, Bane of Arthropods, Knockback, Fire Aspect, Looting, and Sweeping Edge
 * Curse of Vanishing
 
-Loyalty is already built in, and it never needs Unbreaking or Mending. As on any trident, only one of Sharpness, Smite, Bane of Arthropods and Impaling can go on it. Sharpness is the one that also raises shockwave damage. Riptide and Channeling cannot go on together.
+The trident has built-in Loyalty and never wears out, so it needs neither Unbreaking nor Mending. Choose one of Sharpness, Smite, Bane of Arthropods, or Impaling. Only Sharpness also increases shockwave damage. Riptide and Channeling are mutually exclusive.
 
-With Riptide, using it in water or rain launches you instead of throwing it, so a Riptide trident releases no shockwave. Channeling calls a real lightning bolt on a target under open sky during a thunderstorm, the same as a vanilla trident.
+With Riptide, using the trident in water or rain will launch you. Since you haven't thrown the trident, there won't be a shockwave. Channeling strikes a target with lightning if it's under open sky during a thunderstorm, just like a vanilla trident.
 
-Its enchantability is very low, so use books on an anvil rather than an enchanting table.
+The trident's enchantability is low. Apply books at an anvil.
 
 ***
 
 ## <Color id="gold">Getting One</Color>
 
-The recipe uses materials from the [Resonance Chamber](resonance_chamber.md) and the [Abyssal Pressure Forge](pressure_forge.md), so get both running first. See [Deep Materials](materials.md).
+You'll need materials from the [Resonance Chamber](resonance_chamber.md) and the [Abyssal Pressure Forge](pressure_forge.md). Find their recipes in [Deep Materials](materials.md).
 
 <Recipe id="nautec:neptunes_trident"/>

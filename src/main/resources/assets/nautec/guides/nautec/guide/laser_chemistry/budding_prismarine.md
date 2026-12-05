@@ -21,9 +21,9 @@ item_ids:
 
 ## <Color id="gold">Finding It</Color>
 
-The easiest place to find it is the Prismarine Reef, where about every other chunk has some in the top of the sea floor and in the prismarine patches. It also forms in the top of the sea floor of the Abyssal Trench and the Bioluminescent Grove, and in the floor of every Glow Grotto. Vanilla Warm Oceans and Deep Lukewarm Oceans have the odd one in the top of the sea floor too. Fishing in a lucky zone in the Abyssal Trench can also bring one up as treasure. Mine it with Silk Touch and place it wherever you want to farm it.
+Start in a Prismarine Reef. About every other chunk has Budding Prismarine near the surface of the seabed or in a prismarine patch. You'll also find it in the seabed of the Abyssal Trench and the Bioluminescent Grove, and in the floor of every Glow Grotto. In vanilla Warm Oceans and Deep Lukewarm Oceans it's an occasional seabed find. In the Abyssal Trench, lucky fishing zones can give it as treasure. Use a Silk Touch pickaxe to collect a growing block for your farm.
 
-The block gives off a faint glow and the odd sparkle, so look for a dim light on the sea floor, which is easiest at night. To reach the right biome, set an <ItemLink id="eye_of_the_sea"/> to Prismarine Reefs and throw it.
+At night it's easier to spot the block's faint glow and occasional sparkle on the seabed. To find a reef, set an <ItemLink id="eye_of_the_sea"/> to Prismarine Reefs and throw it.
 
 A <ItemLink id="grafting_tool"/> scrapes Lithophiles off it in any of those biomes.
 
@@ -31,7 +31,7 @@ A <ItemLink id="grafting_tool"/> scrapes Lithophiles off it in any of those biom
 
 ## <Color id="gold">Growth Stages</Color>
 
-Buds sprout on any face that has air or a water source block next to it, so a block on the sea floor grows just as well as one in a cave. Each bud grows in place through four stages:
+Leave air or a water source block against each face where you want buds. They grow just as well on the seabed as in a cave. Watch for four stages of growth.
 
 <Row>
   <ItemImage id="small_prismarine_bud"/>
@@ -46,8 +46,8 @@ Small Prismarine Bud, Medium Prismarine Bud, Large Prismarine Bud, then Prismari
 
 ## <Color id="gold">Harvesting</Color>
 
-Wait for the Prismarine Cluster. Breaking one drops two <ItemLink id="prismarine_crystal_shard"/>s, more with Fortune, and a new bud starts in its place later.
+Wait for a Prismarine Cluster before harvesting. It drops two <ItemLink id="prismarine_crystal_shard"/>s, or more with Fortune. If you leave the Budding Prismarine in place, another bud can grow there.
 
 Buds broken early drop nothing unless you use Silk Touch, which picks up the bud or cluster itself. Harvest only what grows on the Budding Prismarine block.
 
-To move the block itself, mine it with a Silk Touch pickaxe. Mined with any other pickaxe it breaks into 4 to 6 Prismarine Crystal Shards and stops growing anything.
+Use a Silk Touch pickaxe if you need to move the growing block. Any other pickaxe breaks it into 4 to 6 Prismarine Crystal Shards, ending your supply.

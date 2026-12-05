@@ -18,12 +18,12 @@ item_ids:
 
 ## <Color id="gold">How a Beam Works</Color>
 
-Every NauTec machine runs on Aquatic Power, carried by a laser beam. A beam is a rate, measured in AP per tick. Nothing along the way stores it, and machines do not use it up: a machine runs as long as enough AP per tick is arriving.
+A laser beam delivers Aquatic Power in AP per tick. Relays pass that power on as it arrives. Check that the receiving machine gets the AP per tick it needs to run.
 
-* A beam travels in a straight line, up to 16 blocks from most laser blocks and 64 from a relay (both configurable).
-* The first block with a hitbox in its path stops it. Water, glass and glass panes do not, stained glass included, so you can box a beam in glass to keep people out of it. A low laser block such as the Charger catches a beam coming from the side, even though the beam runs over its top.
-* It only connects when the block at the far end accepts a beam on the face it hits. Connections are rechecked every half second.
-* A powered beam burns any mob or player standing in it, twice a second. The damage of each hit grows with the square root of the beam's power, the same curve machines speed up by: a 10 AP beam deals 3 damage (a heart and a half), a 40 AP beam 6, a 160 AP beam 12 and a 1,000 AP beam 30. Fire Resistance blocks it. `laserDamage`, `laserDamageReferencePower`, `laserDamageScaling` and `laserDamageMax` in `config/nautec-common.toml` change it.
+* A beam travels in a straight line, up to 16 blocks from most laser blocks and 64 from a relay.
+* A block with a hitbox stops the beam unless it lets laser light through. Water, glass, and glass panes, including stained glass, let you enclose a beam without cutting it off. Low receivers such as the Charger can receive a beam through a side face even when it looks high enough to pass over them.
+* It only connects when the block at the far end can receive the beam through the face it hits.
+* A powered beam burns you and any mobs that cross it twice a second. Quadruple the power and each hit will do twice the damage. A 10 AP beam deals 3 damage per hit, and a 40 AP beam deals 6. Fire Resistance blocks the damage.
 * An item dropped into a powered beam can be changed by [Item Transformation](nautec:getting_started/item_transformation.md).
 
 Beams also carry purity, which some recipes need. See [Beam Optics](nautec:deep_engineering/beam_optics.md) for how routing changes it.
@@ -42,7 +42,7 @@ Beams also carry purity, which some recipes need. See [Beam Optics](nautec:deep_
 | [Fishing Station](fishing_station.md) | 1 or more |
 | [Confined Spawner](confined_spawner.md) | 50 to run nonstop (less runs it in bursts) |
 
-An <ItemLink id="aquatic_catalyst"/> burning Prismarine Shards sends 12 AP per tick, and burning Prismarine Crystal Shards it sends 20. Burning Prismarine Crystals it sends 6. The machine requirements above are configurable.
+An <ItemLink id="aquatic_catalyst"/> produces 12 AP per tick on Prismarine Shards, 20 on Prismarine Crystal Shards, and 6 on Prismarine Crystals.
 
 ***
 
@@ -51,9 +51,11 @@ An <ItemLink id="aquatic_catalyst"/> burning Prismarine Shards sends 12 AP per t
   ### <Color id="aqua">Prismarine Laser Relay</Color>
 </Row>
 
-Takes a beam in at the back and sends it out the front, up to 64 blocks (`relayLaserDistance`). Power and purity pass through unchanged, so chain relays to cover any distance. Relays can sit underwater.
+The relay takes a beam through the back and sends it out through the front for up to 64 blocks. Power and purity pass through unchanged, so chain relays to cover any distance. Relays can sit underwater.
 
-A relay lines itself up when you place it against another laser block. Place it on a source's emitting face (a catalyst's lens, another relay's front) and it takes that beam in and passes it on away from the source. Place it on a machine that takes a beam and it points into that machine. Against anything else, its front points the way you are looking. To aim it, right-click it with an empty hand. The screen shows all six faces, with Front being the face pointing at you, so faces pressed against other blocks are still easy to reach. Click a face to fire the beam out of it, or right-click a face to take the beam in there; the opposite face always takes the other role. You can also right-click it with an <ItemLink id="aquarine_steel_wrench"/> in Rotate mode to turn it to the next direction.
+Place the relay against a catalyst's lens or another relay's front to send the beam onward. Place it against a receiver to aim it into the machine. On any other block, it points the way you're looking.
+
+Right-click the relay empty-handed to aim it, even if a face is against a wall. All six faces appear on the screen, with the Front facing you. Click a face to make it the output, or right-click it to make it the input. The opposite face takes the other role. An <ItemLink id="aquarine_steel_wrench"/> in Rotate mode also turns the relay one direction at a time.
 
 <RecipeFor id="prismarine_laser_relay"/>
 
@@ -64,15 +66,17 @@ A relay lines itself up when you place it against another laser block. Place it 
   ### <Color id="aqua">Laser Junction</Color>
 </Row>
 
-Merges beams and sends them where you choose. Each of its six faces can be an input, an output or closed, and all of them start closed.
+Use the junction to merge or split beams. Its six faces start closed. Choose which ones will receive power and which will send it on.
 
-* Right-click it with an empty hand to open a screen with all six faces, with Front being the face pointing at you. Click a face to switch it between Off, Input and Output, or right-click to step back. This reaches faces that sit flush against other blocks.
+* Right-click empty-handed to reach all six faces on the screen, even the ones against other blocks. The face labeled Front points toward you. Click a face to cycle through Off, Input, and Output, or right-click to go back.
 * Right-click a face with an <ItemLink id="aquarine_steel_wrench"/> to make it an input. Do it again to close it.
 * Shift-right-click a face to make it an output. Do it again to close it.
 
-The power of every input is added together and split evenly between the connected outputs, rounded down. Two outputs from a 25 AP input get 12 AP each. Purity stays close to the purest input, losing a quarter of the gap to the average of every connected input. A source that has gone idle counts as zero, so an empty input still pulls the purity down a little.
+The junction adds the incoming power, then divides it evenly among connected outputs, and rounds down. With 25 AP coming in, two outputs get 12 AP each. For purity, start with the purest input and subtract a quarter of the difference between it and the average input purity. A connected source that's gone idle counts as zero in the average.
 
-Each output can also be capped. In the face screen, scroll over an output to set the most AP it sends each tick; hold Shift to step by 1 or Ctrl to step by 10, and scroll down past 1 to remove the cap. Whatever a capped output does not take is shared among the other outputs instead of being split evenly. This lets one beam run a row of machines: give each machine a junction whose machine output is capped at what the machine needs and whose other output carries on to the next junction. A 100 AP beam then runs four 20 AP machines, with 80, 60 and 40 AP passed along the row, instead of halving at every junction. The Configuration Card copies the caps along with the faces.
+In the face screen, scroll over an output to cap its AP per tick. Hold Shift to step by 1 or Ctrl to step by 10. Scroll down past 1 to remove the cap. The other outputs share any AP the capped face doesn't take.
+
+To run a row of machines from one beam, give each junction a capped output facing its machine. Aim the other output down the row. On a 100 AP beam, four machines can each take 20 AP, leaving 80, 60, and 40 AP for the next junctions. The Configuration Card copies face settings and caps together.
 
 Use one to add two weak sources together, for example two catalysts into a [Deep Sea Drain](drain.md). It also turns a beam round a corner (one input, one output on another face) and splits one beam evenly between up to five machines, with no loss of purity either way.
 
@@ -90,9 +94,9 @@ Chain relays for distance, and use a Laser Junction wherever the beam has to tur
 
 With Applied Energistics 2 installed, a beam can also travel through an ME network. Right-click an ME P2P Tunnel with a Prismarine Laser Relay or a Laser Junction to turn it into a Laser P2P Tunnel, then link the tunnels with a Memory Card like any other P2P Tunnel.
 
-* Fire a beam into the input tunnel's face, from any laser block in range. The beam connects to it the same way it connects to a machine.
-* Each output tunnel powers the laser block its face is pressed against, as if a beam arrived on that side. The block has to take a beam on that face.
+* Send a beam through the input tunnel's exposed face from any laser block in range. The beam connects to it the same way it connects to a machine.
+* Each output tunnel powers the laser block it touches. The block must be able to receive a beam through the face touching the tunnel.
 * The power is split evenly between the outputs that have a block to power, and purity passes through unchanged. Two outputs from a 100 AP beam get 50 AP each.
 * The tunnels need a channel and power from the ME network like any P2P Tunnel. Without them the beam still reaches the input, but nothing comes out.
 
-An output tunnel never feeds a beam back to a block that is already upstream of it, so a loop through a tunnel cannot multiply power.
+An output tunnel never goes into a beam that runs back to a block that's already upstream of it, so a loop through a tunnel can't multiply power.

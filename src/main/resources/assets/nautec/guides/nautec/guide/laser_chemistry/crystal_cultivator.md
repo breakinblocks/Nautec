@@ -18,23 +18,21 @@ Use it with Budding Prismarine to automate Prismarine Crystal Shards, or with va
 
 ## Power and purity
 
-The Cultivator needs **20 AP** to harvest. At 20 AP, crystals grow **2.5x** as fast as they would on their own; **100 AP gives 25x growth**. Power between those points scales linearly. Higher power continues to help, with diminishing returns: 180 AP gives about 40.6x and 260 AP about 49.7x growth.
+Harvesting starts at **20 AP**, when crystals grow **2.5x** as fast as they would naturally. The increase is linear through 100 AP, where growth reaches **25x**. Above that the gains taper off. At 180 AP you get about 40.6x growth, and at 260 AP about 49.7x.
 
-Purity determines the Fortune enchantment used to harvest. Each whole purity level gives one Fortune level through purity 6: 2.0 purity gives Fortune II and 6.0 gives Fortune VI. Above 6, gains diminish; purity 9 gives Fortune VIII and purity 12 gives Fortune IX. Purity above 6 comes from a [Bacterial Enrichment Catalyst](nautec:deep_engineering/bacterial_enrichment_catalyst.md) working on the crystal. The cluster's normal loot table determines its drops and how Fortune affects them.
+Beam purity sets Fortune at harvest. Up to purity 6, each whole point gives one level, so 2.0 gives Fortune II and 6.0 gives Fortune VI. Above 6 it takes more purity to raise Fortune. Purity 9 gives Fortune VIII and purity 12 gives Fortune IX. Use a [Bacterial Enrichment Catalyst](nautec:deep_engineering/bacterial_enrichment_catalyst.md) on the crystal to get purity above 6. Drops and Fortune bonuses follow the cluster's normal loot table.
 
 ## Collecting the harvest
 
-The nine-slot output buffer accepts extraction by pipes and hoppers. Right-click with an empty hand to take a stack, or sneak and right-click to collect everything. If the complete harvest will not fit, the mature cluster stays in place until there is room. Waterlogged clusters leave their water behind.
+Extract clusters with a pipe or hopper. To collect them yourself, right-click empty-handed for one stack or sneak and right-click for the whole harvest. If the next harvest won't fit, the mature cluster will stay on the block until there's room. Harvesting a waterlogged cluster leaves the water in place.
 
-Use one Cultivator per budding block. Additional attachments do not stack their growth bonuses. A Cultivator without power does not harvest or accelerate growth, but the budding block can still grow naturally.
+One Cultivator is enough for each budding block. Adding another won't stack the growth bonus. With the power off, the Cultivator stops harvesting and the block grows at its normal rate.
 
 ## Mod compatibility
 
-The Cultivator runs the source block's own growth logic, retaining mod growth settings and requirements. It respects the world's random tick speed, including disabling accelerated growth when that rule is zero.
+If random ticks are disabled in your world, even a powered Cultivator won't grow new buds.
 
-AE2's Flawed, Chipped and Damaged Budding Quartz retain their normal chance to decay after successful growth, so faster growth also uses them up sooner. Use **Flawless Budding Quartz** for a lasting Certus Quartz farm.
-
-Pack makers can extend or restrict support with the `nautec:cultivator_sources` and `nautec:cultivator_clusters` block tags. These include the common `c:budding_blocks` and `c:clusters` tags. Only add fully grown harvestable clusters to the latter; immature buds should remain untouched.
+AE2's Flawed, Chipped, and Damaged Budding Quartz retain their normal chance to decay after successful growth, so faster growth also uses them up sooner. Use **Flawless Budding Quartz** for a lasting Certus Quartz farm.
 
 ## Crafting
 

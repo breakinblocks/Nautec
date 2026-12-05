@@ -12,10 +12,10 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="resonance_node" scale="2"/>
-  Plugs any laser line or FE cable into a satellite network, with no dish and no open sky.
+  Connect a laser line or an FE cable to a satellite network. The node itself doesn't need a dish or a view of the sky.
 </Column>
 
-A Resonance Node joins the same [Resonance Networks](resonance_network.md) as [Uplink Arrays](prism_satellite.md). Every uplink with a launched satellite pools its power for the whole network. A node puts power into that pool, or takes power out of it, from wherever you place it.
+A Resonance Node joins the same [Resonance Networks](resonance_network.md) as [Uplink Arrays](prism_satellite.md). Uplinks with launched satellites pool their power. Set a node to Input to supply that pool or Output to draw from it.
 
 ***
 
@@ -31,40 +31,38 @@ The network needs at least one <ItemLink id="uplink_array"/> with a launched sat
 
 ## <Color id="gold">Input and Output</Color>
 
-* **Input:** takes laser beams fired into any side and FE from cables, and sends both up to the network's uplinks. It sends to uplinks in its own dimension first. AP it sends to an uplink in another dimension loses 5% of its purity.
-* **Output:** takes AP and FE from the network. It fires the AP out of its crystal's tip as a beam and pushes the FE into anything touching it.
+* **Input:** accepts laser beams through any face and FE from cables. The node sends both to uplinks in its own dimension first. AP sent to an uplink in another dimension loses 5% of its purity.
+* **Output:** takes AP and FE from the network. It sends a beam out through the tip of its crystal and supplies FE to anything touching the node.
 
 Output nodes share the network's power with Resonance Charms, in priority order. 10% is lost on the way, and a node in a dimension with no uplink of its own gets its AP with 5% less purity.
 
 ***
 
-## <Color id="gold">Buffers, Priority and Limits</Color>
+## <Color id="gold">Buffers, Priority, and Limits</Color>
 
-A node holds up to 200,000 AP and 1,000,000 FE (`resonanceNodeApBuffer` and `resonanceNodeFeBuffer`). An input node holds what it takes in until the uplinks have room. An output node holds what it takes from the network and passes it on as fast as its limit allows.
+A node starts with room for 200,000 AP and 1,000,000 FE. An input node can store power until the uplinks have room. An output node stores power from the network until it can send it on.
 
-The controls at the top of the screen set its priority, from -100 to 100, and its limit: the most AP, and separately FE, it moves each tick. Higher priorities are filled first. Click either number to reset it.
+Use the controls at the top of the screen to set priority (-100 to 100) and the per-tick transfer limit. The limit applies separately to AP and FE. Higher priorities fill first. Click either number to reset it.
 
 ***
 
 ## <Color id="gold">Upgrades</Color>
 
-On its own a node moves up to 100,000 AP and 100,000 FE per tick (`satelliteTransferLimit`). A conduit upgrade raises that, and its buffers grow to match:
+An unupgraded node can move 100,000 AP and 100,000 FE per tick. Hover a conduit upgrade in JEI to see its node transfer limit. With default settings, a node can store ten times that limit in FE and twice the limit in AP, up to a billion each.
 
 | Upgrade | Moves per tick | FE buffer | AP buffer |
 |---|---|---|---|
 | None | 100,000 | 1,000,000 | 200,000 |
 | <ItemLink id="eddy_upgrade"/> | 500,000 | 5,000,000 | 1,000,000 |
-| <ItemLink id="surge_upgrade"/> | 2,500,000 | 25,000,000 | 5,000,000 |
-| <ItemLink id="riptide_upgrade"/> | 10,000,000 | 100,000,000 | 20,000,000 |
 | <ItemLink id="maelstrom_upgrade"/> | no limit | 1,000,000,000 | 1,000,000,000 |
 
-Right-click the node with an upgrade to fit it; a fitted upgrade comes back to you when you swap it. Sneak and right-click with an empty hand to take it out. The screen shows the fitted upgrade under the mode button. `resonanceNodeUpgradeLimits` sets the per-tick limits.
+Right-click the node with an upgrade to install it. If there's already one fitted, you'll get it back. Sneak and right-click with an empty hand to remove it. The fitted upgrade appears under the mode button.
 
 Each <ItemLink id="uplink_array"/> holds 5,000,000 FE, so a network moving more than that each tick needs more than one uplink.
 
 Turn on **Load** to keep the node's own chunk loaded, so it works while nobody is nearby.
 
-A <ItemLink id="configuration_card"/> copies a node's network, mode, priority, limit, chunk loading and upgrade onto another node.
+A <ItemLink id="configuration_card"/> copies a node's network, mode, priority, limit, chunk loading, and upgrade onto another node.
 
 ***
 

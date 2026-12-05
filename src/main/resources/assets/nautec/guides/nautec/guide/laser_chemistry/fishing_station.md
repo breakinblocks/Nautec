@@ -12,26 +12,26 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="fishing_station" scale="2"/>
-  Fishes by itself and stores the catch.
+  The Fishing Station catches and stores fish while a laser powers it over open water.
 </Column>
 
 ## <Color id="gold">Placement</Color>
 
-Place it over open water. Every block in the 5x5 area under it, two blocks deep, has to be plain water. Kelp, seagrass, waterlogged blocks or Salt Water anywhere in that area stop it, so clear the area or pick a clean spot.
+Place the station above a 5x5 area of plain water, two blocks deep. Check both layers for kelp, seagrass, waterlogged blocks, or Salt Water. Any of those stops the station.
 
-It checks the water every five seconds. The net turns while it is working.
+After you clear the water, give the station up to five seconds to check it. When the net starts turning, it's fishing.
 
 ***
 
 ## <Color id="gold">Power</Color>
 
-Aim a beam into its top or bottom. Any amount of power runs it (1 AP per tick, configurable) and purity does not matter.
+Aim a beam at the top or bottom. By default, 1 AP per tick is enough, at any purity.
 
 ***
 
 ## <Color id="gold">Output</Color>
 
-It rolls ordinary fishing loot once every two seconds (configurable) and stores the catch in 15 slots. Right-click it to open them and take the catch out, or pull it out of any face with a hopper or pipe. Once the slots are full, extra catch drops out of the station as items.
+The station catches ordinary fishing loot every two seconds by default. Right-click to collect your catch, or draw it out from any face with a pipe or hopper. If the station fills up, new catches will drop beside it.
 
 ***
 

@@ -24,7 +24,7 @@ The field will remove kelp, seagrass, and bubble columns and drains waterlogged 
 
 ## <Color id="gold">Fuel</Color>
 
-Put fuel in its slot. Hoppers and pipes can feed it too.
+Put fuel in its slot. You can also load fuel with a hopper or pipe.
 
 | Fuel | Time |
 |---|---|

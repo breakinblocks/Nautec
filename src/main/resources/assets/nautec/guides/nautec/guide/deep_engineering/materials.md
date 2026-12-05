@@ -14,10 +14,10 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="flawless_prismarine_crystal" scale="2"/>
-  The three crafting materials made by the Resonance Chamber and the Abyssal Pressure Forge.
+  Use Resonant Shards, Flawless Prismarine Crystals, and Deep Steel Plating to build advanced machines and equipment.
 </Column>
 
-Each of these comes from exactly one machine recipe. JEI shows the recipes with their purity and depth requirements.
+Check the material's recipe in JEI for beam purity and any depth limit. Look up its uses for the full list of recipes that take it.
 
 ***
 
@@ -26,9 +26,9 @@ Each of these comes from exactly one machine recipe. JEI shows the recipes with 
   ### <Color id="aqua">Resonant Shard</Color>
 </Row>
 
-Made in a [Resonance Chamber](resonance_chamber.md) from a <ItemLink id="prismarine_crystal_shard"/>, on a beam of purity 3.0 or higher. One shard in, one Resonant Shard out.
+Charge a [Resonance Chamber](resonance_chamber.md) with a beam of purity 3.0 or higher. Each <ItemLink id="prismarine_crystal_shard"/> yields one Resonant Shard.
 
-Used in the [Gateway](gateway.md), the [Abyssal Pressure Forge](pressure_forge.md), [Neptune's Trident](neptunes_trident.md), the Laser Injector of the [Fusion Plant](fusion_plant.md), the Dormant Crystal Seed and the [Resonance Network](resonance_network.md) blocks, and pressed into Flawless Prismarine Crystals.
+You'll need shards for the Laser Injector in a [Fusion Plant](fusion_plant.md) and the Uplink Array in a [Resonance Network](resonance_network.md).
 
 ***
 
@@ -37,9 +37,9 @@ Used in the [Gateway](gateway.md), the [Abyssal Pressure Forge](pressure_forge.m
   ### <Color id="aqua">Flawless Prismarine Crystal</Color>
 </Row>
 
-Made in an [Abyssal Pressure Forge](pressure_forge.md) from a Resonant Shard. Needs purity 2.0, the Forge at Y -20 or lower, and 10 seconds per crystal.
+Press one Resonant Shard in an [Abyssal Pressure Forge](pressure_forge.md) at Y -20 or lower. At base speed, a purity 2.0 beam produces a crystal in 10 seconds.
 
-Used in the [Atlantean Rifle](atlantean_rifle.md), [Neptune's Trident](neptunes_trident.md), the [Gateway](gateway.md), the Fusion Controller, the Crystal Cradle, the Dormant Crystal Seed and the Pressure Synthesizer.
+Set crystals aside for an [Atlantean Rifle](atlantean_rifle.md) or a [Gateway](gateway.md).
 
 ***
 
@@ -48,8 +48,8 @@ Used in the [Atlantean Rifle](atlantean_rifle.md), [Neptune's Trident](neptunes_
   ### <Color id="aqua">Deep Steel Plating</Color>
 </Row>
 
-Made in an [Abyssal Pressure Forge](pressure_forge.md) from an Aquarine Steel Ingot. Needs purity 2.5, the Forge at Y -40 or lower, and 15 seconds per plate.
+Press an Aquarine Steel Ingot in an [Abyssal Pressure Forge](pressure_forge.md) at Y -40 or lower. A plate takes 15 seconds at base speed and needs purity 2.5.
 
-Used in the [Atlantean Rifle](atlantean_rifle.md), [Neptune's Trident](neptunes_trident.md), the [Gateway](gateway.md), most [Fusion Plant](fusion_plant.md) parts and the Crystal Cradle.
+Use plating for [Neptune's Trident](neptunes_trident.md) or the casings around a [Fusion Plant](fusion_plant.md).
 
-It also repairs a <ItemLink id="submarine"/> on an anvil. Put the picked-up Sea Scout in the left slot and plating in the right. Each plate restores 20% of the hull and costs 2 levels. The repair item and the amount per item are `submarineRepairItem` and `submarineRepairPercent` in `config/nautec-common.toml`.
+To repair a <ItemLink id="submarine"/>, put the picked-up Sea Scout in the left anvil slot and plating in the right. Each plate restores 20% of its hull for 2 levels.

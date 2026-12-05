@@ -13,10 +13,10 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="bio_reactor" scale="2"/>
-  The Bio Reactor puts up to three colonies to work making items.
+  Use the Bio Reactor to produce items from up to three colonies at once.
 </Column>
 
-Each colony makes the item its strain produces, one at a time, for as long as the reactor has power. Producing items does not use up the colony, and a colony that is kept fed from the reactor's nutrient slots does not age either. The [Industrial Bio Reactor](industrial_bio_reactor.md) is the larger version for nine colonies.
+Each colony produces one item at a time while the reactor has power. Production leaves the colony intact. Stock its nutrient in the reactor to prevent aging. The [Industrial Bio Reactor](industrial_bio_reactor.md) has room for nine colonies.
 
 ***
 
@@ -49,9 +49,9 @@ A 3 by 3 by 2 structure:
   <IsometricCamera yaw="225" pitch="30"/>
 </GameScene>
 
-Right-click the Bio Reactor with an <ItemLink id="aquarine_steel_wrench"/> in Rotate mode, without sneaking, to form it. If a block is wrong, chat names its position, what is there and what should be. Breaking any block of a formed reactor takes it apart again.
+Right-click the Bio Reactor with an <ItemLink id="aquarine_steel_wrench"/> in Rotate mode without sneaking. If it won't form, check chat for the position of the incorrect block and what to put there. Breaking any part will dismantle the reactor.
 
-Once it is formed, right-click the Bio Reactor to open it.
+Right-click the formed Bio Reactor to open its screen.
 
 ***
 
@@ -63,13 +63,13 @@ Once it is formed, right-click the Bio Reactor to open it.
 * The two slots on the far left are nutrient slots. [Colony Feeding](colony_feeding.md) explains what goes in them.
 * The two slots on the far right take [Reactor Upgrades](reactor_upgrades.md), one per slot.
 * Hover a progress arrow to see the power arriving against the power needed.
-* A yellow or red "!" on a colony means it needs attention: its nutrient is not in the nutrient slots, it is aging, or it is Senescent. Hover the colony to see which, and what it eats.
+* A yellow or red "!" marks a missing nutrient, an aging colony, or a Senescent one. Hover over the colony to see its condition and what it eats.
 
 ***
 
 ## <Color id="gold">Power and Hatches</Color>
 
-The reactor takes power through hatches. Right-click one of the four Bacteria Containment Shields in the top layer with the wrench to turn it into a hatch (click again to turn it back), then point a beam down into the hatch from above. This does not work in Item Sides mode, which sets the reactor's sides instead. You can open more than one hatch, and their power adds together.
+Right-click any of the four top-layer Bacteria Containment Shields with the wrench to open a hatch. Click again to close it. Switch out of Item Sides mode first, since that mode configures item transfer. Aim a beam down into each open hatch. The reactor adds their power together.
 
 | Colonies | AP needed |
 |---|---|
@@ -77,7 +77,7 @@ The reactor takes power through hatches. Right-click one of the four Bacteria Co
 | 2 | 35 |
 | 3 | 50 |
 
-That is 5 AP for the reactor plus 15 AP per filled colony slot, both configurable. Upgrades multiply the total, see [Reactor Upgrades](reactor_upgrades.md). The power is a threshold, not a cost. Below it nothing runs and all progress resets, and a stronger beam speeds the reactor up (see Stronger Beams below).
+Allow 5 AP for the reactor and 15 AP for each occupied colony slot by default. [Reactor Upgrades](reactor_upgrades.md) multiply the total. If power falls below that minimum, every colony stops and loses its progress. Extra power speeds up production.
 
 One <ItemLink id="aquatic_catalyst"/> gives 12 AP on Prismarine Shards, so two catalysts on two hatches run one colony and three run two. For three colonies, touch the catalysts with <ItemLink id="budding_prismarine"/> to boost them, add a fourth hatch, or combine beams in a <ItemLink id="laser_junction"/> before they reach a hatch. A [Bacterial Fuel Cell](bacterial_fuel_cell.md) gives up to 48 AP from a single beam.
 
@@ -85,7 +85,7 @@ One <ItemLink id="aquatic_catalyst"/> gives 12 AP on Prismarine Shards, so two c
 
 ## <Color id="gold">Production Speed</Color>
 
-Speed is Production Rate times a size factor that runs from 0.5 for a tiny colony to 1 at the size cap, times the strain's Strain Yield. For a strain with a Strain Yield of 1, such as Lithophiles:
+Multiply Production Rate by the colony's size factor and its Strain Yield. The size factor ranges from 0.5 for a tiny colony to 1 at the cap. These rates are for a strain with a Strain Yield of 1, such as Lithophiles.
 
 | Colony | Time per item |
 |---|---|
@@ -93,29 +93,31 @@ Speed is Production Rate times a size factor that runs from 0.5 for a tiny colon
 | Production Rate 1, size 20,000 | about 0.4 seconds |
 | Production Rate 2, size 40,000 | about 0.15 seconds |
 
-Valuable strains are slower: a diamond colony takes a little over eight times as long. [Production Rates](production_rates.md) has the full formula and every strain's Strain Yield.
+With the same stats and size, a diamond colony takes a little over eight times as long per item as a stone colony. See [Production Rates](production_rates.md) to work out the rate for your strain.
 
-Each colony has its own output slot. When a slot is full, that colony pauses until there is room: it makes nothing, eats nothing, does not age and does not shrink.
+A full output slot pauses just its own colony. While it waits for room, it makes no items, spends no nutrient, and keeps its age and size.
 
 ***
 
 ## <Color id="gold">Automation</Color>
 
-* Every outer face of the formed reactor takes and gives items: a hopper under the base pulls output, a hopper on top of the Bio Reactor block feeds nutrients, and a pipe works on any side.
-* [Side Configuration](nautec:getting_started/utilities.md) sets what each side of the structure does. Use the tab on the right of the reactor's screen, or the wrench in Item Sides mode on any block of the reactor. One setting covers a whole side, so Bottom set to Extract lets pipes only extract from the entire base. The reactor treats its north side as the front.
-* Load and unload colonies through the Dish Port. A dish goes into the slot at the bottom left and dishes holding a colony come out of the slot beside it; empty dishes come out of the slot under the upgrades. A Petri Dish holding a colony loads it into the first colony slot that can take all of it. Once every colony slot is full, a new colony dish swaps instead, but only for a Senescent colony: its colony replaces the oldest Senescent one, and the old colony comes out in that same dish, so no empty dish is left over. While no colony is Senescent the dish waits in the port, and a swap also waits while the colony output slot is full. An empty dish takes out the oldest Senescent colony and waits in the port while none is Senescent, and the port refuses dishes holding a Senescent colony, so one chest can collect from the port and feed it at the same time. To take out a colony that is not Senescent, click its colony slot with an empty dish. Automation reaches the port wherever it reaches the other slots.
+* You can connect a pipe to any outer face of the formed reactor. If you're using hoppers, put one under the base to pull out items and one on top of the Bio Reactor block to load nutrients.
+* [Side Configuration](nautec:getting_started/utilities.md) sets what each side of the structure does. Use the tab on the right of the reactor's screen, or the wrench in Item Sides mode on any block of the reactor. One setting covers a whole side, so setting the Bottom face to Extract lets pipes only extract from the entire base. The reactor treats its north side as the front.
+* Insert dishes into the bottom-left Dish Port slot. Colonized dishes come out beside it and empty dishes come out below the upgrades. Pipes can reach the port from the same sides as the other slots.
+* A filled dish loads into the first colony slot with room for the entire colony. When every slot is full, the dish can replace the oldest Senescent colony and carry that colony out. It waits if there are no Senescent colonies or the port's colony output is full.
+* An empty dish waits for the oldest Senescent colony and removes it. The port won't accept a Senescent colony back in, so you can send the dishes to the same chest that supplies the input. To remove a healthy colony by hand, click its colony slot with an empty dish.
 
-Automation only puts items into the nutrient, upgrade and Dish Port slots and only takes them from the output slots and the Dish Port. With nutrients coming in and output going out, the reactor runs indefinitely.
+Automation only puts items into the nutrient, upgrade, and Dish Port slots and only takes them from the output slots and the Dish Port. With nutrients coming in and output going out, the reactor runs indefinitely.
 
 ***
 
 ## <Color id="gold">Aging and Decay</Color>
 
-A working colony spends its nutrient buffer instead of aging. When the buffer runs out, the reactor feeds it the next matching nutrient from a nutrient slot. Only when there is no matching nutrient does the colony age, one tick for every tick it works, and its bar reads "No nutrients: the colony is aging".
+Each working colony spends its nutrient buffer first. When it runs out, the reactor takes a matching nutrient from a nutrient slot. If there's none, the colony ages one tick per tick of work. Its bar reads "No nutrients: the colony is aging".
 
-Once its age passes its Lifespan the colony is Senescent. A senescent colony that is starving loses 2% of its size (at least 1) for every second it works, so about half of it is gone after 35 seconds. The rate is configurable.
+Once a colony's age passes its Lifespan, it's Senescent. A starving Senescent colony loses 2% of its size (at least 1) every second it works. After 35 seconds, about half remains.
 
-Feeding stops the loss at once, but it does not make the colony young again: it stays Senescent and starts shrinking again as soon as the nutrients run out. One completed [Incubator](incubator.md) cycle resets its age.
+Feeding a Senescent colony stops the loss immediately. It stays Senescent and shrinks again if the food runs out. One completed [Incubator](incubator.md) cycle restores its Vitality.
 
 ***
 
@@ -129,7 +131,7 @@ Feeding stops the loss at once, but it does not make the colony young again: it 
 
 ## <Color id="gold">Stronger Beams</Color>
 
-A Bio Reactor first works out the AP it needs from its colonies and upgrades. A stronger beam than that speeds up production on top of its Speed Upgrades: speed is the square root of (beam ÷ what it needs).
+Once your beam covers the colonies and upgrades, extra power speeds production by the square root of (incoming AP ÷ required AP). Multiply that by the speed bonus from upgrades.
 
 | Beam, as a multiple of what it needs | Speed |
 |---|---|
@@ -138,9 +140,9 @@ A Bio Reactor first works out the AP it needs from its colonies and upgrades. A 
 | 9× | ×3 |
 | 16× | ×4 |
 
-The two multiply. A reactor whose Speed Upgrade makes it run ×1.5 and that gets four times the power it needs runs ×3. Nutrients are spent per tick of work, so a stronger beam makes more items from the same nutrient. Hover a progress arrow to see the beam speed and the total speed with upgrades; Jade shows the beam speed too.
+For example, a ×1.5 Speed Upgrade and four times the required power give ×3 speed. Nutrients drain per tick of work, so a stronger beam gets more items from each nutrient. Hover over a progress arrow to see beam speed and total speed with upgrades. Jade also shows beam speed.
 
-See [Stronger Beams](nautec:getting_started/stronger_beams.md) for the rule and every machine it applies to.
+See [Stronger Beams](nautec:getting_started/stronger_beams.md) for other machines.
 
 <RecipeFor id="polished_prismarine"/>
 

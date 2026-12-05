@@ -12,44 +12,42 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="wave_jet" scale="2"/>
-  A handheld underwater thruster.
+  Swim faster with the Wave Jet and use its spotlight to see ahead.
 </Column>
-
-The Wave Jet pulls you through water wherever you look while you hold use, and carries a spotlight.
 
 ***
 
 ## <Color id="gold">Driving It</Color>
 
-Get into water, hold the Wave Jet and hold use (right mouse). It pulls you along in a swimming pose toward wherever you are looking, and within a second settles at about twice your swimming speed. Let go to stop. The thrust and top speed are configurable (`waveJetThrust`, `waveJetMaxSpeed`).
+Get in the water and hold use (right mouse) with the Wave Jet. Look where you want to swim. In about a second, you'll reach twice your usual swimming speed. Release the button to stop the jet.
 
-It works anywhere you are in water. Leave the water or run the cell dry and it stops pulling, and you carry on swimming or walking as normal.
+If you leave the water or the cell runs out of energy, you'll lose the extra speed. You can still swim or walk normally.
 
 ***
 
 ## <Color id="gold">Surface Skimming</Color>
 
-With your head above the surface, the jet only pushes level or downward. Look ahead and it runs you along the top of the water instead of launching you out of it. Look down to dive, and once you are under it pushes in every direction again.
+With your head above the surface, the jet can only push you forward or down. Look ahead to skim along the surface, or down to dive. Once you're underwater, you can swim in any direction.
 
 ***
 
 ## <Color id="gold">Both Hands</Color>
 
-The Wave Jet has two grips, so the other hand has to stay empty. It works from either hand. Put anything in your free hand and the Wave Jet moves to an empty slot in your inventory, or drops at your feet if there is no room, with the message "The Wave Jet takes both hands".
+Hold the Wave Jet in either hand and leave the other empty. If you put something in your free hand, you'll see "The Wave Jet takes both hands". The jet will return to your inventory or drop at your feet if there's no room.
 
 ***
 
 ## <Color id="gold">Holding Your Breath</Color>
 
-While you are thrusting, your air bar stops draining. It picks up again the moment you let go. It keeps the air you have rather than refilling it, so set off with a full bar. For long dives, wear a [Diving Suit](nautec:getting_started/diving_gear.md).
+Thrusting holds your air bar at its current level. It starts draining again as soon as you let go, so take a full breath before you dive. Wear a [Diving Suit](nautec:getting_started/diving_gear.md) for long dives.
 
 ***
 
 ## <Color id="gold">The Spotlight</Color>
 
-Press F while holding it to switch the lamps on or off. They throw a cone of light up to 12 blocks ahead of wherever you look and light the block they reach with light level 14, so the area really is lit, not only the beam. The spotlight works in or out of water, goes out when you put the Wave Jet away, and comes back on when you hold it again.
+Press F while holding the Wave Jet to toggle its lamps. Their cone reaches up to 12 blocks ahead and lights the block it hits at light level 14. The spotlight works in air and underwater. Put the Wave Jet away and the lamps go out until you hold it again.
 
-F is its own key binding, Toggle Wave Jet Spotlight. While you hold the Wave Jet it replaces the vanilla hand swap on F. Rebind the spotlight to another key to keep hand swapping. Range, brightness and power use are configurable, and a brightness of 0 keeps the visible cone without lighting the world.
+F normally swaps hands. While you're holding the Wave Jet, it toggles the lamps instead. Rebind Toggle Wave Jet Spotlight in Controls if you'd like to keep hand swapping.
 
 ***
 
@@ -60,7 +58,7 @@ F is its own key binding, Toggle Wave Jet Spotlight. While you hold the Wave Jet
 | Thrusting | 2 | 2.5 minutes |
 | Spotlight lit | 1 | 5 minutes |
 
-The cell holds 6,000. The bar under the item shows what is left, and the spotlight switches itself off when the cell is empty. Charge it in a <ItemLink id="charger"/>. It takes whatever the Charger's beam delivers, up to 128 AP per tick, so a 12 AP beam fills it from empty in about 25 seconds and a stronger one in a few. Players in creative mode use no power.
+The cell holds 6,000 power. Check the bar under the item for the remaining charge. When it runs dry, the spotlight will go out. Recharge in a <ItemLink id="charger"/> at up to 128 AP/t. A 12 AP beam will fill the cell in about 25 seconds. Creative mode uses no power.
 
 ***
 

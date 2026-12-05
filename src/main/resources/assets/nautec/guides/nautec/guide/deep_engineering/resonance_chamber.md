@@ -12,18 +12,18 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="resonance_chamber" scale="2"/>
-  Stores up a laser beam as charge and crafts when the charge reaches a critical level.
+  Charge the chamber with a laser to craft shards or awaken a crystal seed.
 </Column>
 
-The Resonance Chamber turns <ItemLink id="prismarine_crystal_shard"/>s into Resonant Shards, and awakens a Dormant Crystal Seed into a Prismarine Crystal Seed for [Crystal Cultivation](crystal_cultivation.md). It needs a beam of purity 3.0 or higher. It takes beams on its four sides and its top.
+The Resonance Chamber turns <ItemLink id="prismarine_crystal_shard"/>s into Resonant Shards. It can also awaken a Dormant Crystal Seed into the Prismarine Crystal Seed used for [Crystal Cultivation](crystal_cultivation.md). For either recipe, aim a beam of purity 3.0 or higher into the top or one of the four sides.
 
 ***
 
 ## <Color id="gold">Charge and Ceiling</Color>
 
-While the incoming beam carries at least 20 AP per tick (`resonancePowerUsage`), the Chamber adds the beam's full power to its charge every tick. Below that, the charge drains away.
+Aim a beam of at least 20 AP/t into the Chamber. Its full power adds to the charge each tick. If the beam drops below 20 AP/t, the stored charge will drain.
 
-The ceiling is how much charge the Chamber can safely hold. It is 2,000 x (1 + purity), so a purity 3.0 beam gives a ceiling of 8,000. The base of 2,000 is `resonanceBaseCeiling` in `config/nautec-common.toml`.
+The safe charge ceiling is 2,000 × (1 + purity). A beam of purity 3.0 gives you a ceiling of 8,000.
 
 | Charge | What happens |
 |---|---|
@@ -37,33 +37,31 @@ At a purity of 3.0, critical runs from 7,200 to 8,800 charge. A 40 AP beam gets 
 
 ## <Color id="gold">Crafting</Color>
 
-Put the Prismarine Crystal Shards in before the charge reaches critical. Each time it goes critical, the Chamber uses one shard, puts a Resonant Shard in its output and starts charging again from zero, so a full stack works through on its own.
+Load Prismarine Crystal Shards before the charge reaches critical. Each cycle turns one shard into a Resonant Shard and resets the charge. You can leave a stack in the input.
 
-Right-click with a shard to load it. It only takes items it can craft with, by hand or by automation. Right-click with an empty hand to take the output, or the input when the output is empty. Hoppers and pipes can insert shards and pull Resonant Shards out, for example with a hopper underneath. Every face allows both by default; [Side Configuration](nautec:getting_started/utilities.md) changes that.
+Right-click with a recipe input to load it. Right-click empty-handed to take the output, or the input if the output is empty. Hoppers and pipes can load ingredients and remove finished items through any face by default. Use [Side Configuration](nautec:getting_started/utilities.md) to change which faces they use.
 
-Look at it through a <ItemLink id="prism_monocle"/> to see the charge as a percentage of the ceiling, the ceiling itself and the beam purity. The charge turns gold while it is critical.
+Look through a <ItemLink id="prism_monocle"/> to see the ceiling, charge as a percentage of that ceiling, and beam purity. The charge turns gold in the critical window.
 
 ***
 
 ## <Color id="gold">Venting</Color>
 
-If the charge passes 110% of the ceiling, the Chamber vents. Every living thing within 4 blocks takes 8 damage, and the Chamber is cracked for 10 seconds, with no charge and no crafting. It does not break.
+If the charge gets above 110% of the ceiling, the Chamber will vent. Anything living within 4 blocks takes 8 damage. The cracked Chamber loses its charge and takes 10 seconds to recover.
 
-It vents when it reaches critical and cannot craft, which happens when:
+If the charge reaches critical and nothing crafts, check these before the Chamber vents.
 
-* the input slot is empty
-* the beam purity is below 3.0
-* the output slot is full
+* Is there a recipe input in the chamber?
+* Is the beam at purity 3.0 or higher?
+* Is there room in the output slot?
 
-Keep the output emptied, or put a hopper under it, and switch the beam off when you run out of shards. Beam strength is safe: charge rising from below 90% stops at 100% of the ceiling on the tick it enters the critical window, however strong the beam.
-
-Vent damage, radius and cooldown are `resonanceVentDamage`, `resonanceVentRadius` and `resonanceVentCooldown` in `config/nautec-common.toml`.
+Unload the output by hand or with a hopper underneath. Turn off the beam when the ingredients run out. Even a strong beam gives you one tick in the critical window. If a single tick would raise the charge from below 90% to above 100%, it'll stop at 100% for that tick.
 
 ***
 
 ## <Color id="gold">Getting Purity 3.0</Color>
 
-A <ItemLink id="prismarine_crystal"/> hit from the side emits 3.0. Point it straight at the Chamber, or carry the beam there through Prismarine Laser Relays and Laser Junctions, which keep purity unchanged. A [Focusing Lens](beam_optics.md) only raises purity up to 2.0, so it does not help here.
+Hit a <ItemLink id="prismarine_crystal"/> from the side for a beam of purity 3.0. Point it straight at the Chamber or route that beam through Prismarine Laser Relays and Laser Junctions. Keep lower-purity beams separate. A [Focusing Lens](beam_optics.md) can only raise purity to 2.0.
 
 ***
 
@@ -75,6 +73,6 @@ A <ItemLink id="prismarine_crystal"/> hit from the side emits 3.0. Point it stra
 
 ## <Color id="gold">Stronger Beams</Color>
 
-The Resonance Chamber already adds the beam's full power to its charge every tick, so a stronger beam charges it faster in direct proportion: twice the beam, twice as fast. It does not use the square root rule the other machines follow.
+If you double the incoming AP, you'll halve the time to reach critical.
 
-See [Stronger Beams](nautec:getting_started/stronger_beams.md) for the rule and every machine it applies to.
+For the square root speed rule used by other machines, see [Stronger Beams](nautec:getting_started/stronger_beams.md).

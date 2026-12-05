@@ -13,12 +13,12 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="gateway" scale="2"/>
-  A standing ring 13 blocks across. Anything that passes through its event horizon comes out of another ring with the same address.
+  Step through a ring 13 blocks across to travel to another Gateway with the same address.
 </Column>
 
 The opening is 9 blocks wide, so a <ItemLink id="submarine"/> fits through with about three blocks to spare on every side.
 
-The bottom of the ring is two blocks thick, so the opening starts two blocks above the ground the ring stands on. Underwater you can swim or steer straight in. On land, build a step or a ramp up to it.
+The opening starts two blocks above ground because the ring's base is two blocks thick. Swim or steer straight in underwater. On land, build a step or ramp.
 
 ***
 
@@ -26,23 +26,21 @@ The bottom of the ring is two blocks thick, so the opening starts two blocks abo
 
 Gateways stand on the ocean floor on small prismarine platforms. Each one is half of a pair with its own address, and needs no power.
 
-The first time anything goes through a wild Gateway, the far half of its pair is built in another ocean about 1,500 blocks away, and you arrive there. From then on the two rings are a fixed route. Nothing has to be explored or loaded beforehand.
+The first time you travel through a wild Gateway, you'll arrive at its partner in another ocean about 1,500 blocks away, even if nobody's explored the area. Both rings will keep that route.
 
-Wild Gateways from before this change, which all started on Cyan, take their own pair address when their ring builds.
-
-You can retune a wild Gateway like any other. Give it the address of a ring you built and it links there instead of to its far half. Give it an address no other ring has and its next trip builds a new far half for that address.
+Retune a wild Gateway to the address of a ring you've built to travel there. If you choose an unused address, a new partner will form on your next trip.
 
 ***
 
 ## <Color id="gold">Crafting and moving a Gateway</Color>
 
-A crafted Gateway comes packed, with its whole ring inside it. Place it and the full ring builds at once, standing across the direction you are facing, with its front towards you.
+Place a packed Gateway facing the space you want to travel through. The whole ring forms across your line of sight, front toward you.
 
-Sneak and right-click any part of a formed ring with a wrench (the <ItemLink id="aquarine_steel_wrench"/> or any other mod's wrench) to pack it up again. You get one packed Gateway back, keeping its address, so you can carry a wild Gateway home and keep its route.
+Sneak and right-click any part of a formed ring with a wrench (the <ItemLink id="aquarine_steel_wrench"/> or any other mod's wrench) to pack it up again. The packed Gateway keeps its address. Move a wild Gateway this way to keep its route.
 
-The ring stands on the Gateway block and needs a space 13 blocks wide and 13 blocks tall. It builds into air, water, kelp, seagrass, coral and other blocks you could place over. If something solid is in the way, it waits as a bare Gateway and tells you where. Wear a <ItemLink id="prism_monocle"/> and look at the Gateway to see every block in the way highlighted in red. Clear it and the ring finishes itself within a few seconds, or right-click the Gateway with a wrench to try again straight away.
+Leave a space 13 blocks wide and 13 tall above the Gateway block. Water and replaceable plants such as kelp can stay. If something solid blocks the ring, the message will give its position. Look through a <ItemLink id="prism_monocle"/> to see every obstruction in red. Clear the space and wait a few seconds, or right-click the Gateway with a wrench to try again.
 
-A formed ring cannot be mined for anything. Breaking a part takes as long as breaking obsidian by hand, drops nothing, and turns the rest of the ring back into plain <ItemLink id="gateway_ring"/>. Use a wrench instead.
+A formed ring can't be mined for anything. Breaking a part takes as long as breaking obsidian by hand, drops nothing, and turns each remaining part back into a plain <ItemLink id="gateway_ring"/>. Use a wrench instead.
 
 To repair a broken ring, put segments back in the circle below and right-click the Gateway with a wrench.
 
@@ -121,13 +119,13 @@ To repair a broken ring, put segments back in the circle below and right-click t
 
 ## <Color id="gold">Power</Color>
 
-A wild Gateway that has never been moved needs no power. Any Gateway that was crafted or moved needs AP: point a laser at the Gateway block at the bottom of the ring (see [Laser Power](nautec:getting_started/laser_power.md)). It holds 5,000 AP and uses 100 AP every tick while it is open. It opens once it has 2,000 AP stored and stays open until the buffer runs dry, so a laser supplying at least 100 AP/t keeps it open for as long as someone is near. With a weaker laser it opens for a few seconds at a time, then shuts while it charges back up to 2,000.
+A wild Gateway needs no power until you move it. For crafted or moved rings, aim a beam at the Gateway block in the base (see [Laser Power](nautec:getting_started/laser_power.md)). Its buffer holds 5,000 AP. It can open at 2,000 AP and spends 100 AP per tick while open. Supply at least 100 AP/t to keep it open while someone's nearby. A weaker beam lets it open briefly, then it closes and recharges to 2,000.
 
 ***
 
 ## <Color id="gold">Opening</Color>
 
-A ring with a match opens when a player or a submarine comes within about 12 blocks, so you can steer straight in. It dials first: the glyph track spins, the address chevrons light up in their colours, and the event horizon bursts open. It closes again a few seconds after everyone has gone.
+A ring with a matching address starts dialing when a player or submarine comes within about 12 blocks. The glyph track spins, the chevrons light up in their address colors, and the event horizon opens. It closes a few seconds after everyone leaves.
 
 A redstone signal into the Gateway block holds the ring shut.
 
@@ -135,27 +133,27 @@ A redstone signal into the Gateway block holds the ring shut.
 
 ## <Color id="gold">Addresses</Color>
 
-Four of the nine chevrons hold the address: upper left, upper right, lower left and lower right, as seen from the front. Each can be one of eight colours, giving 4,096 addresses:
+Face the front of the ring. The upper-left, upper-right, lower-left, and lower-right chevrons set its address. Each has eight colors, for 4,096 possible addresses.
 
-White, Light Blue, Cyan, Blue, Purple, Magenta, Lime and Black.
+The colors are White, Light Blue, Cyan, Blue, Purple, Magenta, Lime, and Black.
 
-Changing the address is free. There are two ways to do it:
+You can change the address for free with dyes or the address screen.
 
-* Right-click the ring near an address chevron while holding one of those dyes. The nearest chevron takes that colour, and the dye is not used up.
-* Right-click the ring with an empty hand to open the address screen. Rows 1 to 4 are the upper left, upper right, lower left and lower right chevrons. Pick a colour for each and press Set.
+* Hold a dye and right-click the ring near an address chevron. The nearest one takes that color and you keep the dye.
+* Right-click the ring with an empty hand. Rows 1 to 4 correspond to upper left, upper right, lower left, and lower right. Pick a color for each and press Set.
 
-Look at any part of the ring through a <ItemLink id="prism_monocle"/> to read its address, whether it is open, and its stored power.
+Look at any part of the ring through a <ItemLink id="prism_monocle"/> to read its address, whether it's open, and its stored power.
 
 ***
 
-## <Color id="gold">Travelling</Color>
+## <Color id="gold">Traveling</Color>
 
-Pass through the horizon from either side and you come out of the matching ring's front, still moving at the same speed and at the same spot across the opening, facing away from it. Anything you are riding goes with you, along with anyone else riding it, so a submarine arrives with its crew on board. Mobs and dropped items travel too.
+Enter the event horizon from either side. You'll leave from the matching ring's front, facing away from it, at the same speed and position across the opening. Your mount and its other passengers travel with you, so a submarine keeps its whole crew aboard. Mobs and dropped items can pass through too.
 
-* If the front of the far ring is blocked, you come out of its back instead. If both sides are blocked, nothing happens and you pass through as if the ring were closed.
-* After a trip, nothing can go through a Gateway again for 5 seconds (`gatewayCooldown` in `config/nautec-common.toml`, 100 ticks), so you do not bounce straight back.
-* The far ring can be in an unloaded chunk. The Gateway loads it when you travel.
-* You always arrive at the nearest matching ring. If several rings share one address, give each pair its own address so you arrive where you meant to.
+* If the front of the far ring is blocked, you'll come out the back. If both sides are blocked, you'll pass through your ring without traveling.
+* After traveling, you'll have to wait 5 seconds before you can pass through a Gateway again.
+* You can travel to the far ring even if nobody's there to keep it loaded.
+* You'll arrive at the nearest matching ring. Give each pair its own address if you want a fixed route.
 
 A ring with no match stays dark and lets everything pass straight through.
 

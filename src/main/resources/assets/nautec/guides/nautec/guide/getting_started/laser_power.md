@@ -32,7 +32,7 @@ Load prismarine into the catalyst. It burns one item at a time and fires from a 
 
 <Recipe id="nautec:aquatic_catalyst"/>
 
-Load fuel by right-clicking the catalyst with a stack, or feed it from a hopper. Right-click it with an empty hand to take back the fuel it hasn't started on yet.
+Load fuel by right-clicking the catalyst with a stack, or load it with a hopper. Right-click it with an empty hand to take back the fuel it hasn't started on yet.
 
 | Fuel | Purity | Power | Burn time |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Power the catalyst with a redstone signal to pause the beam. When the signal sto
 
 Place <ItemLink id="budding_prismarine"/> against any face except the lens. Each block adds 25% power and 0.1 purity, up to a purity of 2.0 (`catalystBuddingOutputBonus`, `catalystBuddingPurityBonus` and `catalystBuddingMaxPurity`). While boosting the catalyst, the block can't grow harvestable Prismarine Clusters. The catalyst breaks them every second without dropping shards.
 
-Check the two small lamps near the lens on each side. Green means a receiver is taking the beam. For red, check the lens has a clear line to the receiver, that it's in range and that it accepts a beam on that face. A backward relay is easy to miss. Shift-right-click the catalyst empty-handed for a chat readout of its fuel, firing direction, target and any suggested fix.
+Check the two small lamps near the lens on each side. Green means a receiver is taking the beam. For red, check the lens has a clear line to the receiver, that it's in range and that it can receive the beam through that face. A backward relay is easy to miss. Shift-right-click the catalyst empty-handed for a chat readout of its fuel, firing direction, target and any suggested fix.
 
 <Color id="gold">Tip</Color>: the beam burns anything standing in it, you included, and a stronger beam deals more damage. (see [Moving Laser Power](nautec:laser_chemistry/laser_manipulation.md)). Walk around running beams, or run them through glass.
 
@@ -69,13 +69,13 @@ The gold-trimmed catalyst burns up to eight fuel items together. Eight Prismarin
 | Prismarine Crystals | 0.88 | 48 AP/t | 30 s |
 | <ItemLink id="prismarine_crystal_shard"/> | 1.32 | 160 AP/t | 75 s |
 
-Its beam is 10% purer than the same fuel in a standard catalyst before any Budding Prismarine bonus. Load fewer than eight items and the power scales with the number burning. Placement, lamps, redstone, Budding Prismarine and the shift-right-click readout all work as on the standard catalyst. `advancedCatalystFuelMultiplier` controls the batch size and `advancedCatalystPurityMultiplier` controls the purity bonus.
+Its beam is 10% purer than the same fuel in a standard catalyst before any Budding Prismarine bonus. Load fewer than eight items and the power scales with the number burning. A redstone signal pauses the beam just as it does on the standard catalyst. Placement, lamps, Budding Prismarine, and the shift-right-click readout also work the same way. `advancedCatalystFuelMultiplier` controls the batch size and `advancedCatalystPurityMultiplier` controls the purity bonus.
 
 ***
 
 ## <Color id="gold">Purity</Color>
 
-Purity is set where a beam starts. A catalyst beam carries its fuel's purity, 0.4 to 1.2, plus any Budding Prismarine boost. When two or more beams feed the same block, their power adds up and their purity stays close to the purest beam. The result is the highest purity minus a quarter of the gap between it and the average of all of them (`beamMergePurityDrop`), so a 3.0 beam merged with a 0 beam comes out at about 2.6.
+Purity is set where a beam starts. A catalyst beam carries its fuel's purity, 0.4 to 1.2, plus any Budding Prismarine boost. When two or more beams reach the same block, their power adds up and their purity stays close to the purest beam. The result is the highest purity minus a quarter of the gap between it and the average of all of them (`beamMergePurityDrop`), so a 3.0 beam merged with a 0 beam comes out at about 2.6.
 
 Higher purity comes from a <ItemLink id="prismarine_crystal"/> (3.0 in the wild, 3.00-6.00 when newly cultivated, up to 12 once enriched), a <ItemLink id="bacterial_fuel_cell"/> (up to 2.5), or a <ItemLink id="focusing_lens"/> added to an existing beam. [Beam Optics](nautec:deep_engineering/beam_optics.md) covers turning, splitting and focusing beams.
 
@@ -88,7 +88,7 @@ Higher purity comes from a <ItemLink id="prismarine_crystal"/> (3.0 in the wild,
 
 Look for these six-block-tall crystals in Crystal Geodes beneath the ocean floor (see [Structures](structures.md)). A wild crystal turns any incoming beam into a purity 3.0 beam, but you can't move it. With [Crystal Cultivation](nautec:deep_engineering/crystal_cultivation.md) you can grow a movable crystal with 3.00-6.00 purity at maturity. A [Bacterial Enrichment Catalyst](nautec:deep_engineering/bacterial_enrichment_catalyst.md) can raise that to 12.
 
-Fire a beam into any horizontal side of any of the six blocks. The crystal adds the power from all sources and sends beams straight up from the top and down from the base. Both use the crystal's purity, 3.0 for a wild crystal or the value a cultivated crystal rolled at maturity. If just one beam reaches a receiver, it carries all the incoming power. If both connect, each gets half. Even without a receiver, the beams extend to the floor or ceiling until a solid block stops them.
+Send a beam through any horizontal face of any of the six blocks. The crystal combines the incoming power and sends one beam up through its top and another down through its base. Both use the crystal's purity, 3.0 for a wild crystal or the value a cultivated crystal rolled at maturity. If just one beam reaches a receiver, it carries all the incoming power. If both connect, each gets half. Even without a receiver, the beams extend to the floor or ceiling until a solid block stops them.
 
 The crystal stays where it generated, so build around it or setup teleportation as needed. An Aquarine Steel Pickaxe with its ability on chips [Prismarine Crystal Shards](nautec:laser_chemistry/crystal_shards.md) off it, but every hit has a chance to shatter the whole crystal.
 

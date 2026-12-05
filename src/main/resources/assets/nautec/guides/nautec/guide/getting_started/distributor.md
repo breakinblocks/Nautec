@@ -47,7 +47,7 @@ Ghost inputs and requests match the exact item, including enchantments and other
 
 To supply any linked block, select it in the Distributor's screen. On the right you can request up to nine items and three fluids and say how much to keep on hand. Click a request slot with an item or filled bucket, or drag one in from JEI. Scroll to adjust the amount. Hold Shift to adjust items by 16 or fluids by 10,000 mB. Right-click to clear the request. This also works on machines without a screen, for example to supply Etching Acid to an Abyssal Pressure Forge.
 
-For each request, the Distributor tries other linked machines' outputs first, then adjacent chests and tanks, then an adjacent storage network. One machine can feed another directly. Only leftover output goes into storage, and the Distributor leaves requested supplies in their destination.
+For each request, the Distributor tries other linked machines' outputs first, then adjacent chests and tanks, then an adjacent storage network. The Distributor can move output straight from one machine into another. Only leftover output goes into storage, and the Distributor leaves requested supplies in their destination.
 
 ***
 

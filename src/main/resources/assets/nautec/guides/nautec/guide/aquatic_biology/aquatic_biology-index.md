@@ -9,7 +9,7 @@ navigation:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="petri_dish" scale="2"/>
-  Grafting, analyzing, growing and mutating bacteria colonies, and turning them into resources or power.
+  Collect your first colony by grafting, identify its strain, and grow or mutate it for resources or power.
 </Column>
 
 ***

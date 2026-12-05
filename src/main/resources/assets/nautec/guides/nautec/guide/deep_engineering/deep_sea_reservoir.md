@@ -15,16 +15,16 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="deep_sea_reservoir" scale="2"/>
-  A 3x3x3 tank that holds one fluid in quantities no other tank comes close to.
+  The 3x3x3 Deep Sea Reservoir holds 500,000,000 buckets of a single fluid before upgrades.
 </Column>
 
 ## <Color id="gold">Placing It</Color>
 
-The Reservoir is one item that fills a 3x3x3 space. Place it on a block and it builds itself in the 3x3x3 above that block, centered on it, with its gauge facing you. Every block in that space has to be empty first (air, water, or plants you could build over), so it works on the sea floor too.
+Place the Reservoir on the block where you want the center of its base. It fills the 3x3x3 space above that block, with the gauge facing you. The space can contain air, water, or plants you could normally build over, so you can place it on the sea floor.
 
-If water reaches a Reservoir that was built dry, it floods through the frame the way water flows: across from the sides and down from above, never up from below.
+If you flood the area after placing the Reservoir, water can enter the frame from above or the sides. It won't flow up into the frame from underneath.
 
-Breaking any part of it takes the whole Reservoir down as a single item. That item keeps its tier and every drop of fluid inside, so you can move a full Reservoir anywhere.
+Break any part of the Reservoir to pick up the whole tank as one item. You can move it full without losing the fluid or its upgrades.
 
 ***
 
@@ -36,7 +36,7 @@ Breaking any part of it takes the whole Reservoir down as a single item. That it
 * The glass strip on the front shows the fluid inside, filled to its current level.
 * A Comparator reads how full it is.
 
-It holds one fluid at a time. Once it is completely empty, it takes any fluid again.
+Empty the Reservoir before switching to a different fluid.
 
 ***
 
@@ -49,11 +49,9 @@ It holds one fluid at a time. Once it is completely empty, it takes any fluid ag
 | III | 10,000,000,000 buckets | <ItemLink id="reservoir_upgrade_3"/> |
 | IV | 50,000,000,000 buckets | <ItemLink id="reservoir_upgrade_4"/> |
 
-Each tier changes the Reservoir's look: a steel frame and riveted bands at II, copper bands, pipes and a valve wheel at III, and glowing prismarine crystal trim at IV.
+Apply the upgrades in tier order. Right-click the Reservoir with the next upgrade, or put it in the upgrade slot on its screen.
 
-Upgrades go on in order. Right-click the Reservoir with the next one, or put it in the upgrade slot in the screen, and it applies straight away.
-
-**Remove Upgrade** in the screen takes the top upgrade back out and gives it to you, dropping the Reservoir one tier. If the fluid inside would not fit the lower tier, the button asks you to click a second time and says how much will be lost. Anything over the lower tier's capacity is voided.
+Click **Remove Upgrade** to take back the top upgrade and drop the Reservoir one tier. If the fluid won't fit, the screen tells you how much you'll lose. Click again to confirm. Any fluid above the lower tier's capacity is lost.
 
 ***
 
@@ -66,5 +64,3 @@ Upgrades go on in order. Right-click the Reservoir with the next one, or put it 
 <Recipe id="nautec:reservoir_upgrade_3"/>
 
 <Recipe id="nautec:reservoir_upgrade_4"/>
-
-The capacity of each tier is in `config/nautec-common.toml`.

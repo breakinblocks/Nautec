@@ -17,7 +17,7 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="eas_bucket" scale="2"/>
-  The fluids NauTec machines use and make.
+  Use Salt Water for mixing, EAS to infuse tools, and Etching Acid to clean salvage.
 </Column>
 
 Salt Water is the base of almost every [Mixer](mixer.md) recipe. The Mixer turns it into Electrolyte Algae Serum (EAS) and Etching Acid.
@@ -29,11 +29,11 @@ Salt Water is the base of almost every [Mixer](mixer.md) recipe. The Mixer turns
   ### <Color id="aqua">Salt Water</Color>
 </Row>
 
-Salt Water comes from the [Deep Sea Drain](drain.md), which pumps 500 mB every second into its tank. Draw it off with a Bucket or a pipe.
+Draw Salt Water from the [Deep Sea Drain](drain.md) with a Bucket or pipe. Near its minimum beam power it pumps about 500 mB per second into its tank.
 
-You can also make it in the [Mixer](mixer.md): 1,000 mB of plain Water and one Salt give 1,000 mB of Salt Water in 5 seconds.
+You can also mix one Salt into 1,000 mB of plain Water in the [Mixer](mixer.md). In 5 seconds you'll have 1,000 mB of Salt Water.
 
-Ocean water in a Bucket stays plain water by default. Pack makers can set `collectSaltWater` to true in `config/nautec-common.toml` so that filling a Bucket from any water source in an ocean biome gives a Salt Water Bucket.
+If you try filling a bucket in the ocean, you'll usually get plain water. Some packs let you collect Salt Water directly from an ocean water source.
 
 ***
 
@@ -42,9 +42,9 @@ Ocean water in a Bucket stays plain water by default. Pack makers can set `colle
   ### <Color id="aqua">Electrolyte Algae Serum (EAS)</Color>
 </Row>
 
-Made in the [Mixer](mixer.md) from Salt Water. EAS unlocks the abilities of the [Aquarine Steel tools](tools.md).
+Make EAS from Salt Water in the [Mixer](mixer.md), then use it to unlock abilities on [Aquarine Steel tools](tools.md).
 
-To infuse a tool, pour the EAS out as a source block and drop the tool into it. After about 7.5 seconds the tool is infused for good and the EAS source is used up, so one bucket infuses one tool.
+Pour out an EAS source block and drop the tool into it. After about 7.5 seconds the source will disappear and the tool will keep its ability. Allow one bucket per tool.
 
 ***
 
@@ -62,7 +62,7 @@ Cleans rust off crates and old parts. Make it in the [Mixer](mixer.md) or by cra
   ### <Color id="aqua">Oil</Color>
 </Row>
 
-A thick fluid found in <ItemLink id="oil_barrel"/>s.
+Look for oil in <ItemLink id="oil_barrel"/>s.
 
 ***
 

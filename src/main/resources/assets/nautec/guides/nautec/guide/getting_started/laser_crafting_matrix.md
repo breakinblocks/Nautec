@@ -12,7 +12,7 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="laser_crafting_matrix" scale="2"/>
-  Feed transformation ingredients into the matrix through pipes.
+  Pipe transformation ingredients into the matrix.
 </Column>
 
 The matrix runs any [Item Transformation](item_transformation.md) one craft at a time. Pipes can supply the items and fluids and carry off the results.

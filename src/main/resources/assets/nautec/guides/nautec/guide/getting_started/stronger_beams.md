@@ -66,7 +66,7 @@ Extra AP won't make up for low purity. The Advanced Bacterial Analyzer, Colony R
 
 Jade shows each machine's speed, incoming power and required AP. For example, "Speed x2.00 on a 40 AP beam (needs 10)". Red means the beam is too weak. A <ItemLink id="prism_monocle"/> shows the incoming power and purity at any laser block.
 
-To get a stronger beam, merge several sources with a [Laser Junction](nautec:laser_chemistry/laser_manipulation.md), or feed a machine from a stronger generator such as an [Energy Converter](nautec:laser_chemistry/energy_converter.md).
+To get a stronger beam, merge several sources with a [Laser Junction](nautec:laser_chemistry/laser_manipulation.md), or power the machine with a stronger source such as an [Energy Converter](nautec:laser_chemistry/energy_converter.md).
 
 ***
 

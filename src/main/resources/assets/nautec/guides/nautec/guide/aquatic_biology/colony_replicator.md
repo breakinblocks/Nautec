@@ -12,21 +12,21 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="colony_replicator" scale="2"/>
-  Turns spare colonies of a strain into copies of your best one.
+  Use spare colonies as biomass to copy a colony of the same strain.
 </Column>
 
-Breeding a strong colony takes a long chain of [mutations](mutator.md), and every mutation changes the strain. The Replicator lets you breed a colony up once and then make more of it from cheap colonies of the same strain, such as fresh grafts.
+Once you've bred the colony you want through [mutations](mutator.md) or refinements, keep it as your template. The Replicator can make copies from cheap colonies of the same strain, including fresh grafts.
 
 ***
 
 ## <Color id="gold">Replicate</Color>
 
-* Template (top left): your best colony. It must be [analyzed](bacterial_analyzer.md). It is copied and never used up.
-* Fodder (middle): any colony of the template's strain, whatever its stats. It is broken down into biomass as soon as it goes in. A colony of another strain stays in the slot and the machine waits.
+* Template (top left): insert your best [analyzed](bacterial_analyzer.md) colony. It stays in the machine when you make a copy.
+* Fodder (middle): a colony of the template's strain immediately turns into biomass, whatever its stats. If the strains differ, the colony stays in the slot and the machine waits.
 * Fodder items (above the fodder colony): the item the template's strain makes, or that item's storage block. Each one is broken down into biomass, so a reactor's own output can pay for copies.
 * Output (right): the new colony.
 
-Each new colony uses 20,000 biomass. A fodder colony gives its size: ten colonies of 2,000 work as well as one of 20,000. A fodder item gives 100 divided by the strain's [Strain Yield](production_rates.md), and a storage block nine times that, so rare items are worth more:
+Each copy takes 20,000 biomass. A fodder colony supplies its size in biomass, so ten colonies of 2,000 give as much as one of 20,000. For fodder items, divide 100 by the strain's [Strain Yield](production_rates.md) to get the biomass per item. A storage block supplies nine times as much.
 
 | Item | Biomass | For one copy |
 |---|---|---|
@@ -34,9 +34,9 @@ Each new colony uses 20,000 biomass. A fodder colony gives its size: ten colonie
 | Iron Ingot (0.6) | 167 | 120 ingots, or 14 Iron Blocks |
 | Diamond (0.12) | 833 | 25 diamonds, or 3 Diamond Blocks |
 
-The bar beside the fodder slot shows how much is stored, up to 200,000. Fodder that would take the store past 200,000 is still used up, and the extra is lost. Biomass belongs to one strain, so changing the template to another strain throws away what is stored.
+Check the biomass bar before adding fodder. The Replicator holds 200,000 biomass. If you add more than will fit, it'll still consume the fodder and you'll lose the excess. Switching to a different strain will discard the stored biomass.
 
-The new colony has the template's stats, comes out analyzed, and starts at a size of 10,000, half the biomass it cost, so it is ready to work or to top up in the [Incubator](incubator.md).
+A copy starts analyzed at size 10,000, half its biomass cost, with stats copied from the template subject to the errors below. You can put it straight to work or grow it in the [Incubator](incubator.md).
 
 ### Copy Errors
 
@@ -50,7 +50,7 @@ Mutation Resistance decides how faithful the copy is. With no resistance, each s
 
 Press the mode button to switch to Splice. Put a second analyzed colony of the same strain in the partner slot (bottom left). Neither parent is used up.
 
-The child takes each of its four stats from one parent, and for each stat it has a 70% chance of taking the better value. Splicing a colony with a high Production Rate and one with a long Lifespan can give you both. The child can never beat the better parent on any stat, and it is then copied with a copy error chance set by its own Mutation Resistance, as above.
+For each of the four stats, the child has a 70% chance to inherit the better parent's value. Pair a high Production Rate with a long Lifespan for a chance at both. No stat can exceed the better parent's value. The child's own Mutation Resistance sets its chance of a copy error.
 
 Splicing uses the same biomass as replicating.
 
@@ -58,21 +58,19 @@ Splicing uses the same biomass as replicating.
 
 ## <Color id="gold">Power</Color>
 
-It needs a laser beam of at least 80 AP at purity 2.0 or higher, into any face except the front. It takes 30 seconds per colony. With a weaker beam it pauses and keeps its progress.
+Send a laser beam through any face except the front. The Replicator needs at least 80 AP at a purity of 2.0 or higher. It takes 30 seconds per colony. With a weaker beam it pauses and keeps its progress.
 
 ***
 
 ## <Color id="gold">Automation</Color>
 
-The three slots at the bottom left are the Dish Port: a dish goes in on the left, finished copies come out of the middle slot and empty dishes come out on the right. A Petri Dish holding a colony of the template's strain loads it into the fodder slot. An empty dish takes each finished colony out of the output slot. The port only accepts a dish it can use right then: no fodder before a template is set, no fodder of another strain, and no empty dish until a copy is waiting. Hoppers and pipes can fill the port and pull dishes out, so a row of grafting machines can keep it fed.
-
-The power, purity, time, biomass cost and storage, biomass per item, copy size, copy error chance and splice chance are all in `config/nautec-common.toml`.
+Load dishes into the left slot of the bottom-left Dish Port. Finished copies come out in the middle and empties on the right. Fit a template before supplying fodder. The port accepts filled dishes of that strain into the fodder slot, and empty dishes only when a finished copy is ready to collect. Pipes and hoppers can load and extract dishes, including fodder from a line of grafting machines.
 
 ***
 
 ## <Color id="gold">Stronger Beams</Color>
 
-The Colony Replicator needs 80 AP. A stronger beam copies colonies faster: its speed is the square root of (beam ÷ 80).
+Copy speed scales with the square root of (incoming AP ÷ 80).
 
 | Beam | Speed |
 |---|---|
@@ -81,8 +79,8 @@ The Colony Replicator needs 80 AP. A stronger beam copies colonies faster: its s
 | 720 AP | ×3 |
 | 1,280 AP | ×4 |
 
-It still needs purity 2.0 or higher, and purity does not speed it up. The 30 seconds per colony is on an 80 AP beam.
+A colony takes 30 seconds at 80 AP. Keep the beam at purity 2.0 or higher. Extra purity doesn't shorten the cycle.
 
-See [Stronger Beams](nautec:getting_started/stronger_beams.md) for the rule and every machine it applies to.
+Compare power requirements in [Stronger Beams](nautec:getting_started/stronger_beams.md).
 
 <RecipeFor id="colony_replicator"/>

@@ -12,22 +12,22 @@ item_ids:
 
 <Column alignItems="center" fullWidth={true}>
   <ItemImage id="charger" scale="2"/>
-  Fills items that run on AP from a laser beam.
+  Set an AP-powered item on the charging pad and aim a laser at it.
 </Column>
 
 ## <Color id="gold">Using It</Color>
 
 Right-click the Charger with an item to set it on the pad, and right-click with an empty hand to take it back. It holds one item at a time.
 
-Aim a beam into any face. The Charger is a low block, so a beam running along the ground catches it from the side as well as from above. Sparks fly while it charges and stop when the item is full.
+Aim a beam into any face, including the side of the pad. You'll see sparks while the item charges. When they stop, the item is full.
 
-Each tick the item takes the power the beam delivers, up to the item's own input limit. A stronger beam charges faster until it reaches that limit.
+The item takes as much AP per tick as the beam delivers, up to the item's input limit.
 
-It charges any item that stores AP, including the [Aquarine Steel tools](tools.md) and [armor](nautec:laser_augmentation/aquarine_steel_armor.md), the [Prismatic Battery](prismatic_battery.md), the <ItemLink id="wave_jet"/> and the <ItemLink id="atlantean_rifle"/>.
+The Charger takes any item that stores AP. Use it for [Aquarine Steel tools](tools.md), [armor](nautec:laser_augmentation/aquarine_steel_armor.md), or a [Prismatic Battery](prismatic_battery.md).
 
 | Item | Capacity | Most it takes per tick |
 |---|---|---|
-| Aquarine Steel Pickaxe, Axe, Shovel or Sword | 1,200 AP | 128 AP |
+| Aquarine Steel Pickaxe, Axe, Shovel, or Sword | 1,200 AP | 128 AP |
 | Aquarine Steel Hoe | 700 AP | 128 AP |
 | Prismatic Battery | 10,000 AP | 128 AP |
 

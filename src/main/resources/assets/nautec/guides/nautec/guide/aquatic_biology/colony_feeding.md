@@ -13,49 +13,43 @@ navigation:
   Nutrients in a reactor's nutrient slots keep its colonies from aging.
 </Column>
 
-This works the same in the [Bio Reactor](bio_reactor.md) and the [Industrial Bio Reactor](industrial_bio_reactor.md).
+Both the [Bio Reactor](bio_reactor.md) and the [Industrial Bio Reactor](industrial_bio_reactor.md) feed each colony separately.
 
 ***
 
 ## <Color id="gold">The Nutrient Buffer</Color>
 
-Every colony slot has a nutrient buffer, shown as the thin bar beside the colony. While the colony works it spends one tick of buffer per tick instead of aging. When the buffer is empty, the reactor takes one matching nutrient from its nutrient slots and adds that recipe's ticks to the buffer. Every shipped strain gets 1,200 ticks, one minute of work, from each item, except that a storage block gives nine times that.
+The thin bar beside each colony shows how long it can work on its current food. When the bar empties, the reactor takes one matching nutrient. By default, one item feeds the colony for a minute of work and a storage block feeds it for nine.
 
-So each working colony eats one nutrient a minute. The buffer only drains while the colony works: a reactor without enough power, or a colony whose output slot is full, spends nothing. A [Reactor Efficiency Upgrade](reactor_upgrades.md) makes each item last longer.
+A colony with a full output slot or too little power stops using its buffer. A [Reactor Efficiency Upgrade](reactor_upgrades.md) makes each nutrient last longer.
 
-Hover the bar to see how many seconds are left. With an empty buffer and no matching nutrient the bar reads "No nutrients: the colony is aging", and the colony ages as described in [Bacteria Stats](bacteria_stats.md). A starving Senescent colony shrinks by 2% of its size every second it works, and a single nutrient stops that at once. Feeding never resets a colony's age; only the [Incubator](incubator.md) does that.
+Hover the bar to see how many seconds are left. With an empty buffer and no matching nutrient the bar reads "No nutrients: the colony is aging", and the colony ages as described in [Bacteria Stats](bacteria_stats.md). A starving Senescent colony shrinks by 2% of its size every second it works, and a single nutrient stops that at once. To reset the colony's age, use the [Incubator](incubator.md).
 
 ***
 
 ## <Color id="gold">Which Nutrient</Color>
 
-Each strain has its own nutrient, and by default it is the same item that strain eats in the Incubator. JEI's Colony Feeding category lists every one: look up a strain to see its nutrient, or look up the uses of an item to see which strains it feeds. A few examples:
+Look up a strain in JEI's Colony Feeding category to find its nutrient, or check an item's uses to see which strains eat it. By default, each strain takes the same nutrient as in the Incubator.
 
-| Strain | Nutrient |
+| Example strain | Nutrient |
 |---|---|
 | Lithophiles | Stone |
-| Silicophiles and Halotrophs | Sand |
 | Lipophiles | Kelp Slurry |
-| Calciophiles | Bone Block |
-| Crimson Microbes | Crimson Nylium |
-| Carbophages | any coal ore |
 | Ferrophiles | any iron ore |
-| Adamantophiles | any diamond ore |
-| Plumbophiles | lead ingots |
 
 Strains for other mods' metals and gems eat the ingot or gem they make, so you can send a small share of a reactor's output back into its nutrient slot.
 
-On top of its own nutrient, every strain that has one also eats the item it makes and that item's storage block. Ferrophiles take Iron Ingots and Iron Blocks as well as iron ore, Rhizobacteria take Hay Bales as well as wheat, and a tin strain takes tin blocks. The item it makes feeds as long as its own nutrient, and a storage block nine times as long. This covers strains from other mods and ones made with `/nautec bacteria generate` too. JEI lists these alongside the rest.
+Productive strains with a nutrient also accept their product and its storage block. Ferrophiles take iron ore, Iron Ingots, and Iron Blocks. A product feeds a colony for as long as one regular nutrient, and its storage block lasts nine times as long. Check JEI for a [custom strain's](custom_bacteria.md) food as well.
 
-Cyanobacteria, Halobacteria, Methanogens and Thermophiles have no nutrient, so they always age while they work.
+Cyanobacteria, Halobacteria, Methanogens, and Thermophiles have no nutrient, so they always age while they work.
 
 ***
 
 ## <Color id="gold">Nutrient Slots</Color>
 
-The Bio Reactor has 2 nutrient slots and the Industrial Bio Reactor has 3. They only accept items that feed some strain. When a colony needs feeding, the reactor checks the slots in order and takes from the first one holding that colony's nutrient, so one stack feeds every colony of that strain.
+The basic reactor has 2 nutrient slots, the industrial one 3. Each accepts any item that feeds at least one strain. When a colony needs food, the reactor takes it from the first matching slot. Several colonies can eat from the same stack.
 
-Each slot holds one kind of item, so a Bio Reactor can feed at most two different nutrients at a time and the Industrial Bio Reactor three. Fill a reactor with strains that share nutrients, or with no more strains than it has nutrient slots, if every colony should stay fed. A nutrient that nothing in the reactor eats just takes up a slot.
+Group strains that share food. A stack none of your colonies can eat will still take up a nutrient slot.
 
 ***
 
@@ -66,20 +60,6 @@ Hoppers and pipes can insert nutrients:
 * Bio Reactor: through the top of the Bio Reactor block, for example with a hopper sitting on it, or with a pipe into the underside of the base.
 * Industrial Bio Reactor: through any outer face of any of its blocks, for example with a hopper on the roof.
 
-Automation puts nutrients only into nutrient slots and upgrades only into upgrade slots, and never takes either back out. A chest of nutrients feeding in and the output being pulled out is enough to run a reactor indefinitely.
+Automation puts nutrients only into nutrient slots and upgrades only into upgrade slots, and never takes either back out. Keep the nutrient slots supplied and extract the output so a powered reactor can keep running.
 
-***
-
-## <Color id="gold">Changing Feeding in a Pack</Color>
-
-Feeding is data. Each rule is a recipe of type `nautec:colony_feeding`, and the shipped ones are at `data/nautec/recipe/colony_feeding/<strain>.json`, so a datapack can replace them or add more.
-
-| Field | Meaning |
-|---|---|
-| `bacteria` | A strain id, a bacteria tag written with `#`, or left out to match every strain. |
-| `ingredient` | An object holding the item `ingredient` and an optional `count` (default 1). The slot must hold at least that many, and one feeding takes them all. |
-| `vitality_ticks` | Ticks of buffer one feeding adds. |
-
-When more than one recipe accepts the same item for a colony, a recipe naming the strain wins over a tag, and a tag wins over a recipe for every strain. A written recipe always wins over the automatic product and storage block rule.
-
-The storage block is found from the `c:storage_blocks/<material>` tag that matches the item's `c:ingots`, `c:gems` or `c:dusts` tag. Items without one, such as Wheat and Bone Meal, name their block in the `nautec:storage_blocks` item data map, which a datapack can add to. `bacteriaProductNutrients` in `config/nautec-common.toml` turns the rule off. `/nautec bacteria generate` writes a feeding recipe for each strain it makes, see [Custom Bacteria](custom_bacteria.md).
+If the reactor won't eat a product or its storage block, look up the strain in JEI under **Colony Feeding**. Your pack can give it a different recipe or require more than one item per feeding.

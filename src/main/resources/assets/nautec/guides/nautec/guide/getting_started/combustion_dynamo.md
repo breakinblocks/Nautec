@@ -32,7 +32,7 @@ Connect the Combustion Dynamo to a cable or machine and supply it with water. On
 
 * **Fuel.** The dynamo burns 1 mB of oil every 10 ticks or 1 mB of biodiesel every 12 ticks. A bucket of oil lasts over 8 minutes and gives 3.2 million FE. A bucket of biodiesel lasts 10 minutes and gives about 7.7 million FE. Check JEI for compatible fuels, including oils from other mods.
 * **Water.** Supply 20 mB of water per second.
-* **Tanks.** The fuel and water tanks each hold 8,000 mB. One pipe can feed both from any side, and the dynamo sorts the fluids into their tanks. Let the fuel tank run dry before switching between oil and biodiesel.
+* **Tanks.** The fuel and water tanks each hold 8,000 mB. One pipe can fill both tanks from any side, and the dynamo sorts the fluids into their tanks. Let the fuel tank run dry before switching between oil and biodiesel.
 * **Additive.** Put a booster in the item slot to increase output. If you run out of fuel, water, or somewhere to send the power, the booster timer will pause until the engine starts again.
 
 | Example booster | FE/t on oil | Fuel and water use | Active time |
