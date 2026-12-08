@@ -50,6 +50,11 @@ public class AquarineSwordItem extends Item implements IPowerItem {
     }
 
     @Override
+    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
+        return 0;
+    }
+
+    @Override
     public InteractionResult useOn(UseOnContext context) {
         ItemStack stack = context.getItemInHand();
         IPowerStorage powerStorage = stack.getCapability(NTCapabilities.PowerStorage.ITEM);
