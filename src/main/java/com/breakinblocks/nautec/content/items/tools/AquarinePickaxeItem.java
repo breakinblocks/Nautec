@@ -26,6 +26,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -39,6 +40,11 @@ public class AquarinePickaxeItem extends Item implements IPowerItem {
                 .component(NTDataComponents.IS_INFUSED, false)
                 .component(NTDataComponents.ABILITY_ENABLED, false)
                 .component(NTDataComponents.POWER, ComponentPowerStorage.withCapacity(1200)));
+    }
+
+    @Override
+    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
+        return 0;
     }
 
     @Override
