@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:oxygen_diffuser"
+        "recipes": "nautec:oxygen_diffuser"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

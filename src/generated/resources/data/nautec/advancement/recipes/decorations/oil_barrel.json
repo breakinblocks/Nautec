@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:oil_barrel"
+        "recipes": "nautec:oil_barrel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

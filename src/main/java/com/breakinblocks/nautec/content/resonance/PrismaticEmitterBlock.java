@@ -4,7 +4,6 @@ import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.ContainerBlock;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -67,8 +66,4 @@ public class PrismaticEmitterBlock extends ContainerBlock {
         return InteractionResult.SUCCESS;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(PrismaticEmitterBlock::new);
-    }
 }

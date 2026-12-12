@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.breakinblocks.nautec.content.resonance.ResonanceChunkLoading;
 import com.breakinblocks.nautec.api.menu.NTAbstractContainerMenu;
 import com.breakinblocks.nautec.content.resonance.ResonanceClientState;
@@ -15,7 +16,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -258,8 +258,8 @@ public abstract class ResonanceNetworkScreen<M extends NTAbstractContainerMenu<?
     public boolean keyPressed(KeyEvent event) {
         EditBox focused = this.nameBox != null && this.nameBox.isFocused() ? this.nameBox
                 : this.trustBox != null && this.trustBox.isFocused() ? this.trustBox : null;
-        if (focused != null && event.key() != GLFW.GLFW_KEY_ESCAPE) {
-            if (event.key() == GLFW.GLFW_KEY_ENTER || event.key() == GLFW.GLFW_KEY_KP_ENTER) {
+        if (focused != null && event.key() != InputConstants.KEY_ESCAPE) {
+            if (event.key() == InputConstants.KEY_RETURN || event.key() == InputConstants.KEY_NUMPADENTER) {
                 focused.setFocused(false);
                 return true;
             }

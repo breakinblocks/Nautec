@@ -58,7 +58,7 @@ public class WaveJetItemRenderer extends GeoItemRenderer<WaveJetItem> {
             float gripOffset = swimming ? 0.45F : 0.22F;
             poseStack.translate(context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND ? gripOffset : -gripOffset, -0.6F, 0.0F);
             if (swimming) {
-                poseStack.mulPose(Axis.XP.rotationDegrees(53.0F));
+                poseStack.rotate(Axis.XP.rotationDegrees(53.0F));
             }
         }
         poseStack.translate(0F, -CENTRE_Y, -CENTRE_Z);

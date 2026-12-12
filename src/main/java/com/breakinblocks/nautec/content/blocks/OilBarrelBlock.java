@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks;
 
-import com.mojang.serialization.MapCodec;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.ContainerBlock;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
@@ -30,11 +29,6 @@ public class OilBarrelBlock extends ContainerBlock {
     public OilBarrelBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(OPEN, false));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(OilBarrelBlock::new);
     }
 
     @Override

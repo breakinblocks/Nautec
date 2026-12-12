@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:polished_prismarine"
+        "recipes": "nautec:polished_prismarine"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

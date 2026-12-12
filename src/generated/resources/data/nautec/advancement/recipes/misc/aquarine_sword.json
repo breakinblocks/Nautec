@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:aquarine_sword"
+        "recipes": "nautec:aquarine_sword"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

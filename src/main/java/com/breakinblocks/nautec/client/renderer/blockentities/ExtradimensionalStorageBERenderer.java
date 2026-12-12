@@ -78,17 +78,17 @@ public class ExtradimensionalStorageBERenderer extends NTBERenderer<Extradimensi
         poseStack.translate(0.5, state.height, 0.5);
 
         poseStack.pushPose();
-        poseStack.mulPose(Axis.XP.rotationDegrees(14F));
-        poseStack.mulPose(Axis.YP.rotationDegrees(-state.ticks * (2.4F + 3F * state.fill)));
+        poseStack.rotate(Axis.XP.rotationDegrees(14F));
+        poseStack.rotate(Axis.YP.rotationDegrees(-state.ticks * (2.4F + 3F * state.fill)));
         disk(poseStack, collector, rh * 1.3F, rh * 4.6F, color(0xFFFFFF, energy * pulse));
         poseStack.popPose();
 
         int rings = Math.min(RING_TILTS.length, state.tier + 1);
         for (int i = 0; i < rings; i++) {
             poseStack.pushPose();
-            poseStack.mulPose(Axis.YP.rotationDegrees(RING_TILTS[i][1] + state.ticks * (0.6F + 0.25F * i)));
-            poseStack.mulPose(Axis.XP.rotationDegrees(RING_TILTS[i][0]));
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.ticks * (3F + i) * (i % 2 == 0 ? 1F : -1F)));
+            poseStack.rotate(Axis.YP.rotationDegrees(RING_TILTS[i][1] + state.ticks * (0.6F + 0.25F * i)));
+            poseStack.rotate(Axis.XP.rotationDegrees(RING_TILTS[i][0]));
+            poseStack.rotate(Axis.YP.rotationDegrees(state.ticks * (3F + i) * (i % 2 == 0 ? 1F : -1F)));
             float radius = rh * (5.2F + 0.55F * i);
             float band = Math.max(0.025F, rh * 0.22F);
             band(poseStack, collector, radius, band, color(0xC9A6FF, energy * 0.8F));
@@ -96,7 +96,7 @@ public class ExtradimensionalStorageBERenderer extends NTBERenderer<Extradimensi
         }
 
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.ticks * 0.4F));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.ticks * 0.4F));
         sphere(poseStack, collector, rh * 7.2F, color(0xC8A0FF, Mth.clamp(0.35F + 0.5F * energy, 0F, 1F)));
         poseStack.popPose();
 

@@ -1,7 +1,6 @@
 package com.breakinblocks.nautec.content.enchanter;
 
 import com.breakinblocks.nautec.registries.NTBlocks;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -38,11 +37,6 @@ public class AbyssalEnchanterPartBlock extends BaseEntityBlock implements Simple
     public AbyssalEnchanterPartBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(CELL, 0).setValue(BlockStateProperties.WATERLOGGED, false));
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(AbyssalEnchanterPartBlock::new);
     }
 
     @Override

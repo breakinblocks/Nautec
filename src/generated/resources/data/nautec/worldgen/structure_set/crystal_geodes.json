@@ -1,0 +1,27 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:ocean_monuments"
+    },
+    "locate_offset": [
+      8,
+      0,
+      8
+    ],
+    "salt": 918273645,
+    "separation": 8,
+    "spacing": 16
+  },
+  "structures": [
+    {
+      "structure": "nautec:stone_crystal_geode",
+      "weight": 1
+    },
+    {
+      "structure": "nautec:deepslate_crystal_geode",
+      "weight": 1
+    }
+  ]
+}

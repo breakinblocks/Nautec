@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.menus;
 
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.api.menu.NTAbstractContainerMenu;
 import com.breakinblocks.nautec.content.blockentities.fusion.FusionControllerBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.fusion.FusionStructure;
@@ -46,7 +47,7 @@ public class FusionControllerMenu extends NTAbstractContainerMenu<FusionControll
     public boolean stillValid(Player player) {
         return !blockEntity.isRemoved()
                 && player.level() == blockEntity.getLevel()
-                && player.distanceToSqr(blockEntity.getBlockPos().getCenter()) <= REACH * REACH;
+                && player.distanceToSqr(Vec3.atCenterOf(blockEntity.getBlockPos())) <= REACH * REACH;
     }
 
     private int wide(int index) {

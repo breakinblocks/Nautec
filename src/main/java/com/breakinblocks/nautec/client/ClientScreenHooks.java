@@ -16,7 +16,7 @@ public final class ClientScreenHooks {
         if (player == null) {
             return;
         }
-        if (minecraft.screen instanceof AugmentationStationScreen screen && screen.pos().equals(payload.pos())) {
+        if (minecraft.gui.screen() instanceof AugmentationStationScreen screen && screen.pos().equals(payload.pos())) {
             screen.update(payload);
         } else if (payload.open() && player.level().getBlockEntity(payload.pos()) instanceof AugmentationStationBlockEntity) {
             openScreen(player, new AugmentationStationScreen(player, payload));
@@ -32,7 +32,7 @@ public final class ClientScreenHooks {
 
     public static void openScreen(Player player, Screen screen) {
         if (player.level().isClientSide()) {
-            Minecraft.getInstance().setScreen(screen);
+            Minecraft.getInstance().gui.setScreen(screen);
         }
     }
 }

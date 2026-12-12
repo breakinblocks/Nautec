@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -29,16 +28,10 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 public class PressureHatchBlock extends DoorBlock {
-    public static final MapCodec<PressureHatchBlock> CODEC = simpleCodec(PressureHatchBlock::new);
     public static final int POCKET_LIMIT = 64;
 
     public PressureHatchBlock(Properties properties) {
         super(BlockSetType.COPPER, properties);
-    }
-
-    @Override
-    public MapCodec<? extends DoorBlock> codec() {
-        return CODEC;
     }
 
     @Override

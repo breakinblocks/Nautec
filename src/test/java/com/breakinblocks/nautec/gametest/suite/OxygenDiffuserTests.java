@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.content.blockentities.OxygenDiffuserBlockEntity;
 import com.breakinblocks.nautec.content.blocks.OxygenDiffuserBlock;
@@ -41,7 +42,7 @@ public final class OxygenDiffuserTests {
             helper.setBlock(DIFFUSER, NTBlocks.OXYGEN_DIFFUSER.get());
             OxygenDiffuserBlockEntity diffuser = helper.getBlockEntity(DIFFUSER, OxygenDiffuserBlockEntity.class);
             Player near = helper.makeMockPlayer(GameType.SURVIVAL);
-            near.snapTo(helper.absoluteVec(DIFFUSER.above(2).getCenter()));
+            near.snapTo(helper.absoluteVec(Vec3.atCenterOf(DIFFUSER.above(2))));
             near.setAirSupply(0);
             helper.getLevel().addFreshEntity(near);
             beam(helper, diffuser, NTConfig.oxygenDiffuserPower, 1.0F);

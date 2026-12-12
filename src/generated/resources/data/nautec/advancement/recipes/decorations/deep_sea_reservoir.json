@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:deep_sea_reservoir"
+        "recipes": "nautec:deep_sea_reservoir"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

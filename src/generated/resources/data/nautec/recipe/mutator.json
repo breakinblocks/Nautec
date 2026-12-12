@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "nautec:eas_bucket",
     "C": "nautec:bacterial_containment_shield",

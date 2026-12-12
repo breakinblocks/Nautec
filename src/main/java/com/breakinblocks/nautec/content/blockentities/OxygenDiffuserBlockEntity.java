@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.blockentities;
 
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.api.blockentities.LaserBlockEntity;
 import com.breakinblocks.nautec.capabilities.IOActions;
@@ -79,7 +80,7 @@ public class OxygenDiffuserBlockEntity extends LaserBlockEntity {
         AABB area = new AABB(worldPosition).inflate(radius);
         int count = 0;
         for (Player player : serverLevel.getEntitiesOfClass(Player.class, area, player -> player.isAlive() && !player.isSpectator())) {
-            if (player.distanceToSqr(worldPosition.getCenter()) > reach) {
+            if (player.distanceToSqr(Vec3.atCenterOf(worldPosition)) > reach) {
                 continue;
             }
             player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, EFFECT_TICKS, 0, true, false, true));

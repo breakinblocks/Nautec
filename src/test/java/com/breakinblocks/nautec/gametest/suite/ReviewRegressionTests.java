@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.data.NTDataComponentsUtils;
 import com.breakinblocks.nautec.content.blockentities.MixerBlockEntity;
 import com.breakinblocks.nautec.NTConfig;
@@ -105,7 +106,7 @@ public final class ReviewRegressionTests {
 
     private static Player recipient(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        player.setPos(helper.absolutePos(new BlockPos(4, 2, 4)).getCenter());
+        player.setPos(Vec3.atCenterOf(helper.absolutePos(new BlockPos(4, 2, 4))));
         player.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.17);
         player.getAttribute(Attributes.JUMP_STRENGTH).setBaseValue(0.6);
         return player;
@@ -136,7 +137,7 @@ public final class ReviewRegressionTests {
             BacteriaInstance bacteria = BacteriaInstance.roll(NTBacterias.LITHOPHILES, helper.getLevel().registryAccess()).copyWithSize(100);
             carried.setBacteria(0, bacteria.copy());
             machine.getBacteriaStorage().setBacteria(0, bacteria.copyWithSize(200));
-            player.setPos(helper.absolutePos(pos).getCenter());
+            player.setPos(Vec3.atCenterOf(helper.absolutePos(pos)));
             player.containerMenu = new IncubatorMenu(1, player.getInventory(), machine);
             player.containerMenu.setCarried(dish);
             new BacteriaSlotClickedPayload(helper.absolutePos(pos), 1, 0).handle(context(player));
@@ -152,7 +153,7 @@ public final class ReviewRegressionTests {
             ItemStack dish = new ItemStack(NTItems.PETRI_DISH.get());
             BacteriaInstance bacteria = BacteriaInstance.roll(NTBacterias.LITHOPHILES, helper.getLevel().registryAccess()).copyWithSize(100);
             dish.getCapability(NTCapabilities.BacteriaStorage.ITEM).setBacteria(0, bacteria);
-            player.setPos(helper.absolutePos(pos).getCenter());
+            player.setPos(Vec3.atCenterOf(helper.absolutePos(pos)));
             player.containerMenu = new IncubatorMenu(1, player.getInventory(), machine);
             player.containerMenu.setCarried(dish);
             new BacteriaSlotClickedPayload(helper.absolutePos(pos), 1, 0).handle(context(player));
@@ -194,7 +195,7 @@ public final class ReviewRegressionTests {
             helper.setBlock(new BlockPos(5, 1, 4), NTBlocks.MIXER.get().defaultBlockState());
             var relay = helper.getBlockEntity(pos, PrismarineLaserRelayBlockEntity.class);
             relay.getLaserDistances().put(Direction.EAST, 3);
-            var cow = helper.spawn(EntityType.COW, new BlockPos(3, 1, 4));
+            var cow = helper.spawn(EntityTypes.COW, new BlockPos(3, 1, 4));
             float before = cow.getHealth();
             relay.commonTick();
             helper.assertValueEqual(0, relay.getPower(), "relay is unpowered");
@@ -223,13 +224,13 @@ public final class ReviewRegressionTests {
                 helper.setBlock(pos, NTBlocks.INCUBATOR.get());
                 var machine = helper.getBlockEntity(pos, IncubatorBlockEntity.class);
                 Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-                player.setPos(helper.absolutePos(pos).getCenter());
+                player.setPos(Vec3.atCenterOf(helper.absolutePos(pos)));
                 if (!invalid.equals("no_menu")) player.containerMenu = new IncubatorMenu(1, player.getInventory(), machine);
                 var dish = NTItems.PETRI_DISH.toStack();
                 var carried = dish.getCapability(NTCapabilities.BacteriaStorage.ITEM);
                 carried.setBacteria(0, BacteriaInstance.roll(NTBacterias.LITHOPHILES, helper.getLevel().registryAccess()).copyWithSize(100));
                 player.containerMenu.setCarried(dish);
-                if (invalid.equals("remote")) player.setPos(helper.absolutePos(pos).getCenter().add(100, 0, 0));
+                if (invalid.equals("remote")) player.setPos(Vec3.atCenterOf(helper.absolutePos(pos)).add(100, 0, 0));
                 new BacteriaSlotClickedPayload(helper.absolutePos(invalid.equals("wrong_position") ? pos.east() : pos),
                         invalid.equals("wrong_id") ? 2 : 1, invalid.equals("negative_slot") ? -1 : invalid.equals("large_slot") ? 1000 : 0).handle(context(player));
                 helper.assertValueEqual(100L, carried.getBacteria(0).getSize(), "invalid request preserves carried bacteria");
@@ -485,7 +486,7 @@ public final class ReviewRegressionTests {
             forge.getItemStackHandler().setStackInSlot(1, NTItems.AQUARINE_STEEL_INGOT.toStack());
             Player player = recipient(helper);
             BlockPos absolute = helper.absolutePos(pos);
-            InteractionResult result = forge.getBlockState().useWithoutItem(helper.getLevel(), player, new BlockHitResult(absolute.getCenter(), Direction.UP, absolute, false));
+            InteractionResult result = forge.getBlockState().useWithoutItem(helper.getLevel(), player, new BlockHitResult(Vec3.atCenterOf(absolute), Direction.UP, absolute, false));
             helper.assertTrue(result.consumesAction(), "an empty hand opens the forge");
             helper.assertFalse(forge.getItemStackHandler().getStackInSlot(1).isEmpty(), "opening the forge leaves the output in place");
             PressureForgeMenu menu = new PressureForgeMenu(0, player.getInventory(), forge);
@@ -522,7 +523,7 @@ public final class ReviewRegressionTests {
                 helper.setBlock(pos.below(), Blocks.STONE);
                 helper.setBlock(pos, Blocks.WATER);
                 Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-                player.setPos(helper.absolutePos(pos).getCenter().add(0, 1, 0));
+                player.setPos(Vec3.atCenterOf(helper.absolutePos(pos)).add(0, 1, 0));
                 player.setXRot(90);
                 player.setItemInHand(InteractionHand.MAIN_HAND, saltCase.bucket().getDefaultInstance());
                 boolean previous = NTConfig.collectSaltWater;
@@ -548,7 +549,7 @@ public final class ReviewRegressionTests {
             BlockPos pos = new BlockPos(4, 1, 4);
             helper.setBlock(pos.below(), Blocks.STONE);
             helper.setBlock(pos, NTFluids.EAS.getStillFluid().defaultFluidState().createLegacyBlock());
-            Vec3 location = helper.absolutePos(pos).getCenter();
+            Vec3 location = Vec3.atCenterOf(helper.absolutePos(pos));
             var item = new ItemEntity(helper.getLevel(), location.x, location.y, location.z, NTItems.AQUARINE_PICKAXE.toStack());
             for (int tick = 0; tick < 152; tick++) NTEvents.Game.onItemEntityTick(new EntityTickEvent.Post(item));
             helper.assertTrue(NTDataComponentsUtils.isInfused(item.getItem()), "item finishes infusion");

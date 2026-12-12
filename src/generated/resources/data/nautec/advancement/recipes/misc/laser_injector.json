@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:laser_injector"
+        "recipes": "nautec:laser_injector"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

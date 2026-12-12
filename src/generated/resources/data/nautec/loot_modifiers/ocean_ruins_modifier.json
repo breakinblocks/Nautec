@@ -1,24 +1,27 @@
 {
   "type": "nautec:add_item",
-  "conditions": [
-    {
-      "condition": "minecraft:any_of",
-      "terms": [
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "minecraft:chests/underwater_ruin_big"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "minecraft:chests/underwater_ruin_small"
-        }
-      ]
-    },
-    {
-      "chance": 0.66,
-      "condition": "minecraft:random_chance"
-    }
-  ],
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "minecraft:any_of",
+        "terms": [
+          {
+            "type": "neoforge:loot_table_id",
+            "loot_table_id": "minecraft:chests/underwater_ruin_big"
+          },
+          {
+            "type": "neoforge:loot_table_id",
+            "loot_table_id": "minecraft:chests/underwater_ruin_small"
+          }
+        ]
+      },
+      {
+        "type": "minecraft:random_chance",
+        "chance": 0.66
+      }
+    ]
+  },
   "item": {
     "components": {
       "minecraft:container_loot": {

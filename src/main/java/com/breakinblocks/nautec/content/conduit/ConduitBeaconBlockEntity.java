@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.conduit;
 
+import net.minecraft.tags.BlockTags;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.api.blockentities.LaserBlockEntity;
 import com.breakinblocks.nautec.capabilities.IOActions;
@@ -125,7 +126,7 @@ public class ConduitBeaconBlockEntity extends LaserBlockEntity {
                         continue;
                     }
                     BlockPos pos = worldPosition.offset(x, y, z);
-                    if (level.getBlockState(pos).isConduitFrame(level, pos, worldPosition)) {
+                    if (level.getBlockState(pos).is(BlockTags.CONDUIT_EFFECT_BLOCK)) {
                         frame.add(pos);
                         count++;
                     } else if (isBeamGap(x, y, z, time)) {

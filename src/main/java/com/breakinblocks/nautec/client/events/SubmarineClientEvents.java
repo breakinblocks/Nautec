@@ -42,8 +42,8 @@ public final class SubmarineClientEvents {
         }
 
         while (NTKeybinds.SUBMARINE_HUD_KEYBIND.get().consumeClick()) {
-            if (minecraft.screen == null) {
-                minecraft.setScreen(new SubmarineHudPositionScreen());
+            if (minecraft.gui.screen() == null) {
+                minecraft.gui.setScreen(new SubmarineHudPositionScreen());
             }
         }
 
@@ -61,10 +61,10 @@ public final class SubmarineClientEvents {
         SubmarineAbilityBarState.follow(submarine.getId());
 
         boolean laserSelected = laserSelected(submarine);
-        sendLaserHeld(submarine, laserSelected && minecraft.screen == null
+        sendLaserHeld(submarine, laserSelected && minecraft.gui.screen() == null
                 && (minecraft.options.keyAttack.isDown() || NTKeybinds.SUBMARINE_ABILITY_KEYBIND.get().isDown()));
 
-        if (minecraft.screen != null) {
+        if (minecraft.gui.screen() != null) {
             return;
         }
 

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:chiseled_dark_prismarine"
+        "recipes": "nautec:chiseled_dark_prismarine"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:shield_module"
+        "recipes": "nautec:shield_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

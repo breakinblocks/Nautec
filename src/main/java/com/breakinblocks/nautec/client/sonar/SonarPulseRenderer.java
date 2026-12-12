@@ -1,16 +1,17 @@
 package com.breakinblocks.nautec.client.sonar;
 
+import java.util.Optional;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.client.render.NTRenderPipelines;
-import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.buffers.Std140SizeCalculator;
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.systems.CommandEncoder;
-import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.renderpearl.api.commands.CommandEncoder;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
-import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.renderpearl.api.textures.FilterMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MappableRingBuffer;
 import net.minecraft.world.phys.Vec3;
@@ -22,7 +23,6 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.event.GameShuttingDownEvent;
 import org.joml.Matrix4f;
 
-import java.util.OptionalInt;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,9 +42,6 @@ public final class SonarPulseRenderer {
         Minecraft minecraft = Minecraft.getInstance();
         Vec3 camera = event.getLevelRenderState().cameraRenderState.pos;
         float partialTick = minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-        PoseStack poseStack = new PoseStack();
-        poseStack.last().pose().set(event.getModelViewMatrix());
-        SonarHighlightRenderer.render(poseStack, camera, partialTick);
         int waveIndex = 0;
         for (SonarScan scan : NautecSonarManager.scans()) {
             if (scan.isPulseActive()) renderWave(event, minecraft, camera, partialTick, scan, waveIndex++);
@@ -53,7 +50,7 @@ public final class SonarPulseRenderer {
 
     private static void renderWave(RenderLevelStageEvent.AfterLevel event, Minecraft minecraft,
                                    Vec3 camera, float partialTick, SonarScan scan, int waveIndex) {
-        RenderTarget target = minecraft.getMainRenderTarget();
+        RenderTarget target = minecraft.gameRenderer.mainRenderTarget();
         if (target.getColorTextureView() == null || target.getDepthTextureView() == null) return;
 
         // Each simultaneous wave rotates once per frame; never wait on a buffer drawn earlier in this frame.
@@ -68,7 +65,7 @@ public final class SonarPulseRenderer {
         Matrix4f inverseView = new Matrix4f(event.getModelViewMatrix()).invert();
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
         GpuBuffer buffer = uniforms.currentBuffer();
-        try (GpuBuffer.MappedView view = encoder.mapBuffer(buffer, false, true)) {
+        try (GpuBufferSlice.MappedView view = buffer.map(false, true)) {
             Std140Builder.intoBuffer(view.data())
                     .putMat4f(inverseView)
                     .putVec4((float) center.x, (float) center.y, (float) center.z, 0F)
@@ -77,13 +74,13 @@ public final class SonarPulseRenderer {
 
         // Depth is sampled, never attached for writing, so terrain and later overlays remain intact.
         try (RenderPass pass = encoder.createRenderPass(() -> "Nautec sonar surface sweep",
-                target.getColorTextureView(), OptionalInt.empty())) {
-            pass.setPipeline(NTRenderPipelines.SONAR_WAVE);
+                target.getColorTextureView(), Optional.empty())) {
+            pass.setPipeline(RenderSystem.getCompiledPipeline(NTRenderPipelines.SONAR_WAVE));
             pass.setUniform("Projection", RenderSystem.getProjectionMatrixBuffer());
             pass.setUniform("ScanInfo", buffer);
-            pass.bindTexture("DepthSampler", target.getDepthTextureView(),
+            pass.setUniform("DepthSampler", target.getDepthTextureView(),
                     RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
-            pass.draw(0, 3);
+            pass.draw(3, 1, 0, 0);
         }
         uniforms.rotate();
     }
@@ -100,7 +97,6 @@ public final class SonarPulseRenderer {
     }
 
     private static void close() {
-        SonarHighlightRenderer.close();
         uniformBuffers.forEach(MappableRingBuffer::close);
         uniformBuffers.clear();
     }

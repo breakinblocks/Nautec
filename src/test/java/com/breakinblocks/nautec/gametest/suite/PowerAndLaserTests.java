@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.NTConfig;
 import it.unimi.dsi.fastutil.floats.FloatList;
 import com.breakinblocks.nautec.capabilities.item.ItemStackHandler;
@@ -552,7 +553,7 @@ public final class PowerAndLaserTests {
     private static void registerCrystal(NTTestRegistrar r) {
         r.add("crystal/geode_template_places_part_indexes", 40, helper -> {
             ServerLevel level = helper.getLevel();
-            StructureTemplate template = level.getStructureManager()
+            StructureTemplate template = level.getStructureTemplateManager()
                     .get(Nautec.rl("stone_crystal_geode"))
                     .orElseThrow(() -> helper.assertionException("stone_crystal_geode template missing"));
             BoundingBox arena = BoundingBox.fromCorners(helper.absolutePos(BlockPos.ZERO), helper.absolutePos(new BlockPos(8, 8, 8)));
@@ -616,7 +617,7 @@ public final class PowerAndLaserTests {
             });
 
             helper.succeedWhen(() -> {
-                AABB area = new AABB(helper.absolutePos(new BlockPos(3, 1, 3)).getCenter(), helper.absolutePos(new BlockPos(5, 4, 5)).getCenter());
+                AABB area = new AABB(Vec3.atCenterOf(helper.absolutePos(new BlockPos(3, 1, 3))), Vec3.atCenterOf(helper.absolutePos(new BlockPos(5, 4, 5))));
                 boolean made = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area).stream()
                         .anyMatch(e -> e.getItem().is(NTItems.LASER_CHANNELING_COIL.get()));
                 helper.assertTrue(made, "burnt coil under the crystal should become a laser channeling coil");

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:banner_from_brown_polymer"
+        "recipes": "nautec:banner_from_brown_polymer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

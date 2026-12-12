@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.spawner;
 
+import net.minecraft.world.entity.EntitySpawnRequest;
 import java.util.function.IntConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -74,7 +75,7 @@ public final class SpawnerLootSimulator {
         if (data.getEntityToSpawn().getString("id").isEmpty()) {
             return null;
         }
-        Entity entity = EntityType.loadEntityRecursive(data.getEntityToSpawn(), level, EntitySpawnReason.SPAWNER, loaded -> {
+        Entity entity = EntityType.loadEntityRecursive(data.getEntityToSpawn(), level, new EntitySpawnRequest(EntitySpawnReason.SPAWNER, false), loaded -> {
             loaded.snapTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 0.0F, 0.0F);
             return loaded;
         });

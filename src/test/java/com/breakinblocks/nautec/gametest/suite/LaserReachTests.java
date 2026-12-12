@@ -1,5 +1,7 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.api.blockentities.BeamScan;
 import com.breakinblocks.nautec.api.blockentities.LaserBlockEntity;
@@ -30,7 +32,7 @@ public final class LaserReachTests {
             PowerAndLaserTests.placeShieldedSource(helper, SOURCE, Direction.EAST);
             helper.setBlock(new BlockPos(3, 1, 4), Blocks.GLASS);
             helper.setBlock(new BlockPos(4, 1, 4), Blocks.GLASS_PANE);
-            helper.setBlock(new BlockPos(5, 1, 4), Blocks.LIGHT_BLUE_STAINED_GLASS);
+            helper.setBlock(new BlockPos(5, 1, 4), Blocks.STAINED_GLASS.pick(DyeColor.LIGHT_BLUE));
             BlockPos mixerPos = new BlockPos(6, 1, 4);
             helper.setBlock(mixerPos, NTBlocks.MIXER.get());
             helper.succeedWhen(() -> {
@@ -84,7 +86,7 @@ public final class LaserReachTests {
         r.add("laser/beam_burns_a_creature_by_its_strength", 200, helper -> {
             PowerAndLaserTests.placeShieldedSource(helper, SOURCE, Direction.EAST);
             helper.setBlock(new BlockPos(6, 1, 4), NTBlocks.MIXER.get());
-            Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(4, 1, 4));
+            Cow cow = helper.spawnWithNoFreeWill(EntityTypes.COW, new BlockPos(4, 1, 4));
             float expected = LaserBlockEntity.beamDamage(100);
             helper.succeedWhen(() -> {
                 float lost = cow.getMaxHealth() - cow.getHealth();

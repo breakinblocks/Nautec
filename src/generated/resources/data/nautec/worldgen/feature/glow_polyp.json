@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:multiface_growth",
+  "block": "nautec:glow_polyp",
+  "can_be_placed_on": [
+    "minecraft:stone",
+    "minecraft:deepslate",
+    "minecraft:andesite",
+    "minecraft:diorite",
+    "minecraft:granite",
+    "minecraft:tuff",
+    "minecraft:prismarine",
+    "minecraft:gravel"
+  ],
+  "can_place_on_ceiling": true,
+  "can_place_on_floor": true,
+  "can_place_on_wall": true,
+  "search_range": 12
+}

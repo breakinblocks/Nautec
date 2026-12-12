@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.datagen.BiomeTagProvider;
 import com.breakinblocks.nautec.registries.NTBlocks;
@@ -98,17 +99,17 @@ public final class LootTableTests {
 
             FishingHook hook =
                     new FishingHook(
-                            EntityType.FISHING_BOBBER, level);
+                            EntityTypes.FISHING_BOBBER, level);
             hook.snapTo(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0.0F, 0.0F);
             level.addFreshEntity(hook);
 
             ItemStack marked = new ItemStack(Items.COD);
             marked.set(NTDataComponents.CATCH_ENTITY.get(),
-                    EntityType.COD);
+                    EntityTypes.COD);
             ItemStack plain = new ItemStack(Items.SALMON);
 
             List<ItemStack> drops = new ArrayList<>(List.of(marked, plain));
-            int codsBefore = level.getEntities(EntityType.COD,
+            int codsBefore = level.getEntities(EntityTypes.COD,
                     hook.getBoundingBox().inflate(6.0), e -> true).size();
 
             CaughtEntitySpawner.releaseAll(hook, drops);
@@ -117,7 +118,7 @@ public final class LootTableTests {
                 helper.fail("The marked stack should have been removed from the drops, leaving only the salmon, got " + drops);
                 return;
             }
-            int codsAfter = level.getEntities(EntityType.COD,
+            int codsAfter = level.getEntities(EntityTypes.COD,
                     hook.getBoundingBox().inflate(6.0), e -> true).size();
             if (codsAfter <= codsBefore) {
                 helper.fail("No cod entity was released when a marked stack was caught");

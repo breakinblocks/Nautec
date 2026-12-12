@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:trident_launcher_arm"
+        "recipes": "nautec:trident_launcher_arm"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

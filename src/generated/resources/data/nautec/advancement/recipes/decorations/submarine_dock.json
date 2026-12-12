@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:submarine_dock"
+        "recipes": "nautec:submarine_dock"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

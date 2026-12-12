@@ -4,7 +4,6 @@ import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.LaserBlock;
 import com.breakinblocks.nautec.content.blockentities.OsmosisFilterBlockEntity;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -55,11 +54,6 @@ public class OsmosisFilterBlock extends LaserBlock {
     @Override
     public BlockEntityType<? extends ContainerBlockEntity> getBlockEntityType() {
         return NTBlockEntityTypes.OSMOSIS_FILTER.get();
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(OsmosisFilterBlock::new);
     }
 
     @Override

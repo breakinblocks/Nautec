@@ -3,17 +3,15 @@
   "criteria": {
     "trench": {
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "biomes": "nautec:abyssal_trench"
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "nautec:abyssal_trench"
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:location"
     }

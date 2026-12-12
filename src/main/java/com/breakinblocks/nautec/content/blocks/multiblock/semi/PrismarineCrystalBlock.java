@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks.multiblock.semi;
 
-import com.mojang.serialization.MapCodec;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.LaserBlock;
 import com.breakinblocks.nautec.capabilities.NTCapabilities;
@@ -49,11 +48,6 @@ public class PrismarineCrystalBlock extends LaserBlock {
     @Override
     public BlockEntityType<? extends ContainerBlockEntity> getBlockEntityType() {
         return NTBlockEntityTypes.PRISMARINE_CRYSTAL.get();
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(PrismarineCrystalBlock::new);
     }
 
     @Override

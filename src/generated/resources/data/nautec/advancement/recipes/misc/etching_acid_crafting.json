@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:etching_acid_crafting"
+        "recipes": "nautec:etching_acid_crafting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

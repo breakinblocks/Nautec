@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.resonance;
 
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.capabilities.IOActions;
@@ -157,7 +158,7 @@ public class PrismaticEmitterBlockEntity extends ContainerBlockEntity {
                 return LinkResult.UNLINKED;
             }
         }
-        if (pos.getCenter().distanceTo(worldPosition.getCenter()) > NTConfig.emitterRange) {
+        if (Vec3.atCenterOf(pos).distanceTo(Vec3.atCenterOf(worldPosition)) > NTConfig.emitterRange) {
             return LinkResult.TOO_FAR;
         }
         if (links.size() >= NTConfig.emitterMaxLinks) {

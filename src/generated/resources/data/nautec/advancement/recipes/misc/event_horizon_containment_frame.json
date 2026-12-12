@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:event_horizon_containment_frame"
+        "recipes": "nautec:event_horizon_containment_frame"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

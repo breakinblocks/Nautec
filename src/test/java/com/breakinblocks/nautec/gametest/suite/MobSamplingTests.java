@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.blockentities.ConfinedSpawnerBlockEntity;
 import com.breakinblocks.nautec.content.items.MobSamplerItem;
@@ -63,7 +64,7 @@ public final class MobSamplingTests {
     private static ConfinedSpawnerBlockEntity confined(GameTestHelper helper) {
         helper.setBlock(POS, Blocks.SPAWNER);
         SpawnerBlockEntity original = helper.getBlockEntity(POS, SpawnerBlockEntity.class);
-        original.setEntityId(EntityType.CHICKEN, helper.getLevel().getRandom());
+        original.setEntityId(EntityTypes.CHICKEN, helper.getLevel().getRandom());
         helper.assertTrue(SpawnerConfinementMatrixItem.confine(helper.getLevel(), helper.absolutePos(POS)), "confine setup");
         return helper.getBlockEntity(POS, ConfinedSpawnerBlockEntity.class);
     }
@@ -71,14 +72,14 @@ public final class MobSamplingTests {
     public static void register(NTTestRegistrar r) {
         r.add("mob_sampling/guardian_sample_is_nonlethal_and_single_use", 40, helper -> {
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-            Mob guardian = mob(helper, EntityType.GUARDIAN);
+            Mob guardian = mob(helper, EntityTypes.GUARDIAN);
             float health = guardian.getHealth();
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(NTItems.MOB_SAMPLER.get()));
             InteractionResult captured = NTItems.MOB_SAMPLER.get().interactLivingEntity(player.getMainHandItem(), player, guardian, InteractionHand.MAIN_HAND);
             helper.assertTrue(captured == InteractionResult.SUCCESS, "guardian can be sampled");
             helper.assertTrue(guardian.isAlive() && !guardian.isRemoved() && guardian.getHealth() == health, "sampling leaves guardian alive and unharmed");
             helper.assertTrue(player.getMainHandItem().is(NTItems.MOB_SAMPLE.get()), "last sampler is replaced in hand");
-            helper.assertTrue(player.getMainHandItem().get(NTDataComponents.MOB_SAMPLE.get()) == EntityType.GUARDIAN, "guardian species stored");
+            helper.assertTrue(player.getMainHandItem().get(NTDataComponents.MOB_SAMPLE.get()) == EntityTypes.GUARDIAN, "guardian species stored");
             ConfinedSpawnerBlockEntity spawner = confined(helper);
             helper.assertTrue(player.getMainHandItem().useOn(context(helper, player)) == InteractionResult.SUCCESS, "sample applies");
             helper.assertTrue(player.getMainHandItem().isEmpty(), "applying consumes sample");
@@ -90,15 +91,15 @@ public final class MobSamplingTests {
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
             player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(NTItems.MOB_SAMPLER.get(), 2));
-            Mob villager = mob(helper, EntityType.VILLAGER);
-            PlayerInteractEvent.EntityInteractSpecific event = new PlayerInteractEvent.EntityInteractSpecific(player, InteractionHand.OFF_HAND, villager, Vec3.ZERO);
+            Mob villager = mob(helper, EntityTypes.VILLAGER);
+            PlayerInteractEvent.EntityInteract event = new PlayerInteractEvent.EntityInteract(player, InteractionHand.OFF_HAND, villager, Vec3.ZERO);
             MobSamplerItem.onSampleEntity(event);
             helper.assertTrue(event.isCanceled() && event.getCancellationResult() == InteractionResult.SUCCESS, "sampler intercepts trading interaction");
             helper.assertValueEqual(1, player.getOffhandItem().getCount(), "one sampler consumed");
             helper.assertTrue(player.getMainHandItem().is(Items.STICK), "main hand unchanged");
             boolean found = false;
             for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
-                found |= player.getInventory().getItem(slot).get(NTDataComponents.MOB_SAMPLE.get()) == EntityType.VILLAGER;
+                found |= player.getInventory().getItem(slot).get(NTDataComponents.MOB_SAMPLE.get()) == EntityTypes.VILLAGER;
             }
             helper.assertTrue(found, "sample delivered to inventory");
             helper.succeed();
@@ -128,17 +129,17 @@ public final class MobSamplingTests {
         });
 
         r.add("mob_sampling/capture_tag_blocks_collection_and_stored_samples", 40, helper -> {
-            helper.assertTrue(EntityType.WITHER.builtInRegistryHolder().is(Tags.EntityTypes.CAPTURING_NOT_SUPPORTED), "test datapack tags wither");
+            helper.assertTrue(EntityTypes.WITHER.builtInRegistryHolder().is(Tags.EntityTypes.CAPTURING_NOT_SUPPORTED), "test datapack tags wither");
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(NTItems.MOB_SAMPLER.get()));
-            helper.assertTrue(NTItems.MOB_SAMPLER.get().interactLivingEntity(player.getMainHandItem(), player, mob(helper, EntityType.WITHER), InteractionHand.MAIN_HAND)
+            helper.assertTrue(NTItems.MOB_SAMPLER.get().interactLivingEntity(player.getMainHandItem(), player, mob(helper, EntityTypes.WITHER), InteractionHand.MAIN_HAND)
                     == InteractionResult.FAIL, "tagged mob cannot be sampled");
             helper.assertValueEqual(1, player.getMainHandItem().getCount(), "rejected capture preserves sampler");
             ConfinedSpawnerBlockEntity spawner = confined(helper);
-            player.setItemInHand(InteractionHand.MAIN_HAND, sample(EntityType.WITHER));
+            player.setItemInHand(InteractionHand.MAIN_HAND, sample(EntityTypes.WITHER));
             helper.assertTrue(player.getMainHandItem().useOn(context(helper, player)) == InteractionResult.FAIL, "previously collected tagged sample rejected");
             helper.assertValueEqual(1, player.getMainHandItem().getCount(), "rejected sample preserved");
-            helper.assertTrue(!spawner.applySample(EntityType.WITHER), "block entity also enforces tag");
+            helper.assertTrue(!spawner.applySample(EntityTypes.WITHER), "block entity also enforces tag");
             helper.assertValueEqual("minecraft:chicken", spawner.getSettings().displayEntity().getStringOr("id", ""), "spawner unchanged");
             helper.succeed();
         });
@@ -146,15 +147,15 @@ public final class MobSamplingTests {
         r.add("mob_sampling/ordinary_spawner_missing_sample_and_adventure_rejected", 40, helper -> {
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
             helper.setBlock(POS, Blocks.SPAWNER);
-            player.setItemInHand(InteractionHand.MAIN_HAND, sample(EntityType.GUARDIAN));
+            player.setItemInHand(InteractionHand.MAIN_HAND, sample(EntityTypes.GUARDIAN));
             helper.assertTrue(player.getMainHandItem().useOn(context(helper, player)) == InteractionResult.FAIL, "ordinary spawner rejected");
             helper.assertValueEqual(1, player.getMainHandItem().getCount(), "ordinary spawner does not consume sample");
             ConfinedSpawnerBlockEntity spawner = confined(helper);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(NTItems.MOB_SAMPLE.get()));
             helper.assertTrue(player.getMainHandItem().useOn(context(helper, player)) == InteractionResult.FAIL, "missing sample rejected");
-            player.setItemInHand(InteractionHand.MAIN_HAND, sample(EntityType.ARMOR_STAND));
+            player.setItemInHand(InteractionHand.MAIN_HAND, sample(EntityTypes.ARMOR_STAND));
             helper.assertTrue(player.getMainHandItem().useOn(context(helper, player)) == InteractionResult.FAIL, "non-mob sample rejected");
-            player.setItemInHand(InteractionHand.MAIN_HAND, sample(EntityType.GUARDIAN));
+            player.setItemInHand(InteractionHand.MAIN_HAND, sample(EntityTypes.GUARDIAN));
             player.getAbilities().mayBuild = false;
             helper.assertTrue(NTItems.MOB_SAMPLE.get().useOn(context(helper, player)) == InteractionResult.FAIL, "adventure retarget rejected");
             helper.assertValueEqual("minecraft:chicken", spawner.getSettings().displayEntity().getStringOr("id", ""), "failed actions preserve mob");
@@ -169,7 +170,7 @@ public final class MobSamplingTests {
             spawner.confine(Blocks.SPAWNER.defaultBlockState(), settings);
             spawner.setBufferedPower(500);
             spawner.commonTick();
-            helper.assertTrue(spawner.applySample(EntityType.COW), "cow applied after chicken loot cycle");
+            helper.assertTrue(spawner.applySample(EntityTypes.COW), "cow applied after chicken loot cycle");
             for (int slot = 0; slot < ConfinedSpawnerBlockEntity.SLOTS; slot++) {
                 spawner.getItemStackHandler().setStackInSlot(slot, ItemStack.EMPTY);
             }
@@ -207,7 +208,7 @@ public final class MobSamplingTests {
             spawner.getItemStackHandler().setStackInSlot(0, new ItemStack(Items.FEATHER, 7));
             spawner.getFluidTank().setFluid(new FluidStack(NTFluids.EXPERIENCE_ALGAE.getStillFluid(), 500));
             spawner.getOrCreateDisplayEntity();
-            helper.assertTrue(spawner.applySample(EntityType.GUARDIAN), "guardian applied");
+            helper.assertTrue(spawner.applySample(EntityTypes.GUARDIAN), "guardian applied");
             helper.assertValueEqual(12, spawner.getSettings().minDelay(), "minimum delay kept");
             helper.assertValueEqual(34, spawner.getSettings().maxDelay(), "maximum delay kept");
             helper.assertValueEqual(6, spawner.getSettings().spawnCount(), "spawn count kept");
@@ -216,7 +217,7 @@ public final class MobSamplingTests {
             helper.assertValueEqual(7, spawner.getItemStackHandler().getStackInSlot(0).getCount(), "drops kept");
             helper.assertValueEqual(500, spawner.getFluidTank().getFluidAmount(), "experience kept");
             helper.assertTrue(spawner.getFilter().isWhitelist() && spawner.getFilter().get(2) != null, "filter kept");
-            helper.assertTrue(spawner.getOrCreateDisplayEntity().getType() == EntityType.GUARDIAN, "cached display refreshed");
+            helper.assertTrue(spawner.getOrCreateDisplayEntity().getType() == EntityTypes.GUARDIAN, "cached display refreshed");
             for (int i = 0; i < 20; i++) {
                 helper.assertValueEqual("minecraft:guardian", spawner.getSettings().pick(helper.getLevel().getRandom()).getEntityToSpawn().getStringOr("id", ""), "old weighted mobs replaced");
             }

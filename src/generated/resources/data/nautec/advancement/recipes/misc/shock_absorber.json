@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:shock_absorber"
+        "recipes": "nautec:shock_absorber"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.sound;
 
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.extradimensional.ExtradimensionalStorageBlockEntity;
 import net.minecraft.client.Minecraft;
@@ -54,7 +55,7 @@ public final class ExtradimensionalHumHandler {
 
     private static boolean audible(ExtradimensionalStorageBlockEntity storage, Minecraft minecraft, Player player, double rangeSqr) {
         return !storage.isRemoved() && storage.getLevel() == minecraft.level
-                && storage.getBlockPos().getCenter().distanceToSqr(player.position()) <= rangeSqr;
+                && Vec3.atCenterOf(storage.getBlockPos()).distanceToSqr(player.position()) <= rangeSqr;
     }
 
     @SubscribeEvent

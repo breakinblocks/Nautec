@@ -3,7 +3,6 @@ package com.breakinblocks.nautec.content.distributor;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.ContainerBlock;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -42,8 +41,4 @@ public class DistributorBlock extends ContainerBlock {
         return super.useWithoutItem(state, level, pos, player, hitResult);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(DistributorBlock::new);
-    }
 }

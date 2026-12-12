@@ -47,7 +47,7 @@ public class ChargerBERenderer implements BlockEntityRenderer<ChargerBlockEntity
                 poseStack.scale(state.scale, state.scale, state.scale);
                 double tick = System.currentTimeMillis() / 800.0D;
                 poseStack.translate(0.0D, Math.sin(tick % (2 * Math.PI)) * 0.065D, 0.0D);
-                poseStack.mulPose(Axis.YP.rotationDegrees((float) ((tick * 40.0D) % 360)));
+                poseStack.rotate(Axis.YP.rotationDegrees((float) ((tick * 40.0D) % 360)));
                 state.item.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             }
             poseStack.popPose();

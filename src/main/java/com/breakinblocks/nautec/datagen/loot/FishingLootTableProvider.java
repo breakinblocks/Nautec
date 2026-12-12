@@ -1,20 +1,18 @@
 package com.breakinblocks.nautec.datagen.loot;
 
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import com.breakinblocks.nautec.data.conditions.SkyblockOption;
 import com.breakinblocks.nautec.datagen.BiomeTagProvider;
 import com.breakinblocks.nautec.loot.CatchAsEntityFunction;
 import com.breakinblocks.nautec.loot.SkyblockOptionLootCondition;
 import com.breakinblocks.nautec.registries.NTEntities;
-import net.minecraft.world.entity.EntityType;
-import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTItems;
 import com.breakinblocks.nautec.registries.NTLootTables;
-import net.minecraft.advancements.criterion.LocationPredicate;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
@@ -22,27 +20,29 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.entries.UniformContainerBase;
 import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
 import net.minecraft.world.level.storage.loot.functions.SetContainerLootTable;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraft.world.level.ItemLike;
 
-import java.util.function.BiConsumer;
 
-public record FishingLootTableProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
+public class FishingLootTableProvider implements LootTableSubProvider {
+    private final LootTableSubProvider.Context output;
+
+    public FishingLootTableProvider(LootTableSubProvider.Context output) {
+        this.output = output;
+    }
 
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    public void run() {
         output.accept(NTLootTables.LUCKY_ZONE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1.0F))
-                        .add(NestedLootTable.lootTableReference(NTLootTables.LUCKY_ZONE_CATCH).setWeight(85).setQuality(-1))
-                        .add(NestedLootTable.lootTableReference(NTLootTables.LUCKY_ZONE_TREASURE).setWeight(15).setQuality(2))));
+                        .setRolls(ContextIntProviders.exactly(1))
+                        .add(NestedLootTable.lootTableReference(this.output.lookup(Registries.LOOT_TABLE).getOrThrow(NTLootTables.LUCKY_ZONE_CATCH)).setWeight(85).setQuality(-1))
+                        .add(NestedLootTable.lootTableReference(this.output.lookup(Registries.LOOT_TABLE).getOrThrow(NTLootTables.LUCKY_ZONE_TREASURE)).setWeight(15).setQuality(2))));
 
         output.accept(NTLootTables.LUCKY_ZONE_CATCH, catchTable());
         output.accept(NTLootTables.LUCKY_ZONE_TREASURE, treasureTable());
@@ -50,7 +50,7 @@ public record FishingLootTableProvider(HolderLookup.Provider registries) impleme
 
     private LootTable.Builder catchTable() {
         return LootTable.lootTable().withPool(LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1.0F))
+                .setRolls(ContextIntProviders.exactly(1))
 
                 .add(anywhere(Items.COD, 12))
                 .add(anywhere(Items.SALMON, 10))
@@ -81,23 +81,23 @@ public record FishingLootTableProvider(HolderLookup.Provider registries) impleme
                 .add(inBiome(NTItems.DAMAGED_AQUATIC_CHIP.get(), 8, BiomeTagProvider.ABYSSAL))
                 .add(inBiome(Items.INK_SAC, 8, 1, 3, BiomeTagProvider.ABYSSAL))
 
-                .add(anywhere(Items.COD, 6).apply(CatchAsEntityFunction.catchAsEntity(EntityType.COD)))
+                .add(anywhere(Items.COD, 6).apply(CatchAsEntityFunction.catchAsEntity(EntityTypes.COD)))
                 .add(inBiome(Items.TROPICAL_FISH, 6, BiomeTagProvider.REEF)
-                        .apply(CatchAsEntityFunction.catchAsEntity(EntityType.TROPICAL_FISH)))
+                        .apply(CatchAsEntityFunction.catchAsEntity(EntityTypes.TROPICAL_FISH)))
                 .add(inBiome(NTItems.SILT_SKIPPER.get(), 8, BiomeTagProvider.BIOLUMINESCENT)
                         .apply(CatchAsEntityFunction.catchAsEntity(NTEntities.SILT_SKIPPER.get()))));
     }
 
     private LootTable.Builder treasureTable() {
         return LootTable.lootTable().withPool(LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1.0F))
+                .setRolls(ContextIntProviders.exactly(1))
 
                 .add(anywhere(NTItems.RUSTY_GEAR.get(), 14))
                 .add(anywhere(NTItems.ANCIENT_VALVE.get(), 12))
                 .add(anywhere(NTItems.BROKEN_WHISK.get(), 12))
                 .add(anywhere(NTItems.PRISMARINE_LENS.get(), 6))
                 .add(anywhere(NTBlocks.CRATE.asItem(), 4)
-                        .apply(SetContainerLootTable.withLootTable(NTBlockEntityTypes.CRATE.get(), NTLootTables.CRATE)))
+                        .apply(SetContainerLootTable.withLootTable(this.output.lookup(Registries.LOOT_TABLE).getOrThrow(NTLootTables.CRATE))))
 
                 .add(oceanOrSkyblock(anywhere(Items.NAUTILUS_SHELL, 10)))
                 .add(oceanOrSkyblock(anywhere(NTItems.ATLANTIC_GOLD_NUGGET.get(), 10, 1, 4)))
@@ -116,39 +116,39 @@ public record FishingLootTableProvider(HolderLookup.Provider registries) impleme
                 .add(inBiome(Items.BLAZE_POWDER, 8, BiomeTagProvider.VENTS))
 
                 .add(inBiome(Items.INK_SAC, 3, BiomeTagProvider.ABYSSAL)
-                        .apply(CatchAsEntityFunction.catchAsEntity(EntityType.SQUID)))
+                        .apply(CatchAsEntityFunction.catchAsEntity(EntityTypes.SQUID)))
                 .add(inBiome(NTItems.LUMINOUS_MEMBRANE.get(), 3, BiomeTagProvider.BIOLUMINESCENT)
                         .apply(CatchAsEntityFunction.catchAsEntity(NTEntities.LANTERN_JELLY.get()))));
     }
 
-    private static LootPoolSingletonContainer.Builder<?> anywhere(ItemLike item, int weight) {
+    private static UniformContainerBase.Builder<?> anywhere(ItemLike item, int weight) {
         return LootItem.lootTableItem(item).setWeight(weight);
     }
 
-    private static LootPoolSingletonContainer.Builder<?> anywhere(ItemLike item, int weight, int min, int max) {
+    private static UniformContainerBase.Builder<?> anywhere(ItemLike item, int weight, int min, int max) {
         return LootItem.lootTableItem(item).setWeight(weight)
-                .apply(SetItemCountFunction.setCount(UniformGenerator.between(min, max)));
+                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(min, max)));
     }
 
-    private LootPoolSingletonContainer.Builder<?> inBiome(ItemLike item, int weight, TagKey<Biome> biomes) {
+    private UniformContainerBase.Builder<?> inBiome(ItemLike item, int weight, TagKey<Biome> biomes) {
         return anywhere(item, weight).when(biomeCheck(biomes));
     }
 
-    private LootPoolSingletonContainer.Builder<?> inBiome(ItemLike item, int weight, int min, int max, TagKey<Biome> biomes) {
+    private UniformContainerBase.Builder<?> inBiome(ItemLike item, int weight, int min, int max, TagKey<Biome> biomes) {
         return anywhere(item, weight, min, max).when(biomeCheck(biomes));
     }
 
-    private LootPoolSingletonContainer.Builder<?> oceanOrSkyblock(LootPoolSingletonContainer.Builder<?> entry) {
+    private UniformContainerBase.Builder<?> oceanOrSkyblock(UniformContainerBase.Builder<?> entry) {
         return entry.when(AnyOfCondition.anyOf(biomeCheck(BiomeTags.IS_OCEAN),
                 SkyblockOptionLootCondition.builder(SkyblockOption.FISHING_LOOT)));
     }
 
-    private static LootPoolSingletonContainer.Builder<?> skyblock(LootPoolSingletonContainer.Builder<?> entry) {
+    private static UniformContainerBase.Builder<?> skyblock(UniformContainerBase.Builder<?> entry) {
         return entry.when(SkyblockOptionLootCondition.builder(SkyblockOption.FISHING_LOOT));
     }
 
     private LocationCheck.Builder biomeCheck(TagKey<Biome> biomes) {
         return (LocationCheck.Builder) LocationCheck.checkLocation(LocationPredicate.Builder.location()
-                .setBiomes(this.registries.lookupOrThrow(Registries.BIOME).getOrThrow(biomes)));
+                .setBiomes(this.output.lookup(Registries.BIOME).getOrThrow(biomes)));
     }
 }

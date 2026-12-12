@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.resonance;
 
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.content.extradimensional.ExtradimensionalStorageBlockEntity;
 import java.util.Optional;
 import org.jetbrains.annotations.Nullable;
@@ -24,7 +25,7 @@ public final class ResonanceActions {
 
     public static void apply(ServerPlayer player, ResonanceActionPayload payload) {
         BlockPos pos = payload.pos();
-        if (player.distanceToSqr(pos.getCenter()) > REACH * REACH || !player.level().isLoaded(pos)) {
+        if (player.distanceToSqr(Vec3.atCenterOf(pos)) > REACH * REACH || !player.level().isLoaded(pos)) {
             return;
         }
         if (!(player.containerMenu instanceof NTAbstractContainerMenu<?> menu)

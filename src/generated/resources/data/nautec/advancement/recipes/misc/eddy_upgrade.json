@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:eddy_upgrade"
+        "recipes": "nautec:eddy_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -215,11 +215,8 @@ public class ResonanceCharmItem extends Item implements ICurioItem {
         }
         Optional<ICuriosItemHandler> curios = CuriosApi.getCuriosInventory(player);
         curios.ifPresent(handler -> {
-            for (int slot = 0; slot < handler.getEquippedCurios().getSlots(); slot++) {
-                ItemStack stack = handler.getEquippedCurios().getStackInSlot(slot);
-                if (!stack.isEmpty() && stack != charm) {
-                    targets.add(stack);
-                }
+            for (SlotResult result : handler.findCurios(stack -> !stack.isEmpty() && stack != charm)) {
+                targets.add(result.stack());
             }
         });
         return targets;

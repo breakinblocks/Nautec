@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:containment_coil"
+        "recipes": "nautec:containment_coil"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

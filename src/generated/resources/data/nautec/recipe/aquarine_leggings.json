@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "nautec:prismarine_crystal_shard",
     "I": "nautec:aquarine_steel_ingot",

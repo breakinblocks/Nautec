@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:augmentation_station_extension"
+        "recipes": "nautec:augmentation_station_extension"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

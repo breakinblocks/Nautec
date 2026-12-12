@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:extradimensional_energy_storage"
+        "recipes": "nautec:extradimensional_energy_storage"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

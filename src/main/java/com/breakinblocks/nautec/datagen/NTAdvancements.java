@@ -1,5 +1,8 @@
 package com.breakinblocks.nautec.datagen;
 
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.core.ClientAsset;
+import net.minecraft.advancements.DisplayInfo;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTCriteriaTriggers;
@@ -12,21 +15,21 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.AdvancementType;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.criterion.DamageSourcePredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.FishingRodHookedTrigger;
-import net.minecraft.advancements.criterion.InventoryChangeTrigger;
-import net.minecraft.advancements.criterion.ItemPredicate;
-import net.minecraft.advancements.criterion.KilledTrigger;
-import net.minecraft.advancements.criterion.LocationPredicate;
-import net.minecraft.advancements.criterion.PlayerTrigger;
-import net.minecraft.advancements.criterion.StartRidingTrigger;
-import net.minecraft.advancements.criterion.TagPredicate;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.predicates.DamageSourcePredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.triggers.FishingRodHookedTrigger;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
+import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.advancements.triggers.KilledTrigger;
+import net.minecraft.advancements.predicates.LocationPredicate;
+import net.minecraft.advancements.triggers.PlayerTrigger;
+import net.minecraft.advancements.triggers.StartRidingTrigger;
+import net.minecraft.advancements.predicates.TagPredicate;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.advancements.AdvancementSubProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -38,22 +41,22 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Consumer;
 
-public class NTAdvancements implements AdvancementSubProvider {
+public class NTAdvancements extends AdvancementSubProvider {
     private static final Identifier BACKGROUND = Nautec.rl("block/polished_prismarine");
 
-    private Consumer<AdvancementHolder> output;
+    public NTAdvancements(BootstrapContext<Advancement> output) {
+        super(output);
+    }
 
     @Override
-    public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> output) {
-        this.output = output;
-        HolderGetter<Item> items = registries.lookupOrThrow(Registries.ITEM);
-        HolderGetter<EntityType<?>> entities = registries.lookupOrThrow(Registries.ENTITY_TYPE);
-        HolderGetter<Biome> biomes = registries.lookupOrThrow(Registries.BIOME);
+    public void generate() {
+        HolderGetter<Item> items = output.lookup(Registries.ITEM);
+        HolderGetter<EntityType<?>> entities = output.lookup(Registries.ENTITY_TYPE);
+        HolderGetter<Biome> biomes = output.lookup(Registries.BIOME);
 
         AdvancementHolder root = Advancement.Builder.advancement()
-                .display(NTBlocks.AQUATIC_CATALYST, title("root"), description("root"), BACKGROUND, AdvancementType.TASK, false, false, false)
+                .display(new DisplayInfo(new ItemStackTemplate(NTBlocks.AQUATIC_CATALYST.asItem()), title("root"), description("root"), Optional.of(new ClientAsset.ResourceTexture(BACKGROUND)), AdvancementType.TASK, false, false, false))
                 .requirements(AdvancementRequirements.Strategy.OR)
                 .addCriterion("catalyst", InventoryChangeTrigger.TriggerInstance.hasItems(NTBlocks.AQUATIC_CATALYST))
                 .addCriterion("guide", InventoryChangeTrigger.TriggerInstance.hasItems(NTItems.NAUTEC_GUIDE))
@@ -77,7 +80,7 @@ public class NTAdvancements implements AdvancementSubProvider {
                 Map.of("rifle", has(NTItems.ATLANTEAN_RIFLE)));
         task(rifle, "particles_accelerated", NTItems.ATLANTEAN_RIFLE, AdvancementType.CHALLENGE, 100,
                 Map.of("killed", KilledTrigger.TriggerInstance.playerKilledEntity(Optional.empty(),
-                        DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(NTTags.DamageTypes.ATLANTEAN_RIFLE)))));
+                        DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(this.damageTypes, NTTags.DamageTypes.ATLANTEAN_RIFLE)))));
         task(pressing, "neptunes_trident", NTItems.NEPTUNES_TRIDENT, AdvancementType.TASK, 0,
                 Map.of("trident", has(NTItems.NEPTUNES_TRIDENT)));
 
@@ -145,7 +148,7 @@ public class NTAdvancements implements AdvancementSubProvider {
                                    Map<String, Criterion<?>> criteria) {
         Advancement.Builder builder = Advancement.Builder.advancement()
                 .parent(parent)
-                .display(icon, title(name), description(name), null, type, true, type != AdvancementType.TASK, false);
+                .display(icon.asItem(), title(name), description(name), type, true, type != AdvancementType.TASK, false);
         criteria.entrySet().stream()
                 .sorted(Map.Entry.comparingByKey())
                 .forEach(entry -> builder.addCriterion(entry.getKey(), entry.getValue()));

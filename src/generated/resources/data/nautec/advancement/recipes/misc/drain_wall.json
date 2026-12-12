@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:drain_wall"
+        "recipes": "nautec:drain_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

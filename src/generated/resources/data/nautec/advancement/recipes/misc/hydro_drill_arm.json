@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:hydro_drill_arm"
+        "recipes": "nautec:hydro_drill_arm"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

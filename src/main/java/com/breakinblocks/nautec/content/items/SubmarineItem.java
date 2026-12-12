@@ -109,7 +109,7 @@ public class SubmarineItem extends Item implements IPowerItem, GeoItem {
         submarine.snapTo(launch.x, launch.y, launch.z, player.getYRot(), 0F);
         submarine.applyStack(stack);
         if (level instanceof ServerLevel serverLevel) {
-            EntityType.<SubmarineEntity>createDefaultStackConfig(serverLevel, stack, player).accept(submarine);
+            EntityType.<SubmarineEntity>createDefaultStackConfig(serverLevel, stack, player).apply(submarine);
         }
 
         if (!level.isClientSide()) {

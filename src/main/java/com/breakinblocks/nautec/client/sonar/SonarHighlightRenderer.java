@@ -1,44 +1,48 @@
 package com.breakinblocks.nautec.client.sonar;
 
+import net.minecraft.client.Minecraft;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
+import com.breakinblocks.nautec.Nautec;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
 import com.breakinblocks.nautec.client.render.NTRenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.client.renderer.MultiBufferSource;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@EventBusSubscriber(modid = Nautec.MODID, value = Dist.CLIENT)
 public final class SonarHighlightRenderer {
-    private static @Nullable ByteBufferBuilder renderBuffer;
     private record VisibleBox(AABB box, int color) { }
     private static final Map<VisibleBox, Float> MERGED = new HashMap<>();
 
     private SonarHighlightRenderer() {
     }
 
-    public static void render(PoseStack poseStack, Vec3 cameraPos, float partialTick) {
+    @SubscribeEvent
+    public static void onSubmitGeometry(SubmitCustomGeometryEvent event) {
         if (!NautecSonarManager.isActive()) {
             return;
         }
+        Vec3 cameraPos = event.getLevelRenderState().cameraRenderState.pos;
+        float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        event.getSubmitNodeCollector().submitCustomGeometry(event.getPoseStack(), NTRenderTypes.sonarHighlight(),
+                (pose, buffer) -> render(pose, buffer, cameraPos, partialTick));
+    }
 
+    private static void render(PoseStack.Pose pose, VertexConsumer buffer, Vec3 cameraPos, float partialTick) {
         List<SonarScan> scans = NautecSonarManager.scans();
-        if (renderBuffer == null) renderBuffer = new ByteBufferBuilder(4096);
-        MultiBufferSource.BufferSource source = MultiBufferSource.immediate(renderBuffer);
-        VertexConsumer buffer = source.getBuffer(NTRenderTypes.sonarHighlight());
-        PoseStack.Pose pose = poseStack.last();
-
         if (scans.size() == 1) {
             SonarScan scan = scans.getFirst();
             float pulse = scan.pulseRadius(partialTick);
             emit(pose, buffer, cameraPos, scan.marks(), pulse, partialTick, scan.fade() * 0.45F);
             emit(pose, buffer, cameraPos, scan.hostiles(), pulse, partialTick, scan.fade() * 0.55F);
-            source.endBatch();
             return;
         }
 
@@ -52,7 +56,6 @@ public final class SonarHighlightRenderer {
             box(pose, buffer, visible.box(), cameraPos, visible.color(), entry.getValue());
         }
         MERGED.clear();
-        source.endBatch();
     }
 
     private static void emit(PoseStack.Pose pose, VertexConsumer buffer, Vec3 cameraPos, List<NautecSonarManager.Mark> marks,
@@ -73,12 +76,6 @@ public final class SonarHighlightRenderer {
         }
     }
 
-    public static void close() {
-        if (renderBuffer != null) {
-            renderBuffer.close();
-            renderBuffer = null;
-        }
-    }
 
     private static void box(PoseStack.Pose pose, VertexConsumer buffer, AABB box, Vec3 cameraPos, int color, float alpha) {
         int tinted = ARGB.color((int) (alpha * 255F), color);

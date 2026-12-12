@@ -1,7 +1,7 @@
 package com.breakinblocks.nautec.worldgen.feature;
 
 import com.breakinblocks.nautec.registries.NTBlocks;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
@@ -12,21 +12,23 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 
-public class VentFieldFeature extends Feature<NoneFeatureConfiguration> {
+public final class VentFieldFeature implements Feature {
+    public static final VentFieldFeature INSTANCE = new VentFieldFeature();
+    public static final MapCodec<VentFieldFeature> CODEC = MapCodec.unit(INSTANCE);
     private static final int SPREAD = 7;
 
-    public VentFieldFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    private VentFieldFeature() {
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    public MapCodec<VentFieldFeature> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
         if (findFloor(level, origin) == null) {
             return false;
         }

@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.breakinblocks.nautec.NTClientConfig;
 import com.breakinblocks.nautec.client.hud.SubmarineHudOverlay;
 import com.breakinblocks.nautec.content.entities.SubmarineEntity;
@@ -8,7 +9,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
-import org.lwjgl.glfw.GLFW;
 import net.minecraft.client.input.KeyEvent;
 
 public class SubmarineHudPositionScreen extends Screen {
@@ -120,7 +120,7 @@ public class SubmarineHudPositionScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (event.key() == GLFW.GLFW_KEY_H && event.hasControlDown()) {
+        if (event.key() == InputConstants.KEY_H && event.hasControlDown()) {
             onClose();
             return true;
         }

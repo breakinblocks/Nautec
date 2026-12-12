@@ -7,7 +7,6 @@ import net.minecraft.world.level.BlockGetter;
 import com.breakinblocks.nautec.data.NTDataComponents;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
 import com.breakinblocks.nautec.registries.NTBlocks;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -57,11 +56,6 @@ public class DeepSeaReservoirBlock extends BaseEntityBlock implements SimpleWate
                 .setValue(FACING, Direction.NORTH)
                 .setValue(TIER, 1)
                 .setValue(BlockStateProperties.WATERLOGGED, false));
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(DeepSeaReservoirBlock::new);
     }
 
     @Override

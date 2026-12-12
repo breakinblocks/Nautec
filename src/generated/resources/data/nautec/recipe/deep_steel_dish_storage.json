@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "nautec:aquatic_chip",
     "P": "nautec:deep_steel_plating",

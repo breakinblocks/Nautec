@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:atlantean_rifle"
+        "recipes": "nautec:atlantean_rifle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

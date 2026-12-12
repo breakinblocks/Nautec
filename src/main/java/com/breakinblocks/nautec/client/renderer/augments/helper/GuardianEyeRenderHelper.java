@@ -40,8 +40,8 @@ public class GuardianEyeRenderHelper {
         float pitch = (float) Math.acos(direction.y);
         float yaw = (float) Math.atan2(direction.z, direction.x);
 
-        poseStack.mulPose(Axis.YP.rotationDegrees(90.0F - (yaw * (180.0F / (float) Math.PI))));
-        poseStack.mulPose(Axis.XP.rotationDegrees(pitch * (180.0F / (float) Math.PI)));
+        poseStack.rotate(Axis.YP.rotationDegrees(90.0F - (yaw * (180.0F / (float) Math.PI))));
+        poseStack.rotate(Axis.XP.rotationDegrees(pitch * (180.0F / (float) Math.PI)));
 
         float wobble = laserTime * 0.05F * -1.5F;
         float intensity = laserScale * laserScale;

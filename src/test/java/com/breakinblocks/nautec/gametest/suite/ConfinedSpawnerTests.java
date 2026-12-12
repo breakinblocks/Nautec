@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.entity.EntityTypes;
 import io.netty.buffer.Unpooled;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -65,7 +66,7 @@ public final class ConfinedSpawnerTests {
     private static ConfinedSpawnerBlockEntity confinedChickens(GameTestHelper helper, int spawnCount, int delay) {
         helper.setBlock(SPAWNER, Blocks.SPAWNER.defaultBlockState());
         SpawnerBlockEntity spawner = helper.getBlockEntity(SPAWNER, SpawnerBlockEntity.class);
-        spawner.setEntityId(EntityType.CHICKEN, helper.getLevel().getRandom());
+        spawner.setEntityId(EntityTypes.CHICKEN, helper.getLevel().getRandom());
         CompoundTag tag = spawner.saveWithoutMetadata(helper.getLevel().registryAccess());
         tag.putShort("SpawnCount", (short) spawnCount);
         tag.putShort("MinSpawnDelay", (short) delay);
@@ -161,7 +162,7 @@ public final class ConfinedSpawnerTests {
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
             player.setItemInHand(InteractionHand.MAIN_HAND, dropped.copy());
             player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
-                    new BlockHitResult(below.getCenter().add(0, 0.5, 0), Direction.UP, below, false)));
+                    new BlockHitResult(Vec3.atCenterOf(below).add(0, 0.5, 0), Direction.UP, below, false)));
 
             ConfinedSpawnerBlockEntity placed = helper.getBlockEntity(target, ConfinedSpawnerBlockEntity.class);
             helper.assertValueEqual(6, placed.getSettings().spawnCount(), "spawn count after placing");

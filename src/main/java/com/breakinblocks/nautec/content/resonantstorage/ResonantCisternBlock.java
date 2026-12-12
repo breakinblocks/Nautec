@@ -44,7 +44,7 @@ public class ResonantCisternBlock extends ResonantStorageBlock {
                 return InteractionResult.FAIL;
             }
             CisternStore store = cistern.cistern();
-            if (store != null && FluidUtil.interactWithFluidHandler(player, hand, pos, store)) {
+            if (store != null && FluidUtil.interactWithFluidHandler(player, hand, pos, store, null)) {
                 return InteractionResult.SUCCESS_SERVER;
             }
             return InteractionResult.FAIL;

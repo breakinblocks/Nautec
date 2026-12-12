@@ -41,7 +41,7 @@ public final class DivingSuitOverlay {
 
         Minecraft minecraft = Minecraft.getInstance();
         Player player = minecraft.player;
-        if (player == null || minecraft.options.hideGui) return;
+        if (player == null || minecraft.gui.hud.isHidden()) return;
 
         int oxygenLevels = NTDataComponentsUtils.getOxygenLevels(player.getItemBySlot(EquipmentSlot.CHEST));
         boolean inSpace = isInAirlessSpace(player);

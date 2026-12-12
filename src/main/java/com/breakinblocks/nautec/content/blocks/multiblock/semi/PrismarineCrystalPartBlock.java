@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks.multiblock.semi;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.LaserBlock;
@@ -76,11 +75,6 @@ public class PrismarineCrystalPartBlock extends LaserBlock {
     @Override
     public BlockEntityType<? extends ContainerBlockEntity> getBlockEntityType() {
         return NTBlockEntityTypes.PRISMARINE_CRYSTAL_PART.get();
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(PrismarineCrystalPartBlock::new);
     }
 
     @Override

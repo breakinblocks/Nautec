@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:colony_replicator"
+        "recipes": "nautec:colony_replicator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

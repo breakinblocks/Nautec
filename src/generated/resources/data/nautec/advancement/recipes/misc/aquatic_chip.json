@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:aquatic_chip"
+        "recipes": "nautec:aquatic_chip"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

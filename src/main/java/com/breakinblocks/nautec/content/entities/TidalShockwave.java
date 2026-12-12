@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.entities;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.data.NTDataComponents;
 import com.breakinblocks.nautec.data.components.ShockwaveCooldown;
@@ -55,7 +56,7 @@ public final class TidalShockwave {
 
     public static void release(ServerLevel level, Entity source, @Nullable Entity owner, ItemStack weapon, Vec3 center) {
         double radius = NTConfig.tridentShockwaveRadius;
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+        LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
         if (bolt != null) {
             bolt.setVisualOnly(true);
             bolt.snapTo(center.x, center.y, center.z);
@@ -73,8 +74,8 @@ public final class TidalShockwave {
             }
             float strength = falloff(distance, radius);
             target.hurtServer(level, damageSource, damage * strength);
-            target.knockback(knockback * strength, center.x - target.getX(), center.z - target.getZ());
-            target.hurtMarked = true;
+            target.knockback(knockback * strength, center.x - target.getX(), center.z - target.getZ(), damageSource, damage * strength);
+            target.syncVelocity = true;
         }
 
         if (NTConfig.tridentShockwaveCooldown > 0) {

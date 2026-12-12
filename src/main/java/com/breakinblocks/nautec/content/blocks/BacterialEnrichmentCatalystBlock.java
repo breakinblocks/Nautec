@@ -4,7 +4,6 @@ import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.LaserBlock;
 import com.breakinblocks.nautec.content.blockentities.BacterialEnrichmentCatalystBlockEntity;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -39,11 +38,6 @@ public class BacterialEnrichmentCatalystBlock extends LaserBlock {
     @Override
     public boolean waterloggable() {
         return true;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(BacterialEnrichmentCatalystBlock::new);
     }
 
     @Override

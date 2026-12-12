@@ -55,7 +55,7 @@ public class BacterialAnalyzerTopBlock extends Block {
     ).reduce(Shapes::or).get();
 
     public BacterialAnalyzerTopBlock(Properties properties) {
-        super(properties.pushReaction(PushReaction.BLOCK));
+        super(properties.pushReaction(PushReaction.IMMOVEABLE));
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
     }
 

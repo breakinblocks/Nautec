@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:diving_boots"
+        "recipes": "nautec:diving_boots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

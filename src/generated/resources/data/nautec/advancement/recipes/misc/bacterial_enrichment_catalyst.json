@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:bacterial_enrichment_catalyst"
+        "recipes": "nautec:bacterial_enrichment_catalyst"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

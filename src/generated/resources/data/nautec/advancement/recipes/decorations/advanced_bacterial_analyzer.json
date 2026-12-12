@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:advanced_bacterial_analyzer"
+        "recipes": "nautec:advanced_bacterial_analyzer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

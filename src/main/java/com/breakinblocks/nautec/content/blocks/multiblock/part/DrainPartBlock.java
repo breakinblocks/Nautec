@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks.multiblock.part;
 
-import com.mojang.serialization.MapCodec;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.DisplayBlock;
 import com.breakinblocks.nautec.api.blocks.blockentities.LaserBlock;
@@ -84,11 +83,6 @@ public class DrainPartBlock extends LaserBlock implements DisplayBlock {
     @Override
     public BlockEntityType<? extends ContainerBlockEntity> getBlockEntityType() {
         return NTBlockEntityTypes.DRAIN_PART.get();
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(DrainPartBlock::new);
     }
 
     @Override

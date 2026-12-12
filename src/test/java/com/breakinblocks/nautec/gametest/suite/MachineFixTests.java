@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.api.sides.SideMode;
 import com.breakinblocks.nautec.api.sides.SideKind;
 import com.breakinblocks.nautec.api.sides.RelativeFace;
@@ -101,7 +102,7 @@ public final class MachineFixTests {
 
     private static ArmorStand armourStand(GameTestHelper helper, BlockPos pos, ItemStack head, ItemStack feet) {
         helper.setBlock(pos.below(), Blocks.STONE.defaultBlockState());
-        ArmorStand stand = helper.spawn(EntityType.ARMOR_STAND, pos);
+        ArmorStand stand = helper.spawn(EntityTypes.ARMOR_STAND, pos);
         head.inventoryTick(helper.getLevel(), stand, EquipmentSlot.HEAD);
         feet.inventoryTick(helper.getLevel(), stand, EquipmentSlot.FEET);
         stand.setItemSlot(EquipmentSlot.HEAD, head);
@@ -271,7 +272,7 @@ public final class MachineFixTests {
             for (int y = 1; y <= 3; y++) {
                 helper.setBlock(new BlockPos(3, y, 4), Blocks.STONE.defaultBlockState());
             }
-            Cow cow = helper.spawn(EntityType.COW, new BlockPos(5, 1, 4));
+            Cow cow = helper.spawn(EntityTypes.COW, new BlockPos(5, 1, 4));
             cow.setNoAi(true);
 
             helper.runAfterDelay(2, () -> {

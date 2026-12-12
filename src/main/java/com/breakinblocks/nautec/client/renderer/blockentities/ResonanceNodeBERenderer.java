@@ -45,7 +45,7 @@ public class ResonanceNodeBERenderer extends LaserBlockEntityRenderer<ResonanceN
         float flash = state.online ? 0.45F + 0.25F * Mth.sin(state.ticks * 0.3F) : state.linked ? 0.1F : 0F;
         poseStack.pushPose();
         poseStack.translate(0.5F, 0.5F, 0.5F);
-        poseStack.mulPose(state.facing.getRotation());
+        poseStack.rotate(state.facing.getRotation());
         poseStack.translate(0F, HOVER - 0.5F + Mth.sin(state.ticks * 0.05F) * 0.02F, 0F);
         poseStack.scale(SCALE, SCALE, SCALE);
         PrismarineCrystalRenderer.submit(poseStack, collector, state.ticks * speed, state.seed, flash, true);

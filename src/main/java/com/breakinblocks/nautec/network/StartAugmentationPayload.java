@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.network;
 
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.api.augments.AugmentSlot;
 import com.breakinblocks.nautec.content.blockentities.multiblock.controller.AugmentationStationBlockEntity;
@@ -41,7 +42,7 @@ public record StartAugmentationPayload(BlockPos pos, AugmentSlot slot, boolean r
         context.enqueueWork(() -> {
             Level level = context.player().level();
             if (level.isClientSide() || !level.isLoaded(payload.pos())
-                    || context.player().distanceToSqr(payload.pos().getCenter()) > 16) {
+                    || context.player().distanceToSqr(Vec3.atCenterOf(payload.pos())) > 16) {
                 return;
             }
             BlockEntity be = level.getBlockEntity(payload.pos());

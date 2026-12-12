@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:aquarine_dish_storage"
+        "recipes": "nautec:aquarine_dish_storage"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

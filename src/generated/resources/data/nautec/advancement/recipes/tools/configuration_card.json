@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:configuration_card"
+        "recipes": "nautec:configuration_card"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

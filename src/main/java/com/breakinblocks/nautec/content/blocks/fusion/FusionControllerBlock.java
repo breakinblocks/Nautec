@@ -3,7 +3,6 @@ package com.breakinblocks.nautec.content.blocks.fusion;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.ContainerBlock;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -56,8 +55,4 @@ public class FusionControllerBlock extends ContainerBlock {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(FusionControllerBlock::new);
-    }
 }

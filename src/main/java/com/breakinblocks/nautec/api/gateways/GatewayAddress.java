@@ -94,14 +94,14 @@ public record GatewayAddress(List<DyeColor> slots) {
 
     public static Item dyeItem(DyeColor colour) {
         return switch (colour) {
-            case WHITE -> Items.WHITE_DYE;
-            case LIGHT_BLUE -> Items.LIGHT_BLUE_DYE;
-            case CYAN -> Items.CYAN_DYE;
-            case BLUE -> Items.BLUE_DYE;
-            case PURPLE -> Items.PURPLE_DYE;
-            case MAGENTA -> Items.MAGENTA_DYE;
-            case LIME -> Items.LIME_DYE;
-            case BLACK -> Items.BLACK_DYE;
+            case WHITE -> Items.DYE.pick(DyeColor.WHITE);
+            case LIGHT_BLUE -> Items.DYE.pick(DyeColor.LIGHT_BLUE);
+            case CYAN -> Items.DYE.pick(DyeColor.CYAN);
+            case BLUE -> Items.DYE.pick(DyeColor.BLUE);
+            case PURPLE -> Items.DYE.pick(DyeColor.PURPLE);
+            case MAGENTA -> Items.DYE.pick(DyeColor.MAGENTA);
+            case LIME -> Items.DYE.pick(DyeColor.LIME);
+            case BLACK -> Items.DYE.pick(DyeColor.BLACK);
             default -> Items.AIR;
         };
     }

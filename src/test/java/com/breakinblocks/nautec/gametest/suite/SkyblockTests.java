@@ -158,7 +158,7 @@ public final class SkyblockTests {
 
         r.add("skyblock/geode_template_crystal_reaches_full_purity", 40, helper -> {
             ServerLevel level = helper.getLevel();
-            StructureTemplate template = level.getStructureManager()
+            StructureTemplate template = level.getStructureTemplateManager()
                     .get(Nautec.rl("stone_crystal_geode"))
                     .orElseThrow(() -> helper.assertionException("stone_crystal_geode template missing"));
             BoundingBox arena = BoundingBox.fromCorners(helper.absolutePos(BlockPos.ZERO), helper.absolutePos(new BlockPos(8, 8, 8)));

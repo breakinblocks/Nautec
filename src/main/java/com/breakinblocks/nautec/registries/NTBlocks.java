@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.registries;
 
+import net.minecraft.world.item.DyeColor;
 import com.breakinblocks.nautec.content.blocks.BacterialEnrichmentCatalystBlock;
 import com.breakinblocks.nautec.content.blocks.CrystalCultivatorBlock;
 import net.minecraft.world.item.Rarity;
@@ -127,7 +128,7 @@ public final class NTBlocks {
     public static final DeferredBlock<OilBarrelBlock> OIL_BARREL = registerBlockAndItem("oil_barrel", OilBarrelBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
     public static final DeferredBlock<Block> BROWN_POLYMER_BLOCK = registerBlockAndItem("brown_polymer_block", Block::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_WOOL));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.pick(DyeColor.BROWN)));
     public static final DeferredBlock<RotatedPillarBlock> DARK_PRISMARINE_PILLAR = registerBlockAndItem("dark_prismarine_pillar", RotatedPillarBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_PRISMARINE));
     public static final DeferredBlock<Block> CHISELED_DARK_PRISMARINE = registerBlockAndItem("chiseled_dark_prismarine", Block::new,
@@ -215,7 +216,7 @@ public final class NTBlocks {
     public static final DeferredBlock<ColonyReplicatorBlock> COLONY_REPLICATOR = bacteriaBlock(registerBlockAndItem("colony_replicator",
             ColonyReplicatorBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)));
     public static final DeferredBlock<OxygenDiffuserBlock> OXYGEN_DIFFUSER = registerBlockAndItem("oxygen_diffuser", OxygenDiffuserBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion().lightLevel(state -> state.getValue(OxygenDiffuserBlock.ACTIVE) ? 8 : 0));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).noOcclusion().lightLevel(state -> state.getValue(OxygenDiffuserBlock.ACTIVE) ? 8 : 0));
     public static final DeferredBlock<PressureHatchBlock> PRESSURE_HATCH = registerBlockAndItem("pressure_hatch", PressureHatchBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_DOOR).strength(5.0F, 1200.0F).noOcclusion());
     public static final DeferredBlock<BubbleAnchorBlock> BUBBLE_ANCHOR = registerBlockAndItem("bubble_anchor", BubbleAnchorBlock::new,
@@ -227,11 +228,11 @@ public final class NTBlocks {
     public static final DeferredBlock<DistributorBlock> DISTRIBUTOR = registerBlockAndItem("nautechnical_distributor", DistributorBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
     public static final DeferredBlock<Block> AQUARINE_COPPER_BLOCK = registerBlockAndItem("aquarine_copper_block", Block::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()));
     public static final DeferredBlock<CurrentConduitBlock> CURRENT_CONDUIT = registerBlockAndItem("current_conduit", CurrentConduitBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(1.0F, 6.0F).noOcclusion(), true, false);
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).strength(1.0F, 6.0F).noOcclusion(), true, false);
     public static final DeferredBlock<ConduitTapBlock> CONDUIT_TAP = BLOCKS.registerBlock("conduit_tap", ConduitTapBlock::new,
-            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(1.5F, 6.0F).noOcclusion());
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()).strength(1.5F, 6.0F).noOcclusion());
     public static final DeferredBlock<ResonantVaultBlock> RESONANT_VAULT = registerBlockAndItem("resonant_vault", ResonantVaultBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.0F, 1200.0F).noOcclusion(), ResonantVaultItem::new);
     public static final DeferredBlock<ResonantCisternBlock> RESONANT_CISTERN = registerBlockAndItem("resonant_cistern", ResonantCisternBlock::new,
@@ -290,7 +291,7 @@ public final class NTBlocks {
 
     public static final DeferredBlock<ExtradimensionalStorageBlock> EXTRADIMENSIONAL_STORAGE = registerBlockAndItem("extradimensional_energy_storage",
             ExtradimensionalStorageBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(6.0f, 1200.0f).sound(SoundType.NETHERITE_BLOCK)
-                    .noOcclusion().requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK).lightLevel(state -> 10), true, false);
+                    .noOcclusion().requiresCorrectToolForDrops().pushReaction(PushReaction.IMMOVEABLE).lightLevel(state -> 10), true, false);
     public static final DeferredBlock<ExtradimensionalFrameBlock> RIFT_CONTAINMENT_FRAME = containmentFrame("rift_containment_frame", 2);
     public static final DeferredBlock<ExtradimensionalFrameBlock> VOID_CONTAINMENT_FRAME = containmentFrame("void_containment_frame", 3);
     public static final DeferredBlock<ExtradimensionalFrameBlock> ABYSSAL_CONTAINMENT_FRAME = containmentFrame("abyssal_containment_frame", 4);
@@ -316,7 +317,7 @@ public final class NTBlocks {
     public static final DeferredBlock<SatelliteArrayBlock> UPLINK_ARRAY = registerBlockAndItem("uplink_array",
             SatelliteArrayBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(5.0f, 12.0f).sound(SoundType.METAL).noOcclusion()
-                    .requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK).lightLevel(state -> 6));
+                    .requiresCorrectToolForDrops().pushReaction(PushReaction.IMMOVEABLE).lightLevel(state -> 6));
     public static final DeferredBlock<SatelliteArrayTopBlock> SATELLITE_ARRAY_TOP = BLOCKS.registerBlock("satellite_array_top", SatelliteArrayTopBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0f, 12.0f).sound(SoundType.METAL).noOcclusion()
                     .requiresCorrectToolForDrops().noLootTable());
@@ -388,12 +389,12 @@ public final class NTBlocks {
 
     private static BlockBehaviour.Properties reservoirProperties() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(5.0f, 1200.0f).sound(SoundType.METAL)
-                .requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.BLOCK);
+                .requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.IMMOVEABLE);
     }
 
     private static BlockBehaviour.Properties enchanterProperties() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).strength(5.0f, 1200.0f).sound(SoundType.DEEPSLATE_BRICKS)
-                .requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.BLOCK)
+                .requiresCorrectToolForDrops().noOcclusion().pushReaction(PushReaction.IMMOVEABLE)
                 .lightLevel(state -> state.hasProperty(AbyssalEnchanterBlock.ACTIVE) && state.getValue(AbyssalEnchanterBlock.ACTIVE) ? 12 : 4);
     }
 
@@ -408,7 +409,7 @@ public final class NTBlocks {
     private static DeferredBlock<ExtradimensionalFrameBlock> containmentFrame(String name, int tier) {
         return registerBlockAndItem(name, props -> new ExtradimensionalFrameBlock(props, tier),
                 BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(4.0f + tier, 1200.0f).sound(SoundType.NETHERITE_BLOCK)
-                        .noOcclusion().forceSolidOn().requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK).lightLevel(state -> 3 + tier), true, false);
+                        .noOcclusion().forceSolidOn().requiresCorrectToolForDrops().pushReaction(PushReaction.IMMOVEABLE).lightLevel(state -> 3 + tier), true, false);
     }
 
     public static <T extends Block> DeferredBlock<T> bacteriaBlock(DeferredBlock<T> block) {

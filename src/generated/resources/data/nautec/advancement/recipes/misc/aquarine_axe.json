@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:aquarine_axe"
+        "recipes": "nautec:aquarine_axe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

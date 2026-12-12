@@ -40,7 +40,7 @@ public final class GhostInputJeiHandler<T extends AbstractContainerScreen<?>> im
             if (index < 0 || slot.hasItem()) {
                 continue;
             }
-            Rect2i area = new Rect2i(screen.getGuiLeft() + slot.x, screen.getGuiTop() + slot.y, 16, 16);
+            Rect2i area = new Rect2i(screen.getLeftPos() + slot.x, screen.getTopPos() + slot.y, 16, 16);
             targets.add(new Target<>() {
                 @Override
                 public Rect2i getArea() {

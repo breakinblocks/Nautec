@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks.multiblock.controller;
 
-import com.mojang.serialization.MapCodec;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.ContainerBlock;
 import com.breakinblocks.nautec.api.multiblocks.Multiblock;
@@ -34,11 +33,6 @@ public class AugmentationStationBlock extends ContainerBlock {
     @Override
     public BlockEntityType<? extends ContainerBlockEntity> getBlockEntityType() {
         return NTBlockEntityTypes.AUGMENTATION_STATION.get();
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(AugmentationStationBlock::new);
     }
 
     @Override

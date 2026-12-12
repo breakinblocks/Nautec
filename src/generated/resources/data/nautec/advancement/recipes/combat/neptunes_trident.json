@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:neptunes_trident"
+        "recipes": "nautec:neptunes_trident"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

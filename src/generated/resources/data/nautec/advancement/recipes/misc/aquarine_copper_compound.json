@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:aquarine_copper_compound"
+        "recipes": "nautec:aquarine_copper_compound"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

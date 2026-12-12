@@ -1,5 +1,7 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ClientInformation;
@@ -127,7 +129,7 @@ public final class SideConfigTests {
             wrench.set(NTDataComponents.WRENCH_MODE.get(), WrenchMode.FLUID_SIDES.ordinal());
             player.setItemInHand(InteractionHand.MAIN_HAND, wrench);
             BlockPos abs = helper.absolutePos(FIRST);
-            UseOnContext click = new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(abs.getCenter(), Direction.UP, abs, false));
+            UseOnContext click = new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false));
             wrench.useOn(click);
             helper.assertValueEqual(SideMode.INPUT, forge.getSideConfig().get(SideKind.FLUIDS, RelativeFace.TOP), "fluid top after one click");
             helper.assertValueEqual(SideMode.BOTH, forge.getSideConfig().get(SideKind.ITEMS, RelativeFace.TOP), "items untouched in fluid mode");
@@ -215,7 +217,7 @@ public final class SideConfigTests {
 
     private static ConfinedSpawnerBlockEntity confined(GameTestHelper helper, BlockPos pos) {
         helper.setBlock(pos, Blocks.SPAWNER.defaultBlockState());
-        helper.getBlockEntity(pos, SpawnerBlockEntity.class).setEntityId(EntityType.CHICKEN, helper.getLevel().getRandom());
+        helper.getBlockEntity(pos, SpawnerBlockEntity.class).setEntityId(EntityTypes.CHICKEN, helper.getLevel().getRandom());
         helper.assertTrue(SpawnerConfinementMatrixItem.confine(helper.getLevel(), helper.absolutePos(pos)), "matrix should confine a spawner");
         return helper.getBlockEntity(pos, ConfinedSpawnerBlockEntity.class);
     }

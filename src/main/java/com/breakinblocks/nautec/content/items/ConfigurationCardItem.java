@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.items;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.sides.SideConfig;
@@ -194,7 +195,7 @@ public class ConfigurationCardItem extends Item {
 
     private static void give(Player player, ItemStack stack) {
         if (!player.getInventory().add(stack) && !stack.isEmpty()) {
-            player.drop(stack, false);
+            player.drop(stack, false, Prediction.SERVER_ONLY);
         }
     }
 

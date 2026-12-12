@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:dormant_crystal_seed"
+        "recipes": "nautec:dormant_crystal_seed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

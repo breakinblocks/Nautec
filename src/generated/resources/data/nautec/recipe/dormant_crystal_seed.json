@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "F": "nautec:flawless_prismarine_crystal",
     "R": "nautec:resonant_shard",

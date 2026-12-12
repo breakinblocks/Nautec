@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:deep_steel_dish_storage"
+        "recipes": "nautec:deep_steel_dish_storage"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

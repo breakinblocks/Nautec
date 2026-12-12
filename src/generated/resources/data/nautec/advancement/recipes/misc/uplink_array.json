@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:uplink_array"
+        "recipes": "nautec:uplink_array"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

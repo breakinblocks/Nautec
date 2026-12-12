@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.menus;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.nautec.api.gateways.GatewayAddress;
 import com.breakinblocks.nautec.api.menu.NTAbstractContainerMenu;
 import com.breakinblocks.nautec.content.resonantstorage.ChannelAccess;
@@ -143,7 +144,7 @@ public abstract class ResonantStorageMenu<T extends ResonantStorageBlockEntity> 
                 return ItemStack.EMPTY;
             }
             if (!taken.isEmpty()) {
-                player.getInventory().placeItemBackInInventory(taken);
+                player.getInventory().placeItemBackInInventory(taken, Prediction.SERVER_ONLY);
             }
             return ItemStack.EMPTY;
         }

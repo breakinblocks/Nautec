@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:stealth_module"
+        "recipes": "nautec:stealth_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

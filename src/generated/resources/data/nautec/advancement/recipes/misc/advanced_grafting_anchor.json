@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:advanced_grafting_anchor"
+        "recipes": "nautec:advanced_grafting_anchor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

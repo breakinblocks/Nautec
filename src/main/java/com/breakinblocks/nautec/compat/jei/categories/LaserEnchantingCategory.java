@@ -48,7 +48,6 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.NotNull;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -363,7 +362,7 @@ public class LaserEnchantingCategory extends AbstractRecipeCategory<LaserEnchant
         @Override
         public boolean handleInput(double mouseX, double mouseY, IJeiUserInput input) {
             InputConstants.Key key = input.getKey();
-            if (key.getType() != InputConstants.Type.MOUSE || key.getValue() != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            if (key.getType() != InputConstants.Type.MOUSE || key.getValue() != InputConstants.MOUSE_BUTTON_LEFT) {
                 return false;
             }
             double x = mouseX + SELECTOR_X;

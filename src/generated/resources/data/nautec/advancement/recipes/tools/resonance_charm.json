@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:resonance_charm"
+        "recipes": "nautec:resonance_charm"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

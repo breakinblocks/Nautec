@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.renderer.robotArms;
 
+import net.minecraft.util.LightCoordsUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.breakinblocks.nautec.api.client.renderer.robotArms.RobotArmRenderState;
@@ -8,7 +9,6 @@ import com.breakinblocks.nautec.client.model.block.RobotArmModel;
 import com.breakinblocks.nautec.content.blockentities.multiblock.part.AugmentationStationExtensionBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
@@ -30,7 +30,7 @@ public class ClawRobotArmRenderer extends RobotArmRenderer {
         state.partialTick = partialTick;
         state.facing = blockEntity.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
         state.lightAbove = blockEntity.getLevel() != null
-                ? LevelRenderer.getLightCoords(blockEntity.getLevel(), blockEntity.getBlockPos().above())
+                ? LightCoordsUtil.getLightCoords(blockEntity.getLevel(), blockEntity.getBlockPos().above())
                 : 15728880;
         state.middleAngle = blockEntity.getMiddleIndependentAngle(partialTick);
         state.prevMiddleAngle = blockEntity.getPrevMiddleIndependentAngle(partialTick);
@@ -49,7 +49,7 @@ public class ClawRobotArmRenderer extends RobotArmRenderer {
         poseStack.pushPose();
         {
             poseStack.translate(0.5, 0, 0.5);
-            poseStack.mulPose(Axis.YP.rotationDegrees((direction == Direction.EAST || direction == Direction.WEST
+            poseStack.rotate(Axis.YP.rotationDegrees((direction == Direction.EAST || direction == Direction.WEST
                     ? direction.getCounterClockWise()
                     : direction.getClockWise()).toYRot()));
             poseStack.translate(-0.5, 0, -0.5);
@@ -74,15 +74,15 @@ public class ClawRobotArmRenderer extends RobotArmRenderer {
         if (!state.heldItem.isEmpty()) {
             poseStack.translate(0, -3, 0);
             poseStack.scale(0.5f, 0.5f, 0.5f);
-            poseStack.mulPose(Axis.YP.rotationDegrees(90));
+            poseStack.rotate(Axis.YP.rotationDegrees(90));
             state.heldItem.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         }
     }
 
     private void renderArmBottom(PoseStack poseStack, SubmitNodeCollector collector, int light) {
         poseStack.translate(0.5, 0.625, 0.5);
-        poseStack.mulPose(Axis.XP.rotationDegrees(180));
-        poseStack.mulPose(Axis.YP.rotationDegrees(0));
+        poseStack.rotate(Axis.XP.rotationDegrees(180));
+        poseStack.rotate(Axis.YP.rotationDegrees(0));
         model.submitPart(RobotArmModel.RobotArmParts.BOTTOM, poseStack, collector, light, OverlayTexture.NO_OVERLAY);
     }
 
@@ -90,8 +90,8 @@ public class ClawRobotArmRenderer extends RobotArmRenderer {
         poseStack.translate(0, 0.625, 0);
 
         poseStack.translate(0, -1.625, 0);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(25));
-        poseStack.mulPose(Axis.ZP.rotation(rotation));
+        poseStack.rotate(Axis.ZP.rotationDegrees(25));
+        poseStack.rotate(Axis.ZP.rotation(rotation));
         poseStack.translate(0, 1.03125, 0);
         model.submitPart(RobotArmModel.RobotArmParts.MIDDLE, poseStack, collector, light, OverlayTexture.NO_OVERLAY);
     }
@@ -100,8 +100,8 @@ public class ClawRobotArmRenderer extends RobotArmRenderer {
         poseStack.translate(0, 0.375 + 0.125, 0);
 
         poseStack.translate(0, -3 - 0.125, 0);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(80));
-        poseStack.mulPose(Axis.ZN.rotation(rotation));
+        poseStack.rotate(Axis.ZP.rotationDegrees(80));
+        poseStack.rotate(Axis.ZN.rotation(rotation));
         poseStack.translate(0, 2.5 + 0.0625 + 0.125, 0);
         model.submitPart(RobotArmModel.RobotArmParts.TIP, poseStack, collector, light, OverlayTexture.NO_OVERLAY);
     }

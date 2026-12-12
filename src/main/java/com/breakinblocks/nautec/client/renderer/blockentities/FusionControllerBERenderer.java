@@ -67,7 +67,7 @@ public class FusionControllerBERenderer extends NTBERenderer<FusionControllerBlo
         poseStack.translate(state.dx + 0.5, state.dy, state.dz + 0.5);
 
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.ticks * (1.5F + 4F * state.power)));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.ticks * (1.5F + 4F * state.power)));
         cylinder(poseStack, collector, 0.95F + 0.12F * state.power, -COLUMN_HALF_HEIGHT, COLUMN_HALF_HEIGHT, color(0xFFFFFF, columnEnergy));
         if (state.radius >= 3) {
             cylinder(poseStack, collector, Math.min(half - 0.25F, 1.6F + 0.35F * state.radius), -COLUMN_HALF_HEIGHT + 0.4F, COLUMN_HALF_HEIGHT - 0.4F,
@@ -82,13 +82,13 @@ public class FusionControllerBERenderer extends NTBERenderer<FusionControllerBlo
             }
             poseStack.pushPose();
             poseStack.translate((bit & 1) != 0 ? corner : -corner, 0, (bit & 2) != 0 ? corner : -corner);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-state.ticks * (2F + 5F * state.power)));
+            poseStack.rotate(Axis.YP.rotationDegrees(-state.ticks * (2F + 5F * state.power)));
             cylinder(poseStack, collector, 0.7F + 0.1F * state.power, -COLUMN_HALF_HEIGHT, COLUMN_HALF_HEIGHT, color(0xB8A6FF, columnEnergy * 0.8F));
             poseStack.popPose();
         }
 
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(-state.ticks * (3F + 6F * state.power)));
+        poseStack.rotate(Axis.YP.rotationDegrees(-state.ticks * (3F + 6F * state.power)));
         disk(poseStack, collector, 0.7F, half, 0.5F, color(0xD8F6FF, Mth.clamp(columnEnergy * 0.8F, 0F, 1F)));
         poseStack.popPose();
 

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:bubble_capsule"
+        "recipes": "nautec:bubble_capsule"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

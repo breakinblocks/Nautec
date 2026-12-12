@@ -31,7 +31,7 @@ public final class NTJeiUtil {
 
     public static ContextMap displayContext() {
         ClientLevel level = Minecraft.getInstance().level;
-        return level == null ? new ContextMap.Builder().create(SlotDisplayContext.CONTEXT) : SlotDisplayContext.fromLevel(level);
+        return level == null ? ContextMap.EMPTY : SlotDisplayContext.fromLevel(level);
     }
 
     public static ItemStack maxStatDish(ResourceKey<Bacteria> bacteria) {

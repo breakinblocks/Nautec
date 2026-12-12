@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks.multiblock.part;
 
-import com.mojang.serialization.MapCodec;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.LaserBlock;
 import com.breakinblocks.nautec.api.multiblocks.Multiblock;
@@ -54,11 +53,6 @@ public class BioReactorPartBlock extends LaserBlock {
                 BioReactorMultiblock.HATCH,
                 BioReactorMultiblock.ACTIVE
         ));
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(BioReactorPartBlock::new);
     }
 
     @Override

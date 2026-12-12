@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "H": "nautec:eldritch_heart",
     "N": "#c:nether_stars",

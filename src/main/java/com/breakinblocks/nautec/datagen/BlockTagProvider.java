@@ -1,5 +1,8 @@
 package com.breakinblocks.nautec.datagen;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.tags.NTTags;
@@ -26,6 +29,17 @@ public class BlockTagProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        tag(NTTags.Blocks.CULTIVATOR_CLUSTERS)
+                .add(RegistryKeys.block(Blocks.AMETHYST_CLUSTER), RegistryKeys.block(NTBlocks.PRISMARINE_CLUSTER.get()))
+                .addOptionalTag(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "clusters")))
+                .addOptional(optionalBlock("ae2:quartz_cluster"));
+        tag(NTTags.Blocks.CULTIVATOR_SOURCES)
+                .add(RegistryKeys.block(Blocks.BUDDING_AMETHYST), RegistryKeys.block(NTBlocks.BUDDING_PRISMARINE.get()))
+                .addOptionalTag(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "budding_blocks")))
+                .addOptional(optionalBlock("ae2:flawless_budding_quartz"))
+                .addOptional(optionalBlock("ae2:flawed_budding_quartz"))
+                .addOptional(optionalBlock("ae2:chipped_budding_quartz"))
+                .addOptional(optionalBlock("ae2:damaged_budding_quartz"));
         tag(BlockTags.MINEABLE_WITH_AXE,
                 NTBlocks.CRATE,
                 RUSTY_CRATE);
@@ -132,15 +146,15 @@ public class BlockTagProvider extends BlockTagsProvider {
                 PRISMATIC_EMITTER,
                 UPLINK_ARRAY,
                 SATELLITE_ARRAY_TOP);
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(NTBlocks.BIOME_TANK.get());
-        tag(NTTags.Blocks.VENT_HEAT_SOURCES).add(Blocks.MAGMA_BLOCK, Blocks.LAVA, HYDROTHERMAL_VENT.get());
-        tag(Tags.Blocks.GLASS_BLOCKS, AQUAMARINE_STRUCTURAL_GLASS);
-        tag(NTTags.Blocks.LASER_PASSABLE).addTag(Tags.Blocks.GLASS_BLOCKS).addTag(Tags.Blocks.GLASS_PANES);
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(RegistryKeys.block(NTBlocks.BIOME_TANK.get()));
+        tag(NTTags.Blocks.VENT_HEAT_SOURCES).add(RegistryKeys.block(Blocks.MAGMA_BLOCK), RegistryKeys.block(Blocks.LAVA), RegistryKeys.block(HYDROTHERMAL_VENT.get()));
+        tag(Tags.BlockItems.GLASS_BLOCKS.block(), AQUAMARINE_STRUCTURAL_GLASS);
+        tag(NTTags.Blocks.LASER_PASSABLE).addTag(Tags.BlockItems.GLASS_BLOCKS.block()).addTag(Tags.BlockItems.GLASS_PANES.block());
         tag(BlockTags.PREVENT_MOB_SPAWNING_INSIDE, HELD_WATER);
         tag(BlockTags.DOORS, PRESSURE_HATCH);
-        tag(Tags.Blocks.BUDDING_BLOCKS, BUDDING_PRISMARINE);
-        tag(Tags.Blocks.BUDS, SMALL_PRISMARINE_BUD, MEDIUM_PRISMARINE_BUD, LARGE_PRISMARINE_BUD);
-        tag(Tags.Blocks.CLUSTERS, PRISMARINE_CLUSTER);
+        tag(Tags.BlockItems.BUDDING_BLOCKS.block(), BUDDING_PRISMARINE);
+        tag(Tags.BlockItems.BUDS.block(), SMALL_PRISMARINE_BUD, MEDIUM_PRISMARINE_BUD, LARGE_PRISMARINE_BUD);
+        tag(Tags.BlockItems.CLUSTERS.block(), PRISMARINE_CLUSTER);
         tag(BlockTags.NEEDS_DIAMOND_TOOL,
                 FUSION_CASING,
                 AQUAMARINE_STRUCTURAL_GLASS,
@@ -150,22 +164,28 @@ public class BlockTagProvider extends BlockTagsProvider {
                 FUSION_COLLECTOR,
                 FUSION_PORT);
         tag(NTTags.Blocks.GATEWAY_RING_CLEARABLE)
-                .add(Blocks.KELP, Blocks.KELP_PLANT, Blocks.SEAGRASS, Blocks.TALL_SEAGRASS, Blocks.SEA_PICKLE)
+                .add(RegistryKeys.block(Blocks.KELP), RegistryKeys.block(Blocks.KELP_PLANT), RegistryKeys.block(Blocks.SEAGRASS), RegistryKeys.block(Blocks.TALL_SEAGRASS), RegistryKeys.block(Blocks.SEA_PICKLE))
                 .addTag(BlockTags.CORALS)
                 .addTag(BlockTags.WALL_CORALS)
-                .add(DEEP_KELP.get(), DEEP_KELP_PLANT.get(), LUMINESCENT_ALGAE.get(), PRISMARINE_FROND.get(),
-                        VENT_TUBEWORM.get(), ABYSSAL_CORAL.get(), GLOW_POLYP.get());
+                .add(RegistryKeys.block(DEEP_KELP.get()), RegistryKeys.block(DEEP_KELP_PLANT.get()), RegistryKeys.block(LUMINESCENT_ALGAE.get()), RegistryKeys.block(PRISMARINE_FROND.get()), RegistryKeys.block(VENT_TUBEWORM.get()), RegistryKeys.block(ABYSSAL_CORAL.get()), RegistryKeys.block(GLOW_POLYP.get()));
     }
 
     private void tag(TagKey<Block> blockTagKey, Block... blocks) {
-        tag(blockTagKey).add(blocks);
+        TagAppender<Block> tag = tag(blockTagKey);
+        for (Block block : blocks) {
+            tag.add(RegistryKeys.block(block));
+        }
     }
 
     @SafeVarargs
     private void tag(TagKey<Block> blockTagKey, DeferredBlock<? extends Block>... blocks) {
-        TagAppender<Block, Block> tag = tag(blockTagKey);
+        TagAppender<Block> tag = tag(blockTagKey);
         for (DeferredBlock<? extends Block> block : blocks) {
-            tag.add(block.get());
+            tag.add(RegistryKeys.block(block.get()));
         }
+    }
+
+    private static ResourceKey<Block> optionalBlock(String id) {
+        return ResourceKey.create(Registries.BLOCK, Identifier.parse(id));
     }
 }

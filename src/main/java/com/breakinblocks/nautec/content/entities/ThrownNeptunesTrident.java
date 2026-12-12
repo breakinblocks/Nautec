@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.entities;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.content.items.NeptunesTridentItem;
 import com.breakinblocks.nautec.registries.NTEntities;
 import com.breakinblocks.nautec.registries.NTItems;
@@ -139,7 +140,7 @@ public class ThrownNeptunesTrident extends AbstractArrow {
 
         this.dealtDamage = true;
         if (entity.hurtOrSimulate(damageSource, damage)) {
-            if (entity.is(EntityType.ENDERMAN)) {
+            if (entity.is(EntityTypes.ENDERMAN)) {
                 this.releaseShockwave(entity.position());
                 return;
             }
@@ -156,8 +157,7 @@ public class ThrownNeptunesTrident extends AbstractArrow {
             }
         }
 
-        this.deflect(ProjectileDeflection.REVERSE, entity, this.owner, false);
-        this.setDeltaMovement(this.getDeltaMovement().multiply(0.02, 0.2, 0.02));
+        this.deflect(ProjectileDeflection.REVERSE, entity, this.owner, false, new Vec3(0.02, 0.2, 0.02));
         this.playSound(SoundEvents.TRIDENT_HIT, 1.0F, 1.0F);
         this.releaseShockwave(entity.position());
     }
@@ -172,7 +172,7 @@ public class ThrownNeptunesTrident extends AbstractArrow {
                 && state.is(Blocks.POINTED_DRIPSTONE)
                 && impactSpeed > DRIPSTONE_BREAK_SPEED
                 && this.mayInteract(serverLevel, pos)
-                && this.mayBreak(serverLevel)) {
+                && this.mayBreak(serverLevel, pos)) {
             serverLevel.destroyBlock(pos, true);
         }
         this.releaseShockwave(hitResult.getLocation());
@@ -213,7 +213,7 @@ public class ThrownNeptunesTrident extends AbstractArrow {
             return;
         }
 
-        LightningBolt bolt = Level.isInSpawnableBounds(pos) ? EntityType.LIGHTNING_BOLT.spawn(level, pos, EntitySpawnReason.TRIGGERED) : null;
+        LightningBolt bolt = Level.isInSpawnableBounds(pos) ? EntityTypes.LIGHTNING_BOLT.spawn(level, pos, EntitySpawnReason.TRIGGERED) : null;
         if (bolt != null) {
             if (this.getOwner() instanceof ServerPlayer player) {
                 bolt.setCause(player);

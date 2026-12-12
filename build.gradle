@@ -3,7 +3,7 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'me.modmuss50.mod-publish-plugin' version '1.1.0'
 }
 
@@ -59,9 +59,10 @@ sourceSets {
 tasks.named('test') { enabled = false }
 
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
-    def generatedPack = neoForge.runs.gameTestServer.gameDirectory.dir('config/nautec/generated_pack')
+    def gameTestDir = neoForge.runs.gameTestServer.gameDirectory
     doFirst {
-        generatedPack.get().asFile.mkdirs()
+        project.delete(gameTestDir.dir('world').get().asFile)
+        gameTestDir.dir('config/nautec/generated_pack').get().asFile.mkdirs()
     }
 }
 
@@ -96,12 +97,14 @@ neoForge {
 
         gameTestServer {
             type = "gameTestServer"
+            gameDirectory = project.file('run/gametest-26.3')
             systemProperty 'nautec.requireGameTests', 'true'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         clientData {
             clientData()
+            gameDirectory = project.file('run/data')
             programArguments.addAll('--mod', project.mod_id, '--all',
                     '--output', file('src/generated/resources/').absolutePath,
                     '--existing', file('src/main/resources/').absolutePath)
@@ -126,8 +129,8 @@ dependencies {
     implementation "maven.modrinth:geckolib:${geckolib_modrinth_id}"
     geckolibArtifact "maven.modrinth:geckolib:${geckolib_modrinth_id}"
 
-    implementation "maven.modrinth:curios:dRnRThvD"
-    implementation "curse.maven:jade-324717:7938398"
+    implementation "maven.modrinth:curios:${curios_modrinth_id}"
+    implementation "maven.modrinth:jade:${jade_modrinth_id}"
 
     compileOnly "org.appliedenergistics:guideme:${guideme_version}"
     runtimeOnly "org.appliedenergistics:guideme:${guideme_version}"

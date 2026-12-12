@@ -1,20 +1,21 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
-#moj_import <minecraft:fog.glsl>
-#moj_import <minecraft:dynamictransforms.glsl>
-#moj_import <minecraft:globals.glsl>
-#moj_import <minecraft:projection.glsl>
+#include <minecraft:fog.glsl>
+#include <minecraft:dynamictransforms.glsl>
+#include <minecraft:globals.glsl>
+#include <minecraft:projection.glsl>
 
 uniform sampler2D Sampler0;
 
-in vec2 texCoord0;
-in vec4 vertexColor;
-in vec3 viewNormal;
-in vec3 viewPosition;
-in float sphericalVertexDistance;
-in float cylindricalVertexDistance;
+layout(location = 0) in vec2 texCoord0;
+layout(location = 1) in vec4 vertexColor;
+layout(location = 2) in vec3 viewNormal;
+layout(location = 3) in vec3 viewPosition;
+layout(location = 4) in float sphericalVertexDistance;
+layout(location = 5) in float cylindricalVertexDistance;
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 
 const vec3 DEEP = vec3(0.03, 0.32, 0.45);
 const vec3 BRIGHT = vec3(0.42, 0.96, 1.0);

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:resonant_expansion"
+        "recipes": "nautec:resonant_expansion"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

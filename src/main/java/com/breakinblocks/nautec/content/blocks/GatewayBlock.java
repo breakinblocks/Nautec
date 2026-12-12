@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.blocks;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.ContainerBlock;
 import com.breakinblocks.nautec.api.blocks.DisplayBlock;
@@ -16,7 +17,6 @@ import com.breakinblocks.nautec.registries.NTMultiblocks;
 import com.breakinblocks.nautec.registries.NTSounds;
 import com.breakinblocks.nautec.utils.MachineSounds;
 import com.breakinblocks.nautec.utils.MultiblockHelper;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -81,11 +81,6 @@ public class GatewayBlock extends ContainerBlock implements DisplayBlock, Simple
     @Override
     public BlockEntityType<? extends ContainerBlockEntity> getBlockEntityType() {
         return NTBlockEntityTypes.GATEWAY.get();
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(GatewayBlock::new);
     }
 
     @Override
@@ -171,7 +166,7 @@ public class GatewayBlock extends ContainerBlock implements DisplayBlock, Simple
             if (!level.isClientSide()) {
                 ItemStack packed = gateway.pack();
                 if (packed != null && !player.getInventory().add(packed)) {
-                    player.drop(packed, false);
+                    player.drop(packed, false, Prediction.SERVER_ONLY);
                 }
             }
             return InteractionResult.SUCCESS;

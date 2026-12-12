@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:surge_upgrade"
+        "recipes": "nautec:surge_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

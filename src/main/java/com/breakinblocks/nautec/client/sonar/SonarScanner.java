@@ -42,7 +42,7 @@ public final class SonarScanner {
     private boolean dirty;
 
     public SonarScanner(BlockGetter level, BlockPos center, int radius) {
-        this(level, center.getCenter(), radius);
+        this(level, Vec3.atCenterOf(center), radius);
     }
 
     public SonarScanner(BlockGetter level, Vec3 center, double radius) {
@@ -85,7 +85,7 @@ public final class SonarScanner {
             int index = chunk.getSectionIndexFromSectionY(section.y());
             if (index < 0 || index >= chunk.getSectionsCount()) return;
             chunkSection = chunk.getSection(index);
-            if (chunkSection.hasOnlyAir() || !chunkSection.maybeHas(state -> state.is(Tags.Blocks.ORES))) return;
+            if (chunkSection.hasOnlyAir() || !chunkSection.maybeHas(state -> state.is(Tags.BlockItems.ORES.block()))) return;
         }
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int x = section.minBlockX(); x <= section.maxBlockX(); x++) {
@@ -96,7 +96,7 @@ public final class SonarScanner {
                     BlockState state = chunkSection != null
                             ? chunkSection.getBlockState(x & 15, y & 15, z & 15)
                             : level.getBlockState(cursor);
-                    if (!state.is(Tags.Blocks.ORES)) continue;
+                    if (!state.is(Tags.BlockItems.ORES.block())) continue;
                     Identifiable ore = identities.computeIfAbsent(state.getBlock(), block ->
                             new Identifiable(block.getDescriptionId(), colorFor(block.getDescriptionId())));
                     Vein vein = new Vein(new AABB(cursor), ore);

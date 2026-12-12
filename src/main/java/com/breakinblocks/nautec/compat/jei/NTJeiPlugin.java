@@ -254,9 +254,7 @@ public class NTJeiPlugin implements IModPlugin {
                 continue;
             }
             Set<DataComponentType<?>> types = variantComponents.computeIfAbsent(variant.getItem(), item -> new LinkedHashSet<>());
-            for (var entry : variant.getComponentsPatch().entrySet()) {
-                types.add(entry.getKey());
-            }
+            types.addAll(variant.getComponentsPatch().keySet());
         }
         for (Map.Entry<Item, Set<DataComponentType<?>>> entry : variantComponents.entrySet()) {
             registration.registerFromDataComponentTypes(entry.getKey(), entry.getValue().toArray(DataComponentType<?>[]::new));

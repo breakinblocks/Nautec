@@ -1,11 +1,12 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
 uniform sampler2D SceneSampler;
 layout(std140) uniform BlurInfo {
     vec4 Params; // strength, width/max dimension, height/max dimension, unused
 };
-in vec2 texCoord;
-out vec4 fragColor;
+layout(location = 0) in vec2 texCoord;
+layout(location = 0) out vec4 fragColor;
 
 void main() {
     vec2 direction = texCoord - vec2(0.5);

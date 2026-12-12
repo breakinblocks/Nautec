@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.content.blockentities.LuckyFishingZoneBlockEntity;
 import com.breakinblocks.nautec.content.entities.NautecFishingHook;
@@ -200,9 +201,9 @@ public final class NavalFishingFixTests {
             }
 
             ItemStack live = new ItemStack(Items.COD);
-            live.set(NTDataComponents.CATCH_ENTITY.get(), EntityType.COD);
+            live.set(NTDataComponents.CATCH_ENTITY.get(), EntityTypes.COD);
             AABB area = hook.getBoundingBox().inflate(8.0);
-            int codBefore = level.getEntities(EntityType.COD, area, e -> true).size();
+            int codBefore = level.getEntities(EntityTypes.COD, area, e -> true).size();
             int itemsBefore = level.getEntitiesOfClass(ItemEntity.class, area).size();
 
             NautecFishingHook.deliverCatch(level, owner, hook, List.of(live, new ItemStack(Items.SALMON)),
@@ -216,7 +217,7 @@ public final class NavalFishingFixTests {
                 }
             }
             helper.assertValueEqual(itemsBefore + 1, items.size(), "item drops from the bonus");
-            helper.assertValueEqual(codBefore + 1, level.getEntities(EntityType.COD, area, e -> true).size(),
+            helper.assertValueEqual(codBefore + 1, level.getEntities(EntityTypes.COD, area, e -> true).size(),
                     "live cod released by the bonus");
             hook.discard();
             helper.succeed();

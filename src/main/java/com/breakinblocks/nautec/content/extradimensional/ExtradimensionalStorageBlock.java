@@ -6,7 +6,6 @@ import com.breakinblocks.nautec.content.resonance.ResonanceNetwork;
 import com.breakinblocks.nautec.content.resonance.ResonanceNetworks;
 import com.breakinblocks.nautec.content.resonance.ResonanceSync;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -76,8 +75,4 @@ public class ExtradimensionalStorageBlock extends ContainerBlock {
         return InteractionResult.SUCCESS;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(ExtradimensionalStorageBlock::new);
-    }
 }

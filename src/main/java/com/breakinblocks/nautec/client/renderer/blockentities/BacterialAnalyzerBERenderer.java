@@ -40,8 +40,8 @@ public class BacterialAnalyzerBERenderer extends NTBERenderer<BacterialAnalyzerB
         poseStack.pushPose();
         {
             poseStack.translate(0.5, 1.14f, 0.5);
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.yRot));
-            poseStack.mulPose(Axis.XP.rotationDegrees(90));
+            poseStack.rotate(Axis.YP.rotationDegrees(state.yRot));
+            poseStack.rotate(Axis.XP.rotationDegrees(90));
             poseStack.scale(0.35f, 0.35f, 0.35f);
             state.item.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         }

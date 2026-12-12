@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:gateway_ring"
+        "recipes": "nautec:gateway_ring"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

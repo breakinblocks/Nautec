@@ -84,7 +84,7 @@ public final class NTCreativeTabs {
             ItemStack stack = new ItemStack(item);
 
             Holder<Bacteria> bacteria = lookup.lookupOrThrow(NTRegistries.BACTERIA_KEY).getOrThrow(elem);
-            BacteriaInstance bacteriaInstance = new BacteriaInstance(bacteria.getKey(), bacteria.value().maxInitialSize(), bacteria.value().stats().collapseMaxStats(), analyzed);
+            BacteriaInstance bacteriaInstance = new BacteriaInstance(elem, bacteria.value().maxInitialSize(), bacteria.value().stats().collapseMaxStats(), analyzed);
 
             stack.set(NTDataComponents.BACTERIA, new ComponentBacteriaStorage(bacteriaInstance));
             output.accept(stack);

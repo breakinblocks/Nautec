@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.capabilities.NTCapabilities;
 import com.breakinblocks.nautec.capabilities.power.IPowerStorage;
@@ -228,9 +229,9 @@ public final class SubmarineTests {
 
         r.add("submarine/passenger_capacity", 40, helper -> helper.runAfterDelay(1, () -> {
             SubmarineEntity submarine = spawnSubmarine(helper);
-            LivingEntity first = helper.spawn(EntityType.PIG, SUB_POS);
-            LivingEntity second = helper.spawn(EntityType.PIG, SUB_POS);
-            LivingEntity third = helper.spawn(EntityType.PIG, SUB_POS);
+            LivingEntity first = helper.spawn(EntityTypes.PIG, SUB_POS);
+            LivingEntity second = helper.spawn(EntityTypes.PIG, SUB_POS);
+            LivingEntity third = helper.spawn(EntityTypes.PIG, SUB_POS);
 
             helper.assertTrue(first.startRiding(submarine), "first rider was refused a seat");
             helper.assertTrue(second.startRiding(submarine), "second rider was refused a seat");
@@ -244,7 +245,7 @@ public final class SubmarineTests {
             SubmarineEntity submarine = spawnSubmarine(helper);
             helper.assertFalse(submarine.isDeployed(), "a freshly placed submarine should be stowed");
 
-            LivingEntity rider = helper.spawn(EntityType.PIG, SUB_POS);
+            LivingEntity rider = helper.spawn(EntityTypes.PIG, SUB_POS);
             rider.startRiding(submarine);
             helper.assertTrue(submarine.isDeployed(), "boarding should deploy the submarine");
 
@@ -317,7 +318,7 @@ public final class SubmarineTests {
         r.add("submarine/death_drops_damaged_item", 60, helper -> helper.runAfterDelay(1, () -> {
             SubmarineEntity submarine = spawnSubmarine(helper);
             submarine.setPowerStored(7_000);
-            LivingEntity rider = helper.spawn(EntityType.PIG, SUB_POS);
+            LivingEntity rider = helper.spawn(EntityTypes.PIG, SUB_POS);
             rider.startRiding(submarine);
 
             submarine.hurtServer(helper.getLevel(), helper.getLevel().damageSources().generic(), 1000F);
@@ -376,10 +377,10 @@ public final class SubmarineTests {
 
         r.add("submarine/aggro_moves_to_the_hull", 60, helper -> helper.runAfterDelay(1, () -> {
             SubmarineEntity submarine = spawnSubmarine(helper);
-            LivingEntity rider = helper.spawn(EntityType.PIG, SUB_POS);
+            LivingEntity rider = helper.spawn(EntityTypes.PIG, SUB_POS);
             rider.startRiding(submarine);
 
-            Drowned drowned = helper.spawn(EntityType.DROWNED, new BlockPos(1, 2, 1));
+            Drowned drowned = helper.spawn(EntityTypes.DROWNED, new BlockPos(1, 2, 1));
             drowned.setTarget(rider);
             helper.assertTrue(drowned.getTarget() == submarine, "a mob targeting the crew should retarget onto the hull");
 
@@ -390,8 +391,8 @@ public final class SubmarineTests {
 
         r.add("submarine/boarding_pulls_aggro", 60, helper -> helper.runAfterDelay(1, () -> {
             SubmarineEntity submarine = spawnSubmarine(helper);
-            LivingEntity rider = helper.spawn(EntityType.PIG, SUB_POS);
-            Drowned drowned = helper.spawn(EntityType.DROWNED, new BlockPos(1, 2, 1));
+            LivingEntity rider = helper.spawn(EntityTypes.PIG, SUB_POS);
+            Drowned drowned = helper.spawn(EntityTypes.DROWNED, new BlockPos(1, 2, 1));
             drowned.setTarget(rider);
 
             rider.startRiding(submarine);
@@ -526,7 +527,7 @@ public final class SubmarineTests {
             helper.assertValueEqual(NTConfig.submarinePowerCapacity - perHealth * 3,
                     submarine.getPowerStored(), "power spent soaking 3 damage");
 
-            submarine.invulnerableTime = 0;
+            submarine.damageCooldownTime = 0;
             submarine.setPowerStored(perHealth);
             submarine.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(attacker), 10F);
             helper.assertValueEqual(max - 2F, submarine.getHealth(), "overflow past the shield should reach the hull");
@@ -556,7 +557,7 @@ public final class SubmarineTests {
             submarine.setPowerStored(NTConfig.submarinePowerCapacity);
             submarine.setModule(0, new ItemStack(NTItems.STEALTH_MODULE.get()));
 
-            Drowned drowned = helper.spawn(EntityType.DROWNED, new BlockPos(1, 2, 1));
+            Drowned drowned = helper.spawn(EntityTypes.DROWNED, new BlockPos(1, 2, 1));
             drowned.setTarget(submarine);
             helper.assertTrue(drowned.getTarget() == submarine, "the mob should be hunting the hull to begin with");
 
@@ -637,7 +638,7 @@ public final class SubmarineTests {
 
             helper.runAfterDelay(20, () -> {
                 Vec3 crosshair = SubmarineEntity.sightOrigin(submarine.position(), submarine.getForward()).add(submarine.getForward().scale(6D));
-                Silverfish target = helper.spawnWithNoFreeWill(EntityType.SILVERFISH, new BlockPos(4, 5, 7));
+                Silverfish target = helper.spawnWithNoFreeWill(EntityTypes.SILVERFISH, new BlockPos(4, 5, 7));
                 target.setNoGravity(true);
                 target.snapTo(crosshair.x, crosshair.y - target.getBbHeight() / 2F, crosshair.z);
                 submarine.setLaserHeld(true);
@@ -707,7 +708,7 @@ public final class SubmarineTests {
 
             helper.runAfterDelay(NTConfig.submarineLaserChargeTicks - 1, () -> {
                 Vec3 muzzle = SubmarineModules.laserMuzzle(submarine.position(), submarine.getForward(), true);
-                Silverfish target = helper.spawnWithNoFreeWill(EntityType.SILVERFISH, new BlockPos(4, 3, 3));
+                Silverfish target = helper.spawnWithNoFreeWill(EntityTypes.SILVERFISH, new BlockPos(4, 3, 3));
                 target.setNoGravity(true);
                 target.snapTo(muzzle.x, muzzle.y - target.getBbHeight() / 2F, muzzle.z);
                 helper.runAfterDelay(3, () -> {
@@ -734,7 +735,7 @@ public final class SubmarineTests {
                 }
                 float dealt = golem[0].getMaxHealth() - golem[0].getHealth();
                 helper.assertTrue(Math.abs(dealt - expected) < 0.05F, "both beams should land every hit: dealt " + dealt + ", expected " + expected);
-                helper.assertValueEqual(0, golem[0].invulnerableTime, "the laser should leave no hit cooldown behind for other attackers");
+                helper.assertValueEqual(0, golem[0].damageCooldownTime, "the laser should leave no hit cooldown behind for other attackers");
                 helper.succeed();
             });
             helper.runAfterDelay(1, () -> {
@@ -745,7 +746,7 @@ public final class SubmarineTests {
             });
             helper.runAfterDelay(1 + settle, () -> {
                 Vec3 crosshair = SubmarineEntity.sightOrigin(hull[0].position(), hull[0].getForward()).add(hull[0].getForward().scale(6D));
-                IronGolem target = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(4, 5, 7));
+                IronGolem target = helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, new BlockPos(4, 5, 7));
                 target.setNoGravity(true);
                 target.snapTo(crosshair.x, crosshair.y - target.getBbHeight() / 2F, crosshair.z);
                 golem[0] = target;
@@ -772,8 +773,8 @@ public final class SubmarineTests {
         }));
 
         r.add("submarine/stun_stops_a_mob", 40, helper -> helper.runAfterDelay(1, () -> {
-            Drowned drowned = helper.spawn(EntityType.DROWNED, new BlockPos(1, 2, 1));
-            drowned.setTarget(helper.spawn(EntityType.PIG, SUB_POS));
+            Drowned drowned = helper.spawn(EntityTypes.DROWNED, new BlockPos(1, 2, 1));
+            drowned.setTarget(helper.spawn(EntityTypes.PIG, SUB_POS));
 
             drowned.addEffect(new MobEffectInstance(NTMobEffects.STUNNED, 60, 0, false, true));
             helper.assertValueEqual(0.0, drowned.getAttributeValue(Attributes.MOVEMENT_SPEED),
@@ -786,9 +787,9 @@ public final class SubmarineTests {
             submarine.setPowerStored(NTConfig.submarineSonarPowerCost);
             submarine.setModule(0, new ItemStack(NTItems.SONAR_MODULE.get()));
 
-            LivingEntity rider = helper.spawn(EntityType.PIG, SUB_POS);
+            LivingEntity rider = helper.spawn(EntityTypes.PIG, SUB_POS);
             rider.startRiding(submarine);
-            Drowned drowned = helper.spawn(EntityType.DROWNED, new BlockPos(1, 2, 1));
+            Drowned drowned = helper.spawn(EntityTypes.DROWNED, new BlockPos(1, 2, 1));
 
             submarine.getModules().activate(0, helper.makeMockPlayer(GameType.SURVIVAL));
 
@@ -805,9 +806,9 @@ public final class SubmarineTests {
                 SubmarineEntity sub = spawnSubmarine(helper);
                 sub.setPowerStored(NTConfig.submarineSonarPowerCost);
                 sub.setModule(0, NTItems.SONAR_MODULE.toStack());
-                Drowned edge = helper.spawn(EntityType.DROWNED, SUB_POS);
-                Drowned outside = helper.spawn(EntityType.DROWNED, SUB_POS);
-                Drowned corner = helper.spawn(EntityType.DROWNED, SUB_POS);
+                Drowned edge = helper.spawn(EntityTypes.DROWNED, SUB_POS);
+                Drowned outside = helper.spawn(EntityTypes.DROWNED, SUB_POS);
+                Drowned corner = helper.spawn(EntityTypes.DROWNED, SUB_POS);
                 edge.setPos(sub.position().add(3,0,0));
                 outside.setPos(sub.position().add(3.01,0,0));
                 corner.setPos(sub.position().add(2.5,0,2.5));
@@ -824,9 +825,9 @@ public final class SubmarineTests {
             submarine.setPowerStored(NTConfig.submarineShieldPowerCost);
             submarine.setModule(0, new ItemStack(NTItems.SHIELD_MODULE.get()));
 
-            LivingEntity rider = helper.spawn(EntityType.PIG, SUB_POS);
+            LivingEntity rider = helper.spawn(EntityTypes.PIG, SUB_POS);
             rider.startRiding(submarine);
-            Drowned drowned = helper.spawn(EntityType.DROWNED, SUB_POS.offset(2, 0, 0));
+            Drowned drowned = helper.spawn(EntityTypes.DROWNED, SUB_POS.offset(2, 0, 0));
             float before = drowned.getHealth();
 
             submarine.getModules().activate(0, helper.makeMockPlayer(GameType.SURVIVAL));
@@ -1023,7 +1024,7 @@ public final class SubmarineTests {
             SubmarineEntity submarine = helper.spawn(NTEntities.SUBMARINE.get(), new BlockPos(4, 30, 4));
             submarine.setModule(0, new ItemStack(NTItems.FLIGHT_MODULE.get()));
             submarine.setPowerStored(10_000);
-            LivingEntity rider = helper.spawn(EntityType.PIG, new BlockPos(4, 30, 4));
+            LivingEntity rider = helper.spawn(EntityTypes.PIG, new BlockPos(4, 30, 4));
             rider.startRiding(submarine);
             helper.runAfterDelay(20, () -> {
                 int perTick = NTConfig.submarineIdlePowerUsage + NTConfig.submarineOxygenPowerUsage + NTConfig.submarineFlightPowerUsage;
@@ -1038,7 +1039,7 @@ public final class SubmarineTests {
         r.add("submarine/oxygen_and_drain", 60, helper -> {
             SubmarineEntity submarine = spawnSubmarine(helper);
             submarine.setPowerStored(5_000);
-            LivingEntity rider = helper.spawn(EntityType.PIG, SUB_POS);
+            LivingEntity rider = helper.spawn(EntityTypes.PIG, SUB_POS);
             rider.startRiding(submarine);
             rider.setAirSupply(1);
 

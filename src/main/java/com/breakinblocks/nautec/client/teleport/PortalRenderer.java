@@ -41,7 +41,7 @@ public final class PortalRenderer {
 
         poseStack.pushPose();
         poseStack.translate(at.x - cameraPos.x, at.y - cameraPos.y, at.z - cameraPos.z);
-        poseStack.mulPose(new Quaternionf().rotationTo(0F, 0F, 1F, (float) facing.x, (float) facing.y, (float) facing.z));
+        poseStack.rotate(new Quaternionf().rotationTo(0F, 0F, 1F, (float) facing.x, (float) facing.y, (float) facing.z));
 
         for (int layer = 0; layer < RADII.length; layer++) {
             float radius = RADII[layer] * progress;
@@ -49,7 +49,7 @@ public final class PortalRenderer {
             float rotation = layer % 2 == 0 ? spin : -spin * 1.4F;
 
             poseStack.pushPose();
-            poseStack.mulPose(Axis.ZP.rotationDegrees(rotation));
+            poseStack.rotate(Axis.ZP.rotationDegrees(rotation));
             collector.submitCustomGeometry(poseStack, NTRenderTypes.portalSwirl(SPIRAL),
                     (pose, buffer) -> quad(pose, buffer, radius, color));
             poseStack.popPose();

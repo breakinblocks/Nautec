@@ -568,7 +568,7 @@ public abstract class LaserBlockEntity extends ContainerBlockEntity {
     private @NotNull AABB createLaserBeamAABB(Direction direction, int distance) {
         BlockPos pos = worldPosition.relative(direction, distance);
 
-        Vec3 start = worldPosition.relative(direction).getCenter();
+        Vec3 start = Vec3.atCenterOf(worldPosition.relative(direction));
         double v = 0.3;
         if (direction == Direction.UP || direction == Direction.DOWN) {
             start = start.subtract(v, 0, v);
@@ -578,9 +578,9 @@ public abstract class LaserBlockEntity extends ContainerBlockEntity {
             start = start.subtract(0, v, v);
         }
 
-        Vec3 end = pos.getCenter().add(0.1, 0, 0.1);
+        Vec3 end = Vec3.atCenterOf(pos).add(0.1, 0, 0.1);
         if (direction == Direction.UP || direction == Direction.DOWN) {
-            Vec3 endPos = pos.below().getCenter();
+            Vec3 endPos = Vec3.atCenterOf(pos.below());
             end = endPos.add(v, 0, v);
         } else if (direction == Direction.NORTH || direction == Direction.SOUTH) {
             end = end.add(v, v, 0);
@@ -600,8 +600,8 @@ public abstract class LaserBlockEntity extends ContainerBlockEntity {
         if (maxLaserDistance <= 0) {
             return new BeamScan(direction, BeamScan.Status.NO_TARGET, 0);
         }
-        Vec3 from = worldPosition.relative(direction).getCenter();
-        Vec3 to = worldPosition.relative(direction, maxLaserDistance).getCenter();
+        Vec3 from = Vec3.atCenterOf(worldPosition.relative(direction));
+        Vec3 to = Vec3.atCenterOf(worldPosition.relative(direction, maxLaserDistance));
         BlockPos.MutableBlockPos pos = worldPosition.mutable();
         int wrongSideDistance = 0;
         for (int i = 1; i <= maxLaserDistance; i++) {

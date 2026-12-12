@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.blockentities.multiblock.controller;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.nautec.utils.BeamOverclock;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.Nautec;
@@ -314,7 +315,7 @@ public class AugmentationStationBlockEntity extends ContainerBlockEntity impleme
                 AugmentHelper.removeAugment(patient, removedSlot);
                 for (ItemStack part : returned) {
                     if (!patient.getInventory().add(part) && !part.isEmpty()) {
-                        patient.drop(part, false);
+                        patient.drop(part, false, Prediction.SERVER_ONLY);
                     }
                 }
                 this.installedTicks = INSTALLED_TICKS;

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "nautec:brown_polymer",
     "C": "#c:ingots/copper"

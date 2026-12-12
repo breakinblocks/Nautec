@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.breakinblocks.nautec.content.fishing.FishingMinigame;
 import com.breakinblocks.nautec.content.fishing.MinigameKind;
 import com.breakinblocks.nautec.network.FishingMinigameResultPayload;
@@ -67,8 +68,8 @@ public class FishingMinigameScreen extends Screen {
 
     public static void open(int kindId, long nonce, long seed) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.screen == null) {
-            minecraft.setScreen(new FishingMinigameScreen(MinigameKind.byId(kindId), nonce, seed));
+        if (minecraft.gui.screen() == null) {
+            minecraft.gui.setScreen(new FishingMinigameScreen(MinigameKind.byId(kindId), nonce, seed));
         }
     }
 
@@ -79,7 +80,7 @@ public class FishingMinigameScreen extends Screen {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        this.minecraft.gui.extractDeferredSubtitles();
+        this.minecraft.gui.hud.extractDeferredSubtitles();
     }
 
     @Override
@@ -143,11 +144,11 @@ public class FishingMinigameScreen extends Screen {
     }
 
     private static boolean isActionKey(KeyEvent event) {
-        return event.key() == 32 || event.key() == 257;
+        return event.key() == InputConstants.KEY_SPACE || event.key() == InputConstants.KEY_RETURN;
     }
 
     private static boolean isStrikeButton(MouseButtonEvent event) {
-        return event.button() == 0;
+        return event.button() == InputConstants.MOUSE_BUTTON_LEFT;
     }
 
     private void press() {

@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.showcase;
 
+import net.minecraft.world.level.block.entity.SignTextSlot;
 import com.breakinblocks.nautec.api.gateways.GatewayIndex;
 import com.breakinblocks.nautec.content.blockentities.GatewayBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.LaserJunctionBlockEntity;
@@ -153,11 +154,11 @@ public final class ShowcaseParts {
         int rotation = RotationSegment.convertToSegment(frame.forward().toYRot() + 180.0F);
         place(level, pos, Blocks.WARPED_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rotation));
         if (level.getBlockEntity(pos) instanceof SignBlockEntity sign) {
-            SignText text = new SignText();
+            SignText.Mutable text = SignText.EMPTY.asMutable();
             for (int i = 0; i < Math.min(lines.length, 4); i++) {
-                text = text.setMessage(i, lines[i]);
+                text.setLine(i, lines[i]);
             }
-            sign.setText(text, true);
+            sign.setText(text.asImmutable(), SignTextSlot.FRONT);
             sign.setWaxed(true);
         }
     }

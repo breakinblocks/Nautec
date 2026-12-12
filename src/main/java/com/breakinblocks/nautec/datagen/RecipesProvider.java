@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.datagen;
 
+import net.minecraft.world.item.DyeColor;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.api.gateways.PackedGateway;
 import com.breakinblocks.nautec.content.recipes.utils.IngredientWithCount;
@@ -25,13 +26,13 @@ import com.breakinblocks.nautec.registries.NTFluids;
 import com.breakinblocks.nautec.registries.NTItems;
 import com.breakinblocks.nautec.tags.NTTags;
 import com.breakinblocks.nautec.utils.ranges.IntRange;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
@@ -49,11 +50,10 @@ import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.fluids.FluidStackTemplate;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.concurrent.CompletableFuture;
 
 public class RecipesProvider extends RecipeProvider {
-    public RecipesProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public RecipesProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+        super(recipeOutput, advancementOutput);
     }
 
     @Override
@@ -124,8 +124,8 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("G G")
                 .pattern("G G")
                 .pattern(" G ")
-                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
-                .unlockedBy("has_item", has(Tags.Items.GLASS_BLOCKS_COLORLESS))
+                .define('G', Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
+                .unlockedBy("has_item", has(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item()))
                 .save(pRecipeOutput, key("glass_vial"));
 
         shaped(RecipeCategory.MISC, NTItems.CLAW_ROBOT_ARM.asItem(), 1)
@@ -280,7 +280,7 @@ public class RecipesProvider extends RecipeProvider {
                 .define('A', NTItems.AQUARINE_STEEL_INGOT)
                 .define('E', NTItems.EYE_OF_THE_SEA)
                 .define('P', NTItems.PRISMARINE_CRYSTAL_SHARD)
-                .define('C', Tags.Items.CHESTS)
+                .define('C', Tags.BlockItems.CHESTS.item())
                 .define('S', NTItems.RESONANT_SHARD)
                 .unlockedBy("has_item", has(NTItems.RESONANT_SHARD))
                 .save(pRecipeOutput, key("resonant_vault"));
@@ -290,7 +290,7 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("ASA")
                 .define('A', NTItems.AQUARINE_STEEL_INGOT)
                 .define('E', NTItems.EYE_OF_THE_SEA)
-                .define('G', Tags.Items.GLASS_BLOCKS)
+                .define('G', Tags.BlockItems.GLASS_BLOCKS.item())
                 .define('B', Tags.Items.BUCKETS_EMPTY)
                 .define('S', NTItems.RESONANT_SHARD)
                 .unlockedBy("has_item", has(NTItems.RESONANT_SHARD))
@@ -579,7 +579,8 @@ public class RecipesProvider extends RecipeProvider {
                 .duration(100)
                 .save(pRecipeOutput, key("aquarine_steel_ingot"));
 
-        nineBlockStorageRecipes(RecipeCategory.MISC, NTItems.AQUARINE_STEEL_INGOT.get(), RecipeCategory.BUILDING_BLOCKS, NTBlocks.AQUARINE_STEEL_BLOCK.get());
+        nineBlockStorageRecipes(RecipeCategory.MISC, NTItems.AQUARINE_STEEL_INGOT.get(), RecipeCategory.BUILDING_BLOCKS, NTBlocks.AQUARINE_STEEL_BLOCK.get(),
+                Nautec.MODID + ":aquarine_steel_block", null, Nautec.MODID + ":aquarine_steel_ingot_from_block", null);
 
         nineBlockStorageRecipes(RecipeCategory.MISC, NTItems.ATLANTIC_GOLD_NUGGET, RecipeCategory.MISC, NTItems.ATLANTIC_GOLD_INGOT,
                 Nautec.MODID + ":atlantic_gold_ingot_from_nuggets", null, Nautec.MODID + ":atlantic_gold_nuggets_from_ingot", null);
@@ -739,7 +740,7 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("GBG")
                 .pattern("RPR")
                 .define('C', NTItems.CAST_IRON_INGOT)
-                .define('G', Tags.Items.GLASS_BLOCKS)
+                .define('G', Tags.BlockItems.GLASS_BLOCKS.item())
                 .define('B', Items.BUCKET)
                 .define('R', Tags.Items.DUSTS_REDSTONE)
                 .define('P', Items.PISTON)
@@ -766,7 +767,7 @@ public class RecipesProvider extends RecipeProvider {
                 .define('E', Items.ENDER_PEARL)
                 .define('D', Tags.Items.GEMS_DIAMOND)
                 .define('F', NTItems.FLAWLESS_PRISMARINE_CRYSTAL)
-                .define('O', Tags.Items.OBSIDIANS)
+                .define('O', Tags.BlockItems.OBSIDIANS.item())
                 .define('G', NTItems.ATLANTIC_GOLD_INGOT)
                 .unlockedBy("has_item", has(NTItems.FLAWLESS_PRISMARINE_CRYSTAL))
                 .save(pRecipeOutput, key("abyssal_enchanter"));
@@ -850,7 +851,7 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("CAC")
                 .pattern("PLP")
                 .define('P', NTBlocks.POLISHED_PRISMARINE)
-                .define('G', Tags.Items.GLASS_BLOCKS)
+                .define('G', Tags.BlockItems.GLASS_BLOCKS.item())
                 .define('C', Tags.Items.GEMS_PRISMARINE)
                 .define('A', NTItems.AQUATIC_CHIP)
                 .define('L', NTItems.LASER_CHANNELING_COIL)
@@ -885,10 +886,10 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("BVB")
                 .pattern("CKC")
                 .define('C', NTItems.CAST_IRON_INGOT)
-                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('G', Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
                 .define('B', NTItems.AIR_BOTTLE)
                 .define('V', NTItems.VALVE)
-                .define('K', Tags.Items.STORAGE_BLOCKS_DRIED_KELP)
+                .define('K', Tags.BlockItems.STORAGE_BLOCKS_DRIED_KELP.item())
                 .unlockedBy("has_item", has(NTItems.AIR_BOTTLE))
                 .save(pRecipeOutput, key("oxygen_diffuser"));
 
@@ -908,7 +909,7 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("SS")
                 .define('S', NTItems.AQUARINE_STEEL_INGOT)
                 .define('V', NTItems.VALVE)
-                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('G', Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
                 .unlockedBy("has_item", has(NTItems.AQUARINE_STEEL_INGOT))
                 .save(pRecipeOutput, key("pressure_hatch"));
 
@@ -917,8 +918,8 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("GKG")
                 .pattern("PCP")
                 .define('P', Items.PRISMARINE_SHARD)
-                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
-                .define('K', Tags.Items.STORAGE_BLOCKS_DRIED_KELP)
+                .define('G', Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
+                .define('K', Tags.BlockItems.STORAGE_BLOCKS_DRIED_KELP.item())
                 .define('C', Tags.Items.INGOTS_COPPER)
                 .unlockedBy("has_item", has(Items.PRISMARINE_SHARD))
                 .save(pRecipeOutput, key("bubble_anchor"));
@@ -1141,7 +1142,7 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("ATA")
                 .define('A', NTItems.ATLANTIC_GOLD_INGOT.get())
                 .define('C', NTItems.ELDRITCH_HEART.get())
-                .define('G', Tags.Items.GLASS_BLOCKS_TINTED)
+                .define('G', Tags.BlockItems.GLASS_BLOCKS_TINTED.item())
                 .define('B', NTItems.PRISMATIC_BATTERY.get())
                 .define('T', NTItems.BUOYANCY_TANK.get())
                 .unlockedBy("has_item", has(NTItems.ELDRITCH_HEART))
@@ -1274,8 +1275,8 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("CPC")
                 .pattern("AVA")
                 .define('A', NTItems.AQUARINE_STEEL_INGOT.get())
-                .define('B', Tags.Items.BARRELS_WOODEN)
-                .define('C', Tags.Items.CHESTS_WOODEN)
+                .define('B', Tags.BlockItems.BARRELS_WOODEN.item())
+                .define('C', Tags.BlockItems.CHESTS_WOODEN.item())
                 .define('P', NTItems.DEEP_STEEL_PLATING.get())
                 .define('V', NTItems.VALVE.get())
                 .unlockedBy("has_item", has(NTItems.SUBMARINE))
@@ -1285,7 +1286,7 @@ public class RecipesProvider extends RecipeProvider {
     private void miscItemsRecipes(@NotNull RecipeOutput pRecipeOutput) {
         shapeless(RecipeCategory.MISC, NTItems.BROWN_POLYMER.get(), 2)
                 .requires(Items.DRIED_KELP)
-                .requires(Items.BROWN_DYE)
+                .requires(Items.DYE.pick(DyeColor.BROWN))
                 .unlockedBy("has_item", has(Items.DRIED_KELP))
                 .save(pRecipeOutput, key("brown_polymer"));
 
@@ -1307,15 +1308,15 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("AGA")
                 .pattern(" A ")
                 .define('A', NTItems.AQUARINE_STEEL_INGOT)
-                .define('G', Tags.Items.GLASS_PANES_COLORLESS)
+                .define('G', Tags.BlockItems.GLASS_PANES_COLORLESS.item())
                 .unlockedBy("has_item", has(NTItems.AQUARINE_STEEL_INGOT))
                 .save(pRecipeOutput, key("prismarine_lens"));
 
         shaped(RecipeCategory.MISC, NTItems.PETRI_DISH.get())
                 .pattern("G G")
                 .pattern("GGG")
-                .define('G', Tags.Items.GLASS_PANES_COLORLESS)
-                .unlockedBy("has_item", has(Tags.Items.GLASS_PANES_COLORLESS))
+                .define('G', Tags.BlockItems.GLASS_PANES_COLORLESS.item())
+                .unlockedBy("has_item", has(Tags.BlockItems.GLASS_PANES_COLORLESS.item()))
                 .save(pRecipeOutput, key("petri_dish"));
     }
 
@@ -1405,7 +1406,7 @@ public class RecipesProvider extends RecipeProvider {
                 .unlockedBy("has_item", has(NTItems.BROWN_POLYMER))
                 .save(pRecipeOutput, key("book_from_brown_polymer"));
 
-        shaped(RecipeCategory.MISC, Blocks.BROWN_BANNER, 2)
+        shaped(RecipeCategory.MISC, Blocks.BANNER.pick(DyeColor.BROWN), 2)
                 .pattern("BBB")
                 .pattern("BBB")
                 .pattern(" S ")
@@ -1423,7 +1424,7 @@ public class RecipesProvider extends RecipeProvider {
                 .unlockedBy("has_item", has(NTItems.BROWN_POLYMER.get()))
                 .save(pRecipeOutput, key("item_frame_from_brown_polymer"));
 
-        shaped(RecipeCategory.MISC, Blocks.BROWN_BED)
+        shaped(RecipeCategory.MISC, Blocks.BED.pick(DyeColor.BROWN))
                 .pattern("BBB")
                 .pattern("PPP")
                 .define('B', NTItems.BROWN_POLYMER.get())
@@ -1475,7 +1476,7 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("CCC")
                 .pattern("CGC")
                 .define('C', Tags.Items.INGOTS_COPPER)
-                .define('G', Tags.Items.GLASS_PANES_COLORLESS)
+                .define('G', Tags.BlockItems.GLASS_PANES_COLORLESS.item())
                 .unlockedBy("has_item", has(Tags.Items.INGOTS_COPPER))
                 .save(pRecipeOutput, key("diving_helmet"));
 
@@ -1727,7 +1728,7 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("ADA")
                 .define('A', NTItems.AQUARINE_STEEL_INGOT)
                 .define('D', NTItems.PETRI_DISH)
-                .define('C', Tags.Items.CHESTS_WOODEN)
+                .define('C', Tags.BlockItems.CHESTS_WOODEN.item())
                 .unlockedBy("has_item", has(NTItems.PETRI_DISH))
                 .save(pRecipeOutput, key("aquarine_dish_storage"));
 
@@ -1776,8 +1777,8 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("G G")
                 .pattern("GOG")
                 .define('D', NTItems.DEEP_STEEL_PLATING)
-                .define('G', Tags.Items.GLASS_PANES)
-                .define('O', Tags.Items.OBSIDIANS)
+                .define('G', Tags.BlockItems.GLASS_PANES.item())
+                .define('O', Tags.BlockItems.OBSIDIANS.item())
                 .unlockedBy("has_item", has(NTItems.DEEP_STEEL_PLATING))
                 .save(pRecipeOutput, key("biome_tank"));
 
@@ -1789,7 +1790,7 @@ public class RecipesProvider extends RecipeProvider {
                 .define('C', NTItems.AQUATIC_CHIP)
                 .define('L', NTItems.PRISMARINE_LENS)
                 .define('A', NTItems.AQUARINE_STEEL_INGOT)
-                .define('R', Tags.Items.STORAGE_BLOCKS_REDSTONE)
+                .define('R', Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item())
                 .unlockedBy("has_item", has(NTItems.AQUATIC_CHIP))
                 .save(pRecipeOutput, key("prismatic_emitter"));
 
@@ -1808,7 +1809,7 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern(" A ")
                 .pattern("CFC")
                 .pattern("GLG")
-                .define('A', Items.LIGHTNING_ROD)
+                .define('A', Items.LIGHTNING_ROD.weathering().unaffected())
                 .define('C', NTItems.AQUATIC_CHIP)
                 .define('F', NTItems.FLAWLESS_PRISMARINE_CRYSTAL)
                 .define('G', NTItems.ATLANTIC_GOLD_INGOT)
@@ -1895,7 +1896,7 @@ public class RecipesProvider extends RecipeProvider {
                 .pattern("GAG")
                 .pattern("GSG")
                 .pattern("GAG")
-                .define('G', Tags.Items.GLASS_BLOCKS)
+                .define('G', Tags.BlockItems.GLASS_BLOCKS.item())
                 .define('A', NTItems.AQUARINE_STEEL_INGOT)
                 .define('S', NTItems.PRISMARINE_CRYSTAL_SHARD)
                 .unlockedBy("has_item", has(NTItems.PRISMARINE_CRYSTAL_SHARD))
@@ -2009,7 +2010,7 @@ public class RecipesProvider extends RecipeProvider {
                 .save(pRecipeOutput, key("aquatic_chip_mixing"));
 
         PressureForgingRecipeBuilder.newRecipe(new ItemStackTemplate(NTItems.ATLANTIC_GOLD_INGOT.get(), 2))
-                .ingredient(tag(Tags.Items.STORAGE_BLOCKS_GOLD))
+                .ingredient(tag(Tags.BlockItems.STORAGE_BLOCKS_GOLD.item()))
                 .minDepth(-20)
                 .purity(2.0f)
                 .duration(300)
@@ -2381,14 +2382,14 @@ public class RecipesProvider extends RecipeProvider {
 
         incubation(output, new IncubationRecipeBuilder(NTBacterias.SILICOPHILES, Ingredient.of(Items.SAND), IntRange.of(8, 25), 0.05f));
         incubation(output, new IncubationRecipeBuilder(NTBacterias.LITHOPHILES, Ingredient.of(Items.STONE), IntRange.of(8, 25), 0.05f));
-        incubation(output, new IncubationRecipeBuilder(NTBacterias.METALLOPHILES, tag(Tags.Items.ORES_COPPER), IntRange.of(8, 25), 0.1f));
-        incubation(output, new IncubationRecipeBuilder(NTBacterias.FERROPHILES, tag(Tags.Items.ORES_IRON), IntRange.of(8, 25), 0.1f));
-        incubation(output, new IncubationRecipeBuilder(NTBacterias.AURROPHILES, tag(Tags.Items.ORES_GOLD), IntRange.of(8, 25), 0.1f));
-        incubation(output, new IncubationRecipeBuilder(NTBacterias.ACIDOPHILES, tag(Tags.Items.ORES_REDSTONE), IntRange.of(8, 25), 0.1f));
-        incubation(output, new IncubationRecipeBuilder(NTBacterias.ADAMANTOPHILES, tag(Tags.Items.ORES_DIAMOND), IntRange.of(8, 25), 0.1f));
-        incubation(output, new IncubationRecipeBuilder(NTBacterias.SMARAGDOPHILES, tag(Tags.Items.ORES_EMERALD), IntRange.of(8, 25), 0.1f));
-        incubation(output, new IncubationRecipeBuilder(NTBacterias.AZURITOPHILES, tag(Tags.Items.ORES_LAPIS), IntRange.of(8, 25), 0.1f));
-        incubation(output, new IncubationRecipeBuilder(NTBacterias.CARBOPHAGES, tag(Tags.Items.ORES_COAL), IntRange.of(8, 25), 0.1f));
+        incubation(output, new IncubationRecipeBuilder(NTBacterias.METALLOPHILES, tag(Tags.BlockItems.ORES_COPPER.item()), IntRange.of(8, 25), 0.1f));
+        incubation(output, new IncubationRecipeBuilder(NTBacterias.FERROPHILES, tag(Tags.BlockItems.ORES_IRON.item()), IntRange.of(8, 25), 0.1f));
+        incubation(output, new IncubationRecipeBuilder(NTBacterias.AURROPHILES, tag(Tags.BlockItems.ORES_GOLD.item()), IntRange.of(8, 25), 0.1f));
+        incubation(output, new IncubationRecipeBuilder(NTBacterias.ACIDOPHILES, tag(Tags.BlockItems.ORES_REDSTONE.item()), IntRange.of(8, 25), 0.1f));
+        incubation(output, new IncubationRecipeBuilder(NTBacterias.ADAMANTOPHILES, tag(Tags.BlockItems.ORES_DIAMOND.item()), IntRange.of(8, 25), 0.1f));
+        incubation(output, new IncubationRecipeBuilder(NTBacterias.SMARAGDOPHILES, tag(Tags.BlockItems.ORES_EMERALD.item()), IntRange.of(8, 25), 0.1f));
+        incubation(output, new IncubationRecipeBuilder(NTBacterias.AZURITOPHILES, tag(Tags.BlockItems.ORES_LAPIS.item()), IntRange.of(8, 25), 0.1f));
+        incubation(output, new IncubationRecipeBuilder(NTBacterias.CARBOPHAGES, tag(Tags.BlockItems.ORES_COAL.item()), IntRange.of(8, 25), 0.1f));
         incubation(output, new IncubationRecipeBuilder(NTBacterias.CALCIOPHILES, Ingredient.of(Items.BONE_BLOCK), IntRange.of(8, 25), 0.1f));
 
         incubation(output, new IncubationRecipeBuilder(NTBacterias.PHOTOTROPHS, Ingredient.of(Items.SUGAR_CANE), IntRange.of(10, 30), 0.07f));
@@ -2473,7 +2474,7 @@ public class RecipesProvider extends RecipeProvider {
 
     private void skyblockRecipes(@NotNull RecipeOutput pRecipeOutput) {
         MixingRecipeBuilder.newRecipe(new ItemStackTemplate(NTBlocks.PRISMARINE_SAND.asItem(), 2))
-                .ingredients(iwcFromTag(Tags.Items.SANDS_COLORLESS, 4),
+                .ingredients(iwcFromTag(Tags.BlockItems.SANDS_COLORLESS.item(), 4),
                         iwcFromItemLike(NTItems.PRISMARINE_CRYSTAL_SHARD.get(), 1))
                 .duration(200)
                 .fluidIngredient(new FluidStackTemplate(NTFluids.SALT_WATER.getStillFluid(), 1000))
@@ -2531,19 +2532,4 @@ public class RecipesProvider extends RecipeProvider {
         return ResourceKey.create(Registries.RECIPE, Nautec.rl(path));
     }
 
-    public static class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-            super(output, registries);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-            return new RecipesProvider(registries, output);
-        }
-
-        @Override
-        public String getName() {
-            return "Nautec Recipes";
-        }
-    }
 }

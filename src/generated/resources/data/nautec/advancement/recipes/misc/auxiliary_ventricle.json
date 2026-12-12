@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:auxiliary_ventricle"
+        "recipes": "nautec:auxiliary_ventricle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -34,7 +34,7 @@ final class StarcatcherCatches {
             return null;
         }
         ServerLevel level = params.getLevel();
-        ItemStack rod = params.contextMap().getOptional(LootContextParams.TOOL) instanceof ItemStack stack ? stack : ItemStack.EMPTY;
+        ItemStack rod = params.contextMap().get(LootContextParams.TOOL) instanceof ItemStack stack ? stack : ItemStack.EMPTY;
 
         FishProperties fp = pick(hook, level, rod, hook.getRandom());
         if (fp == null) {

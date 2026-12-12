@@ -57,7 +57,7 @@ public class BiomeTankBERenderer implements BlockEntityRenderer<BiomeTankBlockEn
         }
         poseStack.pushPose();
         poseStack.translate(0.5F, 0.3F, 0.5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.spin));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.spin));
         poseStack.scale(state.scale, state.scale, state.scale);
         state.item.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();

@@ -72,7 +72,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.transfer.fluid.ItemAccessFluidHandler;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -104,8 +104,8 @@ public final class Nautec {
             event.register(NTRegistries.BACTERIA_STATS_SERIALIZER);
         });
 
-        modEventBus.addListener(DataPackRegistryEvent.NewRegistry.class, event -> {
-            event.dataPackRegistry(NTRegistries.BACTERIA_KEY, Bacteria.CODEC, Bacteria.CODEC);
+        modEventBus.addListener(NewDatapackRegistryEvent.class, event -> {
+            event.worldRegistry(NTRegistries.BACTERIA_KEY, Bacteria.CODEC, Bacteria.CODEC);
         });
 
         modEventBus.addListener(AddPackFindersEvent.class, GeneratedPackFinder::onAddPackFinders);
@@ -153,8 +153,8 @@ public final class Nautec {
         StarcatcherCompat.init();
         AE2Compat.init(modEventBus);
         RefinedStorageCompat.init();
-        modContainer.registerConfig(ModConfig.Type.COMMON, NTConfig.WORLDGEN_SPEC, "nautec-worldgen.toml");
-        modContainer.registerConfig(ModConfig.Type.SERVER, NTConfig.SPEC, "nautec-common.toml");
+        modContainer.registerConfig(ModConfig.Type.LOCAL, NTConfig.WORLDGEN_SPEC, "nautec-worldgen.toml");
+        modContainer.registerConfig(ModConfig.Type.SYNCED, NTConfig.SPEC, "nautec-common.toml");
     }
 
     private static void preserveWorldgenConfig() {

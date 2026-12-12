@@ -1,5 +1,7 @@
 package com.breakinblocks.nautec.content.items;
 
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
+import net.minecraft.world.level.biome.BiomeResolver;
 import com.breakinblocks.nautec.Nautec;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
@@ -78,10 +80,10 @@ public final class SeaEyeSearch {
         return Request.capture(level, origin, target, radius, biomeRadius).run();
     }
 
-    public static @Nullable BlockPos findBiome(BiomeSource source, Climate.Sampler sampler, LevelReader height, BlockPos origin,
+    public static @Nullable BlockPos findBiome(BiomeSource source, RandomState randomState, LevelReader height, BlockPos origin,
                                                ResourceKey<Biome> biome, int radius) {
         Pair<BlockPos, Holder<Biome>> found = source.findClosestBiome3d(origin, radius, BIOME_STEP_HORIZONTAL, BIOME_STEP_VERTICAL,
-                holder -> holder.is(biome), sampler, height);
+                holder -> holder.is(biome), randomState, height);
         return found == null ? null : found.getFirst();
     }
 
@@ -89,8 +91,8 @@ public final class SeaEyeSearch {
                            Map<RandomSpreadStructurePlacement, List<Holder<Structure>>> placements,
                            @Nullable ResourceKey<Biome> biome, int biomeRadius,
                            ChunkGeneratorStructureState generatorState, RegistryAccess registryAccess, ChunkGenerator generator,
-                           BiomeSource biomeSource, RandomState randomState, StructureTemplateManager templates,
-                           LevelReader height) {
+                           BiomeSource biomeSource, RandomState randomState, Climate.Sampler climateSampler,
+                           BiomeResolver biomeResolver, StructureTemplateManager templates, LevelReader height) {
         static Request capture(ServerLevel level, BlockPos origin, SeaEyeTarget target, int radius, int biomeRadius) {
             ChunkGeneratorStructureState generatorState = level.getChunkSource().getGeneratorState();
             Map<RandomSpreadStructurePlacement, List<Holder<Structure>>> placements = new LinkedHashMap<>();
@@ -106,10 +108,12 @@ public final class SeaEyeSearch {
                 }
             }
             ChunkGenerator generator = level.getChunkSource().getGenerator();
+            RandomState randomState = level.getChunkSource().randomState();
+            Climate.Sampler climateSampler = randomState.createClimateSampler(SamplerContext.builder().enableCaches().build());
             return new Request(level.getServer(), origin.immutable(), radius, generatorState.getLevelSeed(), placements,
                     target.biome(), biomeRadius, generatorState,
-                    level.registryAccess(), generator, generator.getBiomeSource(), level.getChunkSource().randomState(),
-                    level.getStructureManager(), level);
+                    level.registryAccess(), generator, generator.getBiomeSource(), randomState, climateSampler,
+                    generator.getBiomeSource().createResolver(climateSampler), level.getStructureTemplateManager(), level);
         }
 
         @Nullable BlockPos run() {
@@ -129,7 +133,7 @@ public final class SeaEyeSearch {
 
         private @Nullable BlockPos searchBiome() {
             long started = System.nanoTime();
-            BlockPos found = findBiome(biomeSource, randomState.sampler(), height, origin, biome, biomeRadius);
+            BlockPos found = findBiome(biomeSource, randomState, height, origin, biome, biomeRadius);
             Nautec.LOGGER.debug("Eye of the Sea biome search from {} for {} found {} in {} ms", origin, biome.identifier(),
                     found, (System.nanoTime() - started) / 1_000_000L);
             return found;
@@ -192,14 +196,14 @@ public final class SeaEyeSearch {
 
         private boolean biomeAllows(Structure structure, ChunkPos chunk) {
             int y = QuartPos.fromBlock(generator.getSeaLevel());
-            return structure.biomes().contains(biomeSource.getNoiseBiome(QuartPos.fromBlock(chunk.getMiddleBlockX()), y,
-                            QuartPos.fromBlock(chunk.getMiddleBlockZ()), randomState.sampler()))
-                    || structure.biomes().contains(biomeSource.getNoiseBiome(QuartPos.fromBlock(chunk.getMinBlockX()), y,
-                            QuartPos.fromBlock(chunk.getMinBlockZ()), randomState.sampler()));
+            return structure.biomes().contains(biomeResolver.getNoiseBiome(QuartPos.fromBlock(chunk.getMiddleBlockX()), y,
+                            QuartPos.fromBlock(chunk.getMiddleBlockZ())))
+                    || structure.biomes().contains(biomeResolver.getNoiseBiome(QuartPos.fromBlock(chunk.getMinBlockX()), y,
+                            QuartPos.fromBlock(chunk.getMinBlockZ())));
         }
 
         private boolean canGenerate(Structure structure, ChunkPos chunk) {
-            return structure.findValidGenerationPoint(new Structure.GenerationContext(registryAccess, generator, biomeSource, randomState,
+            return structure.findValidGenerationPoint(new Structure.GenerationContext(registryAccess, generator, biomeSource, climateSampler, randomState,
                     templates, seed, chunk, height, structure.biomes()::contains)).isPresent();
         }
     }

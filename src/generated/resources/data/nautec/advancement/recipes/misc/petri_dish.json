@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:petri_dish"
+        "recipes": "nautec:petri_dish"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

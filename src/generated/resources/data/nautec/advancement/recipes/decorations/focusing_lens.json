@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:focusing_lens"
+        "recipes": "nautec:focusing_lens"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:maelstrom_upgrade"
+        "recipes": "nautec:maelstrom_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

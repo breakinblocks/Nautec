@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:advanced_aquatic_catalyst"
+        "recipes": "nautec:advanced_aquatic_catalyst"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

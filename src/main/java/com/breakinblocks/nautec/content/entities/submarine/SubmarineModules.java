@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.entities.submarine;
 
+import net.minecraft.world.damagesource.DamageSource;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.content.entities.SubmarineEntity;
 import com.breakinblocks.nautec.content.items.submarine.SubmarineModuleType;
@@ -360,11 +361,12 @@ public class SubmarineModules {
 
         for (LivingEntity target : targets) {
             target.addEffect(new MobEffectInstance(NTMobEffects.STUNNED, NTConfig.submarineShieldStunTicks, 0, false, true));
+            DamageSource source = this.submarine.damageSources().indirectMagic(this.submarine, pilot);
             target.knockback(SHIELD_KNOCKBACK,
                     this.submarine.getX() - target.getX(),
-                    this.submarine.getZ() - target.getZ());
-            target.hurt(this.submarine.damageSources().indirectMagic(this.submarine, pilot),
-                    (float) NTConfig.submarineShieldDamage);
+                    this.submarine.getZ() - target.getZ(),
+                    source, (float) NTConfig.submarineShieldDamage);
+            target.hurt(source, (float) NTConfig.submarineShieldDamage);
         }
     }
 
@@ -447,9 +449,9 @@ public class SubmarineModules {
             float damage = (float) (Mth.lerp(ramp, NTConfig.submarineLaserMinDamage, NTConfig.submarineLaserMaxDamage)
                     + target.getMaxHealth() * NTConfig.submarineLaserMaxHealthPercent * Mth.lerp(ramp, 1F / 3F, 1F));
             Player pilot = this.submarine.getControllingPassenger() instanceof Player player ? player : null;
-            target.invulnerableTime = 0;
+            target.damageCooldownTime = 0;
             target.hurt(this.submarine.damageSources().indirectMagic(this.submarine, pilot), damage);
-            target.invulnerableTime = 0;
+            target.damageCooldownTime = 0;
         }
 
         return Math.max(LASER_MIN_LENGTH, (float) origin.distanceTo(hit.getLocation()));

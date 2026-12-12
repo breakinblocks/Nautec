@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:abyssal_enchanter"
+        "recipes": "nautec:abyssal_enchanter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

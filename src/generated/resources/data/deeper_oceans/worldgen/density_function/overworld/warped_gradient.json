@@ -1,0 +1,124 @@
+{
+  "type": "minecraft:add",
+  "left": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:y",
+          "max_exclusive": 48.0,
+          "min_inclusive": 16.0,
+          "when_in_range": {
+            "type": "minecraft:gradient",
+            "axis": "y",
+            "from_coordinate": 16,
+            "from_value": 0.625,
+            "to_coordinate": 48,
+            "to_value": 0.375
+          },
+          "when_out_of_range": 0.0
+        },
+        "right": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:y",
+          "max_exclusive": 16.0,
+          "min_inclusive": -64.0,
+          "when_in_range": {
+            "type": "minecraft:gradient",
+            "axis": "y",
+            "from_coordinate": -64,
+            "from_value": 0.875,
+            "to_coordinate": 16,
+            "to_value": 0.625
+          },
+          "when_out_of_range": 0.0
+        }
+      },
+      "right": {
+        "type": "minecraft:range_choice",
+        "input": "minecraft:y",
+        "max_exclusive": 320.0,
+        "min_inclusive": 48.0,
+        "when_in_range": {
+          "type": "minecraft:gradient",
+          "axis": "y",
+          "from_coordinate": 48,
+          "from_value": 0.375,
+          "to_coordinate": 320,
+          "to_value": -1.5
+        },
+        "when_out_of_range": 0.0
+      }
+    },
+    "right": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "minecraft:overworld/continents",
+        "points": [
+          {
+            "derivative": 0.0,
+            "location": -1.05,
+            "value": 0.0
+          },
+          {
+            "derivative": 0.0,
+            "location": -0.8,
+            "value": 1.0
+          },
+          {
+            "derivative": 0.0,
+            "location": -0.275,
+            "value": 1.0
+          },
+          {
+            "derivative": 0.0,
+            "location": -0.15,
+            "value": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "right": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:gradient",
+      "axis": "y",
+      "from_coordinate": -64,
+      "from_value": 1.5,
+      "to_coordinate": 320,
+      "to_value": -1.5
+    },
+    "right": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "minecraft:overworld/continents",
+        "points": [
+          {
+            "derivative": 0.0,
+            "location": -1.05,
+            "value": 1.0
+          },
+          {
+            "derivative": 0.0,
+            "location": -0.8,
+            "value": 0.0
+          },
+          {
+            "derivative": 0.0,
+            "location": -0.275,
+            "value": 0.0
+          },
+          {
+            "derivative": 0.0,
+            "location": -0.15,
+            "value": 1.0
+          }
+        ]
+      }
+    }
+  }
+}

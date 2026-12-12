@@ -41,10 +41,10 @@ public final class NTMobRenderers {
         @Override
         protected void setupRotations(LivingEntityRenderState state, PoseStack poseStack, float bodyRot, float entityScale) {
             super.setupRotations(state, poseStack, bodyRot, entityScale);
-            poseStack.mulPose(Axis.YP.rotationDegrees(4.0F * Mth.sin(0.6F * state.ageInTicks)));
+            poseStack.rotate(Axis.YP.rotationDegrees(4.0F * Mth.sin(0.6F * state.ageInTicks)));
             if (!state.isInWater) {
                 poseStack.translate(0.1F, 0.1F, -0.1F);
-                poseStack.mulPose(Axis.ZP.rotationDegrees(90.0F));
+                poseStack.rotate(Axis.ZP.rotationDegrees(90.0F));
             }
         }
     }

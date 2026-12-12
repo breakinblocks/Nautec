@@ -1,9 +1,9 @@
 package com.breakinblocks.nautec.content.biometank;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.ContainerBlock;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -22,8 +22,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class BiomeTankBlock extends ContainerBlock {
-    public static final MapCodec<BiomeTankBlock> CODEC = simpleCodec(BiomeTankBlock::new);
-
     public BiomeTankBlock(Properties properties) {
         super(properties);
     }
@@ -45,7 +43,7 @@ public class BiomeTankBlock extends ContainerBlock {
         if (!level.isClientSide()) {
             ItemStack grown = tank.takeOutput();
             if (!grown.isEmpty()) {
-                player.getInventory().placeItemBackInInventory(grown);
+                player.getInventory().placeItemBackInInventory(grown, Prediction.SERVER_ONLY);
             }
             tank.setPlant(plant);
             stack.consume(1, player);
@@ -64,7 +62,7 @@ public class BiomeTankBlock extends ContainerBlock {
         if (!level.isClientSide()) {
             ItemStack taken = tank.takeOutput();
             if (!taken.isEmpty()) {
-                player.getInventory().placeItemBackInInventory(taken);
+                player.getInventory().placeItemBackInInventory(taken, Prediction.SERVER_ONLY);
             } else if (tank.getPlant() == null) {
                 player.sendOverlayMessage(Component.translatable("nautec.biome_tank.empty").withStyle(ChatFormatting.GRAY));
             }
@@ -77,8 +75,4 @@ public class BiomeTankBlock extends ContainerBlock {
         return NTBlockEntityTypes.BIOME_TANK.get();
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

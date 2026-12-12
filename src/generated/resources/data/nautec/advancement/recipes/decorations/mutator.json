@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:mutator"
+        "recipes": "nautec:mutator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

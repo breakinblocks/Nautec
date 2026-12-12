@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:fusion_port"
+        "recipes": "nautec:fusion_port"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

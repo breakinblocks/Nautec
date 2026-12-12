@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:reactor_yield_upgrade"
+        "recipes": "nautec:reactor_yield_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

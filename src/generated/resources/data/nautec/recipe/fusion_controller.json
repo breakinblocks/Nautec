@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "A": "nautec:aquatic_chip",
     "C": "nautec:fusion_casing",

@@ -1,15 +1,18 @@
 package com.breakinblocks.nautec.client.render;
 
+import com.mojang.renderpearl.api.GpuFormat;
+import java.util.Optional;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.breakinblocks.nautec.Nautec;
-import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.buffers.Std140SizeCalculator;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
-import com.mojang.blaze3d.systems.CommandEncoder;
-import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.renderpearl.api.commands.CommandEncoder;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.FilterMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MappableRingBuffer;
 import net.minecraft.world.phys.Vec3;
@@ -27,7 +30,6 @@ import org.joml.Vector3f;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.OptionalInt;
 
 @EventBusSubscriber(modid = Nautec.MODID, value = Dist.CLIENT)
 public final class SingularityLens {
@@ -70,7 +72,7 @@ public final class SingularityLens {
         }
         idleFrames = 0;
         Minecraft minecraft = Minecraft.getInstance();
-        RenderTarget target = minecraft.getMainRenderTarget();
+        RenderTarget target = minecraft.gameRenderer.mainRenderTarget();
         if (target.width <= 0 || target.height <= 0 || target.getColorTexture() == null
                 || target.getColorTextureView() == null || target.getDepthTextureView() == null) {
             PENDING.clear();
@@ -83,7 +85,7 @@ public final class SingularityLens {
         int count = Math.min(MAX, chosen.size());
 
         if (scene == null) {
-            scene = new TextureTarget("Nautec singularity scene", target.width, target.height, false);
+            scene = new TextureTarget("Nautec singularity scene", target.width, target.height, GpuFormat.RGBA8_UNORM, null);
         } else if (scene.width != target.width || scene.height != target.height) {
             scene.resize(target.width, target.height);
         }
@@ -97,7 +99,7 @@ public final class SingularityLens {
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
         encoder.copyTextureToTexture(target.getColorTexture(), scene.getColorTexture(), 0, 0, 0, 0, 0, target.width, target.height);
         GpuBuffer buffer = uniforms.currentBuffer();
-        try (GpuBuffer.MappedView view = encoder.mapBuffer(buffer, false, true)) {
+        try (GpuBufferSlice.MappedView view = buffer.map(false, true)) {
             Std140Builder builder = Std140Builder.intoBuffer(view.data()).putVec4(target.width, target.height, count, seconds);
             for (int i = 0; i < MAX; i++) {
                 if (i < count) {
@@ -118,13 +120,13 @@ public final class SingularityLens {
                 }
             }
         }
-        try (RenderPass pass = encoder.createRenderPass(() -> "Nautec singularity lens", target.getColorTextureView(), OptionalInt.empty())) {
-            pass.setPipeline(NTRenderPipelines.SINGULARITY_LENS);
+        try (RenderPass pass = encoder.createRenderPass(() -> "Nautec singularity lens", target.getColorTextureView(), Optional.empty())) {
+            pass.setPipeline(RenderSystem.getCompiledPipeline(NTRenderPipelines.SINGULARITY_LENS));
             pass.setUniform("Projection", RenderSystem.getProjectionMatrixBuffer());
             pass.setUniform("LensInfo", buffer);
-            pass.bindTexture("SceneSampler", scene.getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR));
-            pass.bindTexture("DepthSampler", target.getDepthTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
-            pass.draw(0, 3);
+            pass.setUniform("SceneSampler", scene.getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR));
+            pass.setUniform("DepthSampler", target.getDepthTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
+            pass.draw(3, 1, 0, 0);
         }
         uniforms.rotate();
     }

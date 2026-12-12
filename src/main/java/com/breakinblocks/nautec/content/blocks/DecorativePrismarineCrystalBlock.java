@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks;
 
-import com.mojang.serialization.MapCodec;
 import com.breakinblocks.nautec.content.blockentities.DecorativePrismarineCrystalBlockEntity;
 import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTParticles;
@@ -71,11 +70,6 @@ public class DecorativePrismarineCrystalBlock extends BaseEntityBlock implements
     @Override
     protected @NotNull RenderShape getRenderShape(BlockState state) {
         return RenderShape.INVISIBLE;
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(DecorativePrismarineCrystalBlock::new);
     }
 
     @Nullable

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:biome_tank"
+        "recipes": "nautec:biome_tank"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

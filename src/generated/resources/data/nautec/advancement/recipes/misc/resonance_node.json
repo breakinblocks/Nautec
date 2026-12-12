@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:resonance_node"
+        "recipes": "nautec:resonance_node"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

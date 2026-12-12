@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:fusion_controller"
+        "recipes": "nautec:fusion_controller"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

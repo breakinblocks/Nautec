@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:atlantic_gold_dish_storage"
+        "recipes": "nautec:atlantic_gold_dish_storage"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

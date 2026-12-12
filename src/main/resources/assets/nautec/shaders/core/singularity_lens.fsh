@@ -1,4 +1,5 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
 uniform sampler2D SceneSampler;
 uniform sampler2D DepthSampler;
@@ -13,9 +14,17 @@ layout(std140) uniform LensInfo {
     vec4 Params[4];
 };
 
-in vec2 texCoord;
+layout(location = 0) in vec2 texCoord;
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
+
+float ndcDepth(float depth) {
+#ifdef RENDERPEARL_DEPTH_IS_ZERO_TO_ONE
+    return depth;
+#else
+    return depth * 2.0 - 1.0;
+#endif
+}
 
 vec3 project(vec3 view) {
     vec4 clip = ProjMat * vec4(view, 1.0);
@@ -23,10 +32,10 @@ vec3 project(vec3 view) {
 }
 
 float sceneViewZ(float depth) {
-    if (depth >= 1.0) {
+    if (depth <= 0.0) {
         return -1.0e9;
     }
-    vec4 view = inverse(ProjMat) * vec4(texCoord * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
+    vec4 view = inverse(ProjMat) * vec4(texCoord * 2.0 - 1.0, ndcDepth(depth), 1.0);
     return view.z / view.w;
 }
 

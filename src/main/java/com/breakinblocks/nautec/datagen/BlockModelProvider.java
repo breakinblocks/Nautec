@@ -1,5 +1,8 @@
 package com.breakinblocks.nautec.datagen;
 
+import com.breakinblocks.nautec.registries.NTFluids;
+import com.breakinblocks.nautec.api.fluids.NTFluid;
+import com.breakinblocks.nautec.content.blocks.CrystalCultivatorBlock;
 import com.breakinblocks.nautec.content.reservoir.ReservoirFluid;
 import com.breakinblocks.nautec.content.reservoir.DeepSeaReservoirBlock;
 import com.breakinblocks.nautec.content.enchanter.AbyssalEnchanterBlock;
@@ -63,6 +66,8 @@ import java.util.stream.Stream;
 
 public class BlockModelProvider extends ModelProvider {
     private static final TextureSlot SLOT_2 = TextureSlot.create("2");
+    private static final TextureSlot CORE_SLOT = TextureSlot.create("core");
+    private static final TextureSlot LAMP_SLOT = TextureSlot.create("lamp");
     private static final TextureSlot SLOT_4 = TextureSlot.create("4");
     private static final TextureSlot SLOT_5 = TextureSlot.create("5");
     private static final TextureSlot CROSS_EMISSIVE = TextureSlot.create("cross_emissive");
@@ -137,7 +142,8 @@ public class BlockModelProvider extends ModelProvider {
         simpleBlock(NTBlocks.PRISMATIC_EMITTER.get(), existingModelFile(NTBlocks.PRISMATIC_EMITTER.get()));
         extradimensionalStorage();
         simpleBlock(NTBlocks.UPLINK_ARRAY.get(), existingModelFile(NTBlocks.UPLINK_ARRAY.get()));
-        simpleBlock(NTBlocks.SATELLITE_ARRAY_TOP.get(), existingModelFile(NTBlocks.SATELLITE_ARRAY_TOP.get()));
+        simpleBlock(NTBlocks.SATELLITE_ARRAY_TOP.get(), ModelTemplates.PARTICLE_ONLY.create(NTBlocks.SATELLITE_ARRAY_TOP.get(),
+                TextureMapping.particle(blockTexture(NTBlocks.UPLINK_ARRAY.get())), blockModels.modelOutput));
         generators();
         aquaticCatalyst(NTBlocks.AQUATIC_CATALYST.get());
         aquaticCatalyst(NTBlocks.ADVANCED_AQUATIC_CATALYST.get());
@@ -171,9 +177,11 @@ public class BlockModelProvider extends ModelProvider {
         simpleBlock(NTBlocks.RESONANT_CISTERN.get(), existingModelFile(NTBlocks.RESONANT_CISTERN.get()));
         simpleBlock(NTBlocks.CHARGER.get(), existingModelFile(NTBlocks.CHARGER.get()));
         simpleBlock(NTBlocks.CONFINED_SPAWNER.get(), existingModelFile(NTBlocks.CONFINED_SPAWNER.get()));
-        simpleBlock(NTBlocks.CRYSTAL_CRADLE.get(), existingModelFile(NTBlocks.CRYSTAL_CRADLE.get()));
+        simpleBlock(NTBlocks.CRYSTAL_CRADLE.get(), cubeBottomTop("crystal_cradle", blockTexture(NTBlocks.CRYSTAL_CRADLE.get(), "_side"),
+                blockTexture(NTBlocks.CRYSTAL_CRADLE.get(), "_bottom"), blockTexture(NTBlocks.CRYSTAL_CRADLE.get(), "_top")));
         simpleBlock(NTBlocks.FISHING_STATION.get(), existingModelFile(NTBlocks.FISHING_STATION.get()));
         crateBlock(NTBlocks.CRATE.get());
+        handModels();
         rustyCrateBlock(NTBlocks.RUSTY_CRATE.get());
 
         simpleBlock(NTBlocks.MUTATOR.get(), existingModelFile(NTBlocks.MUTATOR.get()));
@@ -344,7 +352,8 @@ public class BlockModelProvider extends ModelProvider {
     private void conduitBeacon(Block block) {
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
                 .with(BlockModelGenerators.createBooleanModelDispatch(ConduitBeaconBlock.ACTIVE,
-                        BlockModelGenerators.plainVariant(existingModelFile("conduit_beacon_active")),
+                        BlockModelGenerators.plainVariant(childModel("conduit_beacon_active", "conduit_beacon", CORE_SLOT,
+                                blockTexture(block, "_core_active"))),
                         BlockModelGenerators.plainVariant(existingModelFile(block)))));
     }
 
@@ -406,6 +415,57 @@ public class BlockModelProvider extends ModelProvider {
                 .with(BlockModelGenerators.createBooleanModelDispatch(GraftingStationBlock.ACTIVE,
                         BlockModelGenerators.plainVariant(active), BlockModelGenerators.plainVariant(idle)))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+    }
+
+    private void handModels() {
+        displayBlock(NTBlocks.ANCHOR.get(), DisplayModels.ANCHOR, DisplayModels.ANCHOR_PARTICLE);
+        displayBlock(NTBlocks.PRISMARINE_CRYSTAL.get(), DisplayModels.PRISMARINE_CRYSTAL, DisplayModels.PRISMARINE_CRYSTAL_PARTICLE);
+        displayModel(NTBlocks.LASER_CRAFTING_MATRIX.get(), DisplayModels.LASER_CRAFTING_MATRIX, DisplayModels.LASER_CRAFTING_MATRIX_PARTICLE);
+        displayModel(NTBlocks.BACTERIAL_ENRICHMENT_CATALYST.get(), DisplayModels.BACTERIAL_ENRICHMENT_CATALYST,
+                DisplayModels.BACTERIAL_ENRICHMENT_CATALYST_PARTICLE);
+        displayModel(NTBlocks.RESONANT_VAULT.get(), DisplayModels.RESONANT_VAULT, DisplayModels.RESONANT_VAULT_PARTICLE);
+
+        MultiVariant crystal = BlockModelGenerators.plainVariant(existingModelFile(NTBlocks.PRISMARINE_CRYSTAL.get()));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(NTBlocks.PRISMARINE_CRYSTAL_PART.get(), crystal));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(NTBlocks.DECORATIVE_PRISMARINE_CRYSTAL_PART.get(), crystal));
+        Identifier decorative = new ModelTemplate(Optional.of(existingModelFile(NTBlocks.PRISMARINE_CRYSTAL.get())), Optional.empty())
+                .create(NTBlocks.DECORATIVE_PRISMARINE_CRYSTAL.get(), new TextureMapping(), blockModels.modelOutput);
+        simpleBlock(NTBlocks.DECORATIVE_PRISMARINE_CRYSTAL.get(), decorative);
+
+        Block cultivator = NTBlocks.CRYSTAL_CULTIVATOR.get();
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(cultivator)
+                .with(BlockModelGenerators.createBooleanModelDispatch(CrystalCultivatorBlock.ACTIVE,
+                        BlockModelGenerators.plainVariant(existingModelFile("crystal_cultivator_active")),
+                        BlockModelGenerators.plainVariant(existingModelFile(cultivator))))
+                .with(BlockModelGenerators.ROTATIONS_COLUMN_WITH_FACING));
+
+        Identifier fluidParticle = ModelTemplates.PARTICLE_ONLY.create(Nautec.rl("block/fluid_particle"),
+                TextureMapping.particle(new Material(Identifier.withDefaultNamespace("block/water_still"))), blockModels.modelOutput);
+        for (NTFluid fluid : NTFluids.HELPER.getFluids()) {
+            simpleBlock(fluid.block.get(), fluidParticle);
+        }
+        simpleBlock(NTBlocks.HELD_WATER.get(), fluidParticle);
+        simpleBlock(NTBlocks.AIR_POCKET.get(), fluidParticle);
+        simpleBlock(NTBlocks.LUCKY_FISHING_ZONE.get(), fluidParticle);
+    }
+
+    private void displayBlock(Block block, ModelTemplate template, String particle) {
+        simpleBlock(block, displayModel(block, template, particle));
+    }
+
+    private Identifier displayModel(Block block, ModelTemplate template, String particle) {
+        return template.create(block, TextureMapping.particle(new Material(Identifier.parse(particle))), blockModels.modelOutput);
+    }
+
+    private Identifier lampModel(boolean linked) {
+        String name = linked ? "aquatic_catalyst_lamp_linked" : "aquatic_catalyst_lamp_unlinked";
+        return childModel(name, "aquatic_catalyst_lamp", LAMP_SLOT, new Material(Nautec.rl("block/" + name)));
+    }
+
+    private Identifier childModel(String name, String parent, TextureSlot slot, Material texture) {
+        Identifier id = Nautec.rl("block/" + name);
+        return createdModels.computeIfAbsent(id, key -> new ModelTemplate(Optional.of(existingModelFile(parent)), Optional.empty(), slot)
+                .create(key, new TextureMapping().put(slot, texture), blockModels.modelOutput));
     }
 
     public BlockModelGenerators blockModels() {
@@ -526,7 +586,7 @@ public class BlockModelProvider extends ModelProvider {
                 builder = builder.with(BlockModelGenerators.condition()
                                 .term(BlockStateProperties.FACING, dir)
                                 .term(AquaticCatalystBlock.LINKED, linked),
-                        rotated(BlockModelGenerators.plainVariant(existingModelFile(linked ? "aquatic_catalyst_lamp_linked" : "aquatic_catalyst_lamp_unlinked")), xRot, yRot));
+                        rotated(BlockModelGenerators.plainVariant(lampModel(linked)), xRot, yRot));
             }
         }
         blockModels.blockStateOutput.accept(builder);

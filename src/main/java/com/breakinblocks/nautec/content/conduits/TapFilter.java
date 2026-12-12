@@ -1,10 +1,15 @@
 package com.breakinblocks.nautec.content.conduits;
 
+import com.breakinblocks.nautec.NTConfig;
+import com.breakinblocks.nautec.api.bacteria.Bacteria;
+import com.breakinblocks.nautec.api.bacteria.BacteriaInstance;
 import com.breakinblocks.nautec.capabilities.bacteria.DishPort;
+import com.breakinblocks.nautec.content.bacteria.SimpleCollapsedStats;
 import com.breakinblocks.nautec.utils.ItemTemplates;
 import com.breakinblocks.nautec.utils.TemplateSanitizer;
 import java.util.Arrays;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
@@ -18,16 +23,34 @@ public final class TapFilter {
     public static final int ITEM_SLOTS = 27;
     public static final int BASIC_ITEM_SLOTS = 9;
     public static final int FLUID_SLOTS = 9;
+    public static final int MATCH_LOOSE = 0;
+    public static final int MATCH_EXACT = 1;
+    public static final int MATCH_AT_LEAST = 2;
+    public static final int STATS = 4;
+    public static final int GROWTH = 0;
+    public static final int RESISTANCE = 1;
+    public static final int PRODUCTION = 2;
+    public static final int LIFESPAN = 3;
+    private static final String[] STAT_KEYS = {"growth", "resistance", "production", "lifespan"};
 
     private final ItemStack[] items = new ItemStack[ITEM_SLOTS];
     private final ItemResource[] exactResources = new ItemResource[ITEM_SLOTS];
+    private final ResourceKey<Bacteria>[] strains = newStrainArray();
+    private final float[] floors = new float[ITEM_SLOTS * STATS];
     private final FluidStack[] fluids = new FluidStack[FLUID_SLOTS];
     private final Fluid[] fluidTypes = new Fluid[FLUID_SLOTS];
     private int itemMask;
     private int dishMask;
+    private int colonyMask;
     private int exactMask;
+    private int atLeastMask;
     private int fluidMask;
     private boolean whitelist = true;
+
+    @SuppressWarnings("unchecked")
+    private static ResourceKey<Bacteria>[] newStrainArray() {
+        return (ResourceKey<Bacteria>[]) new ResourceKey<?>[ITEM_SLOTS];
+    }
 
     public TapFilter() {
         Arrays.fill(items, ItemStack.EMPTY);
@@ -52,6 +75,92 @@ public final class TapFilter {
 
     public void setExact(int slot, boolean exact) {
         exactMask = exact && !items[slot].isEmpty() ? exactMask | (1 << slot) : exactMask & ~(1 << slot);
+        if (!exact) {
+            atLeastMask &= ~(1 << slot);
+        }
+    }
+
+    public boolean atLeast(int slot) {
+        return (atLeastMask & (1 << slot)) != 0;
+    }
+
+    public boolean canMatchAtLeast(int slot) {
+        return (colonyMask & (1 << slot)) != 0;
+    }
+
+    public int match(int slot) {
+        return atLeast(slot) ? MATCH_AT_LEAST : exact(slot) ? MATCH_EXACT : MATCH_LOOSE;
+    }
+
+    public int nextMatch(int slot) {
+        return switch (match(slot)) {
+            case MATCH_LOOSE -> MATCH_EXACT;
+            case MATCH_EXACT -> canMatchAtLeast(slot) ? MATCH_AT_LEAST : MATCH_LOOSE;
+            default -> MATCH_LOOSE;
+        };
+    }
+
+    public void setMatch(int slot, int match) {
+        if (match == MATCH_AT_LEAST) {
+            if (!canMatchAtLeast(slot) || atLeast(slot)) {
+                return;
+            }
+            exactMask |= 1 << slot;
+            atLeastMask |= 1 << slot;
+            BacteriaInstance colony = DishPort.colonyOf(items[slot]);
+            if (colony.isAnalyzed() && colony.getStats() instanceof SimpleCollapsedStats stats) {
+                for (int stat = 0; stat < STATS; stat++) {
+                    setFloor(slot, stat, statValue(stats, stat));
+                }
+            }
+            return;
+        }
+        setExact(slot, match == MATCH_EXACT);
+    }
+
+    public float floor(int slot, int stat) {
+        return floors[slot * STATS + stat];
+    }
+
+    public void setFloor(int slot, int stat, float value) {
+        if (slot < 0 || slot >= ITEM_SLOTS || stat < 0 || stat >= STATS) {
+            return;
+        }
+        float clamped = Float.isNaN(value) ? 0 : Math.clamp(value, 0, statCap(stat));
+        floors[slot * STATS + stat] = stat == LIFESPAN ? Math.round(clamped) : clamped;
+    }
+
+    public static float statCap(int stat) {
+        return switch (stat) {
+            case GROWTH -> NTConfig.bacteriaGrowthRateCap;
+            case RESISTANCE -> NTConfig.bacteriaMutationResistanceCap;
+            case PRODUCTION -> NTConfig.bacteriaProductionRateCap;
+            default -> NTConfig.bacteriaLifespanCap;
+        };
+    }
+
+    public static float statValue(SimpleCollapsedStats stats, int stat) {
+        return switch (stat) {
+            case GROWTH -> stats.growthRate();
+            case RESISTANCE -> stats.mutationResistance();
+            case PRODUCTION -> stats.productionRate();
+            default -> stats.lifespan();
+        };
+    }
+
+    private boolean meetsFloors(int slot, ItemResource resource) {
+        BacteriaInstance offered = DishPort.colonyOf(resource.toStack());
+        if (offered.isEmpty() || !offered.isAnalyzed() || !offered.is(strains[slot])
+                || !(offered.getStats() instanceof SimpleCollapsedStats stats)) {
+            return false;
+        }
+        int base = slot * STATS;
+        for (int stat = 0; stat < STATS; stat++) {
+            if (statValue(stats, stat) < floors[base + stat]) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public ItemStack item(int slot) {
@@ -60,11 +169,15 @@ public final class TapFilter {
 
     public void setItem(int slot, ItemStack stack) {
         int bit = 1 << slot;
+        atLeastMask &= ~bit;
+        Arrays.fill(floors, slot * STATS, slot * STATS + STATS, 0);
+        strains[slot] = null;
         if (stack.isEmpty()) {
             items[slot] = ItemStack.EMPTY;
             exactResources[slot] = null;
             itemMask &= ~bit;
             dishMask &= ~bit;
+            colonyMask &= ~bit;
             exactMask &= ~bit;
             return;
         }
@@ -73,8 +186,12 @@ public final class TapFilter {
         exactResources[slot] = ItemResource.of(template);
         itemMask |= bit;
         boolean dish = DishPort.isDish(template);
+        BacteriaInstance colony = dish ? DishPort.colonyOf(template) : BacteriaInstance.EMPTY;
+        boolean filled = !colony.isEmpty();
+        strains[slot] = filled ? colony.getBacteria() : null;
         dishMask = dish ? dishMask | bit : dishMask & ~bit;
-        exactMask = dish && !DishPort.colonyOf(template).isEmpty() ? exactMask | bit : exactMask & ~bit;
+        colonyMask = filled ? colonyMask | bit : colonyMask & ~bit;
+        exactMask = filled ? exactMask | bit : exactMask & ~bit;
     }
 
     public boolean dish(int slot) {
@@ -112,7 +229,9 @@ public final class TapFilter {
             int slot = Integer.numberOfTrailingZeros(bits);
             int bit = 1 << slot;
             boolean matched;
-            if ((exactMask & bit) == 0) {
+            if ((atLeastMask & bit) != 0) {
+                matched = meetsFloors(slot, resource);
+            } else if ((exactMask & bit) == 0) {
                 matched = resource.is(items[slot].getItem());
             } else if ((dishMask & bit) != 0) {
                 matched = ItemTemplates.matches(items[slot], resource);
@@ -145,6 +264,8 @@ public final class TapFilter {
             setItem(slot, other.items[slot]);
         }
         exactMask = other.exactMask & itemMask;
+        atLeastMask = other.atLeastMask & colonyMask;
+        System.arraycopy(other.floors, 0, floors, 0, floors.length);
         for (int slot = 0; slot < FLUID_SLOTS; slot++) {
             setFluid(slot, other.fluids[slot]);
         }
@@ -153,15 +274,23 @@ public final class TapFilter {
     public void sanitize(HolderLookup.Provider registries) {
         for (int bits = itemMask; bits != 0; bits &= bits - 1) {
             int slot = Integer.numberOfTrailingZeros(bits);
-            boolean exact = exact(slot);
+            int match = match(slot);
+            float[] kept = Arrays.copyOfRange(floors, slot * STATS, slot * STATS + STATS);
             setItem(slot, TemplateSanitizer.item(items[slot], registries));
-            setExact(slot, exact);
+            if (match == MATCH_AT_LEAST && canMatchAtLeast(slot)) {
+                exactMask |= 1 << slot;
+                atLeastMask |= 1 << slot;
+                System.arraycopy(kept, 0, floors, slot * STATS, STATS);
+            } else {
+                setExact(slot, match != MATCH_LOOSE);
+            }
         }
     }
 
     public void save(ValueOutput out) {
         out.putBoolean("whitelist", whitelist);
         out.putInt("exact_mask", exactMask);
+        out.putInt("at_least_mask", atLeastMask);
         if (itemMask != 0) {
             ValueOutput.ValueOutputList list = out.childrenList("items");
             for (int bits = itemMask; bits != 0; bits &= bits - 1) {
@@ -169,6 +298,11 @@ public final class TapFilter {
                 ValueOutput child = list.addChild();
                 child.putInt("slot", slot);
                 child.store("stack", ItemStack.CODEC, items[slot]);
+                if (atLeast(slot)) {
+                    for (int stat = 0; stat < STATS; stat++) {
+                        child.putFloat(STAT_KEYS[stat], floor(slot, stat));
+                    }
+                }
             }
         }
         if (fluidMask != 0) {
@@ -199,6 +333,9 @@ public final class TapFilter {
             int slot = child.getIntOr("slot", -1);
             if (slot >= 0 && slot < ITEM_SLOTS) {
                 setItem(slot, child.read("stack", ItemStack.CODEC).orElse(ItemStack.EMPTY));
+                for (int stat = 0; stat < STATS; stat++) {
+                    setFloor(slot, stat, child.getFloatOr(STAT_KEYS[stat], 0));
+                }
             }
         }
         for (ValueInput child : in.childrenListOrEmpty("fluids")) {
@@ -208,16 +345,23 @@ public final class TapFilter {
             }
         }
         exactMask = in.getIntOr("exact_mask", 0) & itemMask;
+        atLeastMask = in.getIntOr("at_least_mask", 0) & colonyMask & exactMask;
     }
 
     void write(RegistryFriendlyByteBuf buffer) {
         buffer.writeBoolean(whitelist);
         buffer.writeInt(exactMask);
+        buffer.writeInt(atLeastMask);
         buffer.writeVarInt(Integer.bitCount(itemMask));
         for (int bits = itemMask; bits != 0; bits &= bits - 1) {
             int slot = Integer.numberOfTrailingZeros(bits);
             buffer.writeByte(slot);
             ItemStack.STREAM_CODEC.encode(buffer, items[slot]);
+            if (atLeast(slot)) {
+                for (int stat = 0; stat < STATS; stat++) {
+                    buffer.writeFloat(floor(slot, stat));
+                }
+            }
         }
         buffer.writeVarInt(Integer.bitCount(fluidMask));
         for (int bits = fluidMask; bits != 0; bits &= bits - 1) {
@@ -231,12 +375,24 @@ public final class TapFilter {
         clear();
         whitelist = buffer.readBoolean();
         int exact = buffer.readInt();
+        int atLeast = buffer.readInt();
+        float[] read = new float[STATS];
         int itemCount = Math.min(buffer.readVarInt(), ITEM_SLOTS);
         for (int i = 0; i < itemCount; i++) {
             int slot = buffer.readByte();
             ItemStack stack = ItemStack.STREAM_CODEC.decode(buffer);
-            if (slot >= 0 && slot < ITEM_SLOTS) {
+            boolean valid = slot >= 0 && slot < ITEM_SLOTS;
+            boolean floored = valid && (atLeast & (1 << slot)) != 0;
+            if (floored) {
+                for (int stat = 0; stat < STATS; stat++) {
+                    read[stat] = buffer.readFloat();
+                }
+            }
+            if (valid) {
                 setItem(slot, stack);
+                if (floored) {
+                    System.arraycopy(read, 0, floors, slot * STATS, STATS);
+                }
             }
         }
         int fluidCount = Math.min(buffer.readVarInt(), FLUID_SLOTS);
@@ -248,5 +404,6 @@ public final class TapFilter {
             }
         }
         exactMask = exact & itemMask;
+        atLeastMask = atLeast & colonyMask & exactMask;
     }
 }

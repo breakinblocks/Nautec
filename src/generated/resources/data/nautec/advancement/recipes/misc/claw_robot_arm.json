@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:claw_robot_arm"
+        "recipes": "nautec:claw_robot_arm"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

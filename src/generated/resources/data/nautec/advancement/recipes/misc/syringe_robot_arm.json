@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:syringe_robot_arm"
+        "recipes": "nautec:syringe_robot_arm"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

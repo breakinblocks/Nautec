@@ -4,7 +4,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import com.breakinblocks.nautec.registries.NTBlocks;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -37,11 +36,6 @@ public class DeepSeaReservoirPartBlock extends Block implements SimpleWaterlogge
     public DeepSeaReservoirPartBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(CELL, 0).setValue(BlockStateProperties.WATERLOGGED, false));
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends Block> codec() {
-        return simpleCodec(DeepSeaReservoirPartBlock::new);
     }
 
     @Override

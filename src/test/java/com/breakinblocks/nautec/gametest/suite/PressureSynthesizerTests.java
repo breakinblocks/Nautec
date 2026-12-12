@@ -1,5 +1,7 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.content.blockentities.MixerBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.PressureForgeBlockEntity;
@@ -66,7 +68,7 @@ public final class PressureSynthesizerTests {
             PressureForgeBlockEntity forge = helper.getBlockEntity(FORGE, PressureForgeBlockEntity.class);
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
             BlockPos abs = helper.absolutePos(FORGE);
-            BlockHitResult hit = new BlockHitResult(abs.getCenter(), Direction.UP, abs, false);
+            BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false);
 
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(NTItems.PRESSURE_SYNTHESIZER.get()));
             forge.getBlockState().useItemOn(player.getMainHandItem(), helper.getLevel(), player, InteractionHand.MAIN_HAND, hit);
@@ -86,7 +88,7 @@ public final class PressureSynthesizerTests {
             forge.setSynthesizer(Synthesizer.BASIC);
             helper.getLevel().destroyBlock(abs, false);
             helper.runAfterDelay(2, () -> {
-                boolean dropped = helper.getEntities(EntityType.ITEM, FORGE, 2.0).stream()
+                boolean dropped = helper.getEntities(EntityTypes.ITEM, FORGE, 2.0).stream()
                         .anyMatch(item -> item.getItem().is(NTItems.PRESSURE_SYNTHESIZER.get()));
                 helper.assertTrue(dropped, "Breaking the forge should drop its synthesizer");
                 helper.succeed();

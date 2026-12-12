@@ -14,7 +14,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.neoforge.server.command.ConfigCommand;
 
 @EventBusSubscriber(modid = Nautec.MODID)
 public final class NTCommands {
@@ -29,6 +28,5 @@ public final class NTCommands {
         SetAugmentCooldownCommand.register(dispatcher);
         BacteriaGenerateCommand.register(dispatcher, event.getBuildContext());
         ShowcaseCommand.register(dispatcher);
-        ConfigCommand.register(dispatcher);
     }
 }

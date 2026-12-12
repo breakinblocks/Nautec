@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:diving_chestplate_oxygen"
+        "recipes": "nautec:diving_chestplate_oxygen"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

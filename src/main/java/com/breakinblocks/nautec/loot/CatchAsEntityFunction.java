@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.loot;
 
+import net.minecraft.core.Holder;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.breakinblocks.nautec.data.NTDataComponents;
@@ -12,7 +13,7 @@ import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunct
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
+import java.util.Optional;
 
 public class CatchAsEntityFunction extends LootItemConditionalFunction {
     public static final MapCodec<CatchAsEntityFunction> CODEC = RecordCodecBuilder.mapCodec(instance ->
@@ -22,8 +23,8 @@ public class CatchAsEntityFunction extends LootItemConditionalFunction {
 
     private final EntityType<?> entity;
 
-    private CatchAsEntityFunction(List<LootItemCondition> conditions, EntityType<?> entity) {
-        super(conditions);
+    private CatchAsEntityFunction(Optional<Holder<LootItemCondition>> condition, EntityType<?> entity) {
+        super(condition);
         this.entity = entity;
     }
 

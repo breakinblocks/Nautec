@@ -1,5 +1,7 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.content.blocks.BuddingPrismarineBlock;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.structures.NTJigsawStructure;
@@ -163,7 +165,7 @@ public final class ContentIntegrityTests {
                 }
             }
             for (String id : List.of("particles_accelerated", "sea_lane", "deep_survey", "orbital_relay")) {
-                helper.assertValueEqual(AdvancementType.CHALLENGE, advancements.get(Nautec.rl(id)).value().display().orElseThrow().getType(),
+                helper.assertValueEqual(AdvancementType.CHALLENGE, advancements.get(Nautec.rl(id)).value().display().orElseThrow().type(),
                         "frame of nautec:" + id);
             }
             helper.succeed();
@@ -291,6 +293,9 @@ public final class ContentIntegrityTests {
                 }
 
                 for (JsonElement element : entry.getAsJsonArray("sounds")) {
+                    if (!element.isJsonObject()) {
+                        continue;
+                    }
                     JsonObject reference = element.getAsJsonObject();
                     if (!"event".equals(reference.has("type") ? reference.get("type").getAsString() : "file")) {
                         continue;
@@ -474,13 +479,14 @@ public final class ContentIntegrityTests {
         helper.assertFalse(category.isPersistent(), category.getSerializedName() + " spawns every tick");
 
         MobSpawnSettings spawns = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME)
-                .getOrThrow(biome).value().getMobSettings();
+                .getOrThrow(biome).value().getModifiedEnvironmentAttributes()
+                .applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY);
         boolean listed = false;
-        for (var entry : spawns.getMobs(category).unwrap()) {
+        for (var entry : spawns.getMobsToSpawn(category).unwrap()) {
             listed |= entry.value().type() == type;
         }
         helper.assertTrue(listed, biome.identifier() + " spawns " + name + " under " + category.getSerializedName());
-        for (var entry : spawns.getMobs(MobCategory.WATER_CREATURE).unwrap()) {
+        for (var entry : spawns.getMobsToSpawn(MobCategory.WATER_CREATURE).unwrap()) {
             helper.assertFalse(entry.value().type() == type, name + " no longer competes for the water creature cap");
         }
     }

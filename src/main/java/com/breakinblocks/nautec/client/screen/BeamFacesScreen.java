@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.breakinblocks.nautec.content.blockentities.LaserJunctionBlockEntity;
 import com.breakinblocks.nautec.content.blocks.BeamFaces;
 import com.breakinblocks.nautec.network.SetBeamFacePayload;
@@ -60,7 +61,7 @@ public class BeamFacesScreen extends Screen {
         if (player == null || minecraft.level == null || !BeamFaces.configurable(minecraft.level.getBlockState(pos))) {
             return;
         }
-        minecraft.setScreen(new BeamFacesScreen(pos.immutable(), Direction.fromYRot(player.getYRot())));
+        minecraft.gui.setScreen(new BeamFacesScreen(pos.immutable(), Direction.fromYRot(player.getYRot())));
     }
 
     private @Nullable BlockState state() {
@@ -213,8 +214,8 @@ public class BeamFacesScreen extends Screen {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         int index = hovered(event.x(), event.y());
-        if (index >= 0 && (event.button() == 0 || event.button() == 1)) {
-            ClientPacketDistributor.sendToServer(new SetBeamFacePayload(this.pos, faces[index].get3DDataValue(), event.button() == 0));
+        if (index >= 0 && (event.button() == InputConstants.MOUSE_BUTTON_LEFT || event.button() == InputConstants.MOUSE_BUTTON_RIGHT)) {
+            ClientPacketDistributor.sendToServer(new SetBeamFacePayload(this.pos, faces[index].get3DDataValue(), event.button() == InputConstants.MOUSE_BUTTON_LEFT));
             return true;
         }
         return super.mouseClicked(event, doubleClick);

@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.entities;
 
+import net.minecraft.world.item.component.SwingAnimation;
 import com.breakinblocks.nautec.content.fishing.CaughtEntitySpawner;
 import com.breakinblocks.nautec.content.fishing.FishingMinigame;
 import com.breakinblocks.nautec.content.fishing.MinigameKind;
@@ -137,7 +138,7 @@ public class NautecFishingHook extends FishingHook {
         for (InteractionHand hand : InteractionHand.values()) {
             if (player.getItemInHand(hand).getItem() instanceof NautecFishingRodItem && player.fishing == this) {
                 NautecFishingRodItem.reel(this.level(), player, hand);
-                player.swing(hand, true);
+                player.swing(hand, SwingAnimation.DEFAULT, true);
                 return;
             }
         }

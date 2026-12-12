@@ -4,7 +4,6 @@ import com.breakinblocks.nautec.api.blocks.DisplayBlock;
 import com.breakinblocks.nautec.api.gateways.GatewayRing;
 import com.breakinblocks.nautec.api.utils.HorizontalDirection;
 import com.breakinblocks.nautec.content.blockentities.GatewayBlockEntity;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -49,11 +48,6 @@ public class GatewayRingPartBlock extends Block implements SimpleWaterloggedBloc
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(CELL, ORIENTATION, BlockStateProperties.WATERLOGGED);
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends Block> codec() {
-        return simpleCodec(GatewayRingPartBlock::new);
     }
 
     public static BlockPos corePos(BlockState state, BlockPos pos) {

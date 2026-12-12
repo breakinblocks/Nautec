@@ -19,7 +19,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
@@ -29,11 +29,12 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.function.Consumer;
 
-public class AquarineShovelItem extends ShovelItem implements IPowerItem {
+public class AquarineShovelItem extends Item implements IPowerItem {
     private static final int POWER_PER_BLOCK = 2;
 
     public AquarineShovelItem(Properties properties) {
-        super(NTToolMaterials.AQUARINE, 1.5f, -3.0f, properties
+        super(properties
+                .shovel(NTToolMaterials.AQUARINE, 1.5f, -3.0f)
                 .stacksTo(1)
                 .component(NTDataComponents.IS_INFUSED,false)
                 .component(NTDataComponents.ABILITY_ENABLED, false)

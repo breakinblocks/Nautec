@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:riptide_upgrade"
+        "recipes": "nautec:riptide_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

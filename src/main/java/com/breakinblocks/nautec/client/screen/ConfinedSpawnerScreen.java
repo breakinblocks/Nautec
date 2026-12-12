@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.neoforged.neoforge.fluids.FluidStack;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.content.blockentities.ConfinedSpawnerBlockEntity;
@@ -22,7 +23,6 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -355,7 +355,7 @@ public class ConfinedSpawnerScreen extends AbstractContainerScreen<ConfinedSpawn
     private void clickFilterSlot(int slot, int button) {
         ItemStack carried = this.menu.getCarried();
         SpawnerFilterEntry current = this.menu.getBlockEntity().getFilter().get(slot);
-        if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+        if (button == InputConstants.MOUSE_BUTTON_RIGHT) {
             if (current != null) {
                 setFilterSlot(slot, current.nextTag());
             } else if (!carried.isEmpty()) {

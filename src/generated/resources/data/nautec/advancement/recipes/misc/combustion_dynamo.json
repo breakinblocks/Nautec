@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:combustion_dynamo"
+        "recipes": "nautec:combustion_dynamo"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

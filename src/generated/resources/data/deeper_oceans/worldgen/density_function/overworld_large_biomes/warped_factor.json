@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:add",
+  "left": "minecraft:overworld_large_biomes/factor",
+  "right": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "minecraft:overworld_large_biomes/continents",
+      "points": [
+        {
+          "derivative": 0.0,
+          "location": -1.05,
+          "value": 0.0
+        },
+        {
+          "derivative": 0.0,
+          "location": -0.8,
+          "value": 2.5
+        },
+        {
+          "derivative": 0.0,
+          "location": -0.275,
+          "value": 2.5
+        },
+        {
+          "derivative": 0.0,
+          "location": -0.15,
+          "value": 0.0
+        }
+      ]
+    }
+  }
+}

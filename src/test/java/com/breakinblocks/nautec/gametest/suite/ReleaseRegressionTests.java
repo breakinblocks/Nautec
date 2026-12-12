@@ -177,8 +177,8 @@ public final class ReleaseRegressionTests {
         });
         r.add("release/recipe_revision_detects_replacement_once", 40, helper -> {
             RecipeRevision revision = new RecipeRevision();
-            RecipeMap first = RecipeMap.create(List.of());
-            RecipeMap reloaded = RecipeMap.create(List.of());
+            RecipeMap first = RecipeMap.createClient(List.of());
+            RecipeMap reloaded = RecipeMap.createClient(List.of());
             helper.assertTrue(!revision.changed(first), "Initial load must preserve saved progress");
             helper.assertTrue(!revision.changed(first), "Unchanged recipes must preserve progress");
             helper.assertTrue(revision.changed(reloaded), "Reload must invalidate cached recipes");

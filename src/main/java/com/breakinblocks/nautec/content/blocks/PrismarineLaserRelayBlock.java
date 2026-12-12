@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks;
 
-import com.mojang.serialization.MapCodec;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blockentities.LaserBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.LaserBlock;
@@ -58,11 +57,6 @@ public class PrismarineLaserRelayBlock extends LaserBlock {
     @Override
     public BlockEntityType<? extends ContainerBlockEntity> getBlockEntityType() {
         return NTBlockEntityTypes.PRISMARINE_LASER_RELAY.get();
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(PrismarineLaserRelayBlock::new);
     }
 
     @Override

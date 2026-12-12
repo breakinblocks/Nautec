@@ -1,15 +1,19 @@
 package com.breakinblocks.nautec.client.render;
 
+import com.mojang.renderpearl.api.GpuFormat;
+import java.util.OptionalDouble;
+import java.util.Optional;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import net.minecraft.client.renderer.rendertype.PreparedRenderType;
+import net.minecraft.client.renderer.StagedVertexBuffer;
 import com.breakinblocks.nautec.Nautec;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.GpuTexture;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.world.phys.Vec3;
@@ -40,7 +44,9 @@ public final class ShaderPackOverlay {
     private static @Nullable Object irisApi;
     private static @Nullable Method shaderPackInUse;
     private static @Nullable Method renderingShadowPass;
-    private static @Nullable ByteBufferBuilder buffer;
+    private static @Nullable StagedVertexBuffer buffer;
+    private static final List<StagedVertexBuffer.Draw> DRAWS = new ArrayList<>();
+    private static final List<PreparedRenderType> TYPES = new ArrayList<>();
     private static @Nullable TextureTarget opaqueDepth;
     private static boolean depthCaptured;
     private static @Nullable Vec3 anchor;
@@ -148,13 +154,13 @@ public final class ShaderPackOverlay {
         if (queued == 0 || !shaderPackActive() || renderingShadowPass()) {
             return;
         }
-        RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
+        RenderTarget main = Minecraft.getInstance().gameRenderer.mainRenderTarget();
         GpuTexture depth = main.getDepthTexture();
         if (depth == null || main.width <= 0 || main.height <= 0) {
             return;
         }
         if (opaqueDepth == null) {
-            opaqueDepth = new TextureTarget("Nautec opaque depth", main.width, main.height, true);
+            opaqueDepth = new TextureTarget("Nautec opaque depth", main.width, main.height, null, GpuFormat.D32_FLOAT);
         } else if (opaqueDepth.width != main.width || opaqueDepth.height != main.height) {
             opaqueDepth.resize(main.width, main.height);
         }
@@ -172,7 +178,7 @@ public final class ShaderPackOverlay {
             depthCaptured = false;
             return;
         }
-        RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
+        RenderTarget main = Minecraft.getInstance().gameRenderer.mainRenderTarget();
         if (depthCaptured && opaqueDepth != null && opaqueDepth.getDepthTexture() != null && main.getDepthTexture() != null
                 && opaqueDepth.width == main.width && opaqueDepth.height == main.height) {
             RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(opaqueDepth.getDepthTexture(), main.getDepthTexture(),
@@ -180,14 +186,17 @@ public final class ShaderPackOverlay {
         }
         depthCaptured = false;
         if (buffer == null) {
-            buffer = new ByteBufferBuilder(1 << 16);
+            buffer = new StagedVertexBuffer(() -> "Nautec shader pack overlay", 1 << 16);
         }
         Matrix4f modelView = new Matrix4f(event.getModelViewMatrix());
         Vec3 camera = event.getLevelRenderState().cameraRenderState.pos;
         Matrix3f viewNormal = new Matrix3f(modelView);
-        MultiBufferSource.BufferSource source = MultiBufferSource.immediate(buffer);
         PoseStack poseStack = new PoseStack();
         PoseStack.Pose pose = poseStack.last();
+        DRAWS.clear();
+        TYPES.clear();
+        RenderType lastType = null;
+        StagedVertexBuffer.Draw lastDraw = null;
         for (int i = 0; i < queued; i++) {
             Entry entry = POOL.get(i);
             pose.pose().set(modelView);
@@ -197,9 +206,30 @@ public final class ShaderPackOverlay {
             }
             pose.pose().mul(entry.pose);
             pose.normal().set(viewNormal).mul(entry.normal);
-            entry.renderer.render(pose, source.getBuffer(entry.renderType));
+            if (lastDraw == null || lastType != entry.renderType) {
+                lastType = entry.renderType;
+                lastDraw = buffer.appendDraw(lastType.format(), lastType.primitiveTopology());
+                DRAWS.add(lastDraw);
+                TYPES.add(lastType.prepare());
+            }
+            entry.renderer.render(pose, buffer.getVertexBuilder(lastDraw));
         }
-        source.endBatch();
+        for (int i = 0; i < DRAWS.size(); i++) {
+            buffer.requestIndexCount(DRAWS.get(i));
+        }
+        buffer.upload();
+        try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Nautec shader pack overlay",
+                main.getColorTextureView(), Optional.empty(), main.getDepthTextureView(), OptionalDouble.empty())) {
+            for (int i = 0; i < DRAWS.size(); i++) {
+                StagedVertexBuffer.ExecuteInfo info = buffer.getExecuteInfo(DRAWS.get(i));
+                if (info != null) {
+                    TYPES.get(i).drawFromBuffer(info, pass);
+                }
+            }
+        }
+        buffer.endFrame();
+        DRAWS.clear();
+        TYPES.clear();
         clearQueue();
     }
 

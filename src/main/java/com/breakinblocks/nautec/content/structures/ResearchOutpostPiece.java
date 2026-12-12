@@ -144,9 +144,9 @@ public class ResearchOutpostPiece extends StructurePiece {
                 return NTBlocks.CAST_IRON_BLOCK.get().defaultBlockState();
             }
             if (r < 65) {
-                return Blocks.WAXED_OXIDIZED_CUT_COPPER.defaultBlockState();
+                return Blocks.CUT_COPPER.waxed().oxidized().defaultBlockState();
             }
-            return Blocks.WAXED_WEATHERED_CUT_COPPER.defaultBlockState();
+            return Blocks.CUT_COPPER.waxed().weathered().defaultBlockState();
         }
 
         private BlockState floor(int x, int y, int z) {
@@ -314,8 +314,8 @@ public class ResearchOutpostPiece extends StructurePiece {
                 set(1, y, 13, NTBlocks.CAST_IRON_BLOCK.get().defaultBlockState());
                 set(1, y, 17, NTBlocks.CAST_IRON_BLOCK.get().defaultBlockState());
             }
-            set(1, 1, 14, Blocks.WAXED_COPPER_BULB.defaultBlockState());
-            set(1, 1, 16, Blocks.WAXED_COPPER_BULB.defaultBlockState());
+            set(1, 1, 14, Blocks.COPPER_BULB.waxed().unaffected().defaultBlockState());
+            set(1, 1, 16, Blocks.COPPER_BULB.waxed().unaffected().defaultBlockState());
             container(1, 1, 15, chest(Direction.EAST), NTLootTables.RESEARCH_OUTPOST);
         }
     }

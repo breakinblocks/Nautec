@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:glass_vial"
+        "recipes": "nautec:glass_vial"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

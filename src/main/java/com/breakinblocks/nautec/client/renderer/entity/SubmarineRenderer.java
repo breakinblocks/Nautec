@@ -67,8 +67,8 @@ public class SubmarineRenderer extends GeoEntityRenderer<SubmarineEntity, Entity
     @Override
     protected void applyRotations(RenderPassInfo<EntityRenderState> pass, PoseStack poseStack, float scale) {
         poseStack.translate(0F, SubmarineEntity.PITCH_PIVOT + SubmarineEntity.MODEL_Y_OFFSET, 0F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180F - pass.getOrDefaultGeckolibData(YAW, 0F)));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-pass.getOrDefaultGeckolibData(PITCH, 0F)));
+        poseStack.rotate(Axis.YP.rotationDegrees(180F - pass.getOrDefaultGeckolibData(YAW, 0F)));
+        poseStack.rotate(Axis.XP.rotationDegrees(-pass.getOrDefaultGeckolibData(PITCH, 0F)));
         poseStack.translate(0F, -SubmarineEntity.PITCH_PIVOT, -SubmarineEntity.MODEL_Z_OFFSET);
     }
 

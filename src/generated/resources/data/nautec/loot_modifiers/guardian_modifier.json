@@ -1,15 +1,18 @@
 {
   "type": "neoforge:add_table",
-  "conditions": [
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:entities/guardian"
-    },
-    {
-      "chance": 0.2,
-      "condition": "minecraft:random_chance"
-    }
-  ],
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:entities/guardian"
+      },
+      {
+        "type": "minecraft:random_chance",
+        "chance": 0.2
+      }
+    ]
+  },
   "priority": 0,
   "table": "nautec:entities/guardian"
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:aquarine_wrench"
+        "recipes": "nautec:aquarine_wrench"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.api.sides.SideMode;
 import com.breakinblocks.nautec.api.sides.SideKind;
 import com.breakinblocks.nautec.api.sides.RelativeFace;
@@ -18,7 +19,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -71,7 +71,7 @@ public final class CrateAndCapabilityTests {
                 helper.getLevel().destroyBlock(helper.absolutePos(TARGET), true);
             });
             helper.runAfterDelay(10, () -> {
-                List<ItemEntity> drops = helper.getEntities(EntityType.ITEM, TARGET, 4.0);
+                List<ItemEntity> drops = helper.getEntities(EntityTypes.ITEM, TARGET, 4.0);
                 List<ItemEntity> crateDrops = drops.stream()
                         .filter(entity -> entity.getItem().is(NTBlocks.CRATE.get().asItem()))
                         .toList();
@@ -83,10 +83,10 @@ public final class CrateAndCapabilityTests {
                 ItemStack dropStack = crateDrops.getFirst().getItem();
                 ItemContainerContents contents = dropStack.get(DataComponents.CONTAINER);
                 helper.assertTrue(contents != null, "Dropped crate should carry a CONTAINER component");
-                helper.assertTrue(contents.getStackInSlot(0).is(Items.DIAMOND), "Slot 0 of dropped crate should be diamonds");
-                helper.assertValueEqual(5, contents.getStackInSlot(0).getCount(), "diamond count in dropped crate");
-                helper.assertTrue(contents.getStackInSlot(13).is(Items.EMERALD), "Slot 13 of dropped crate should be emeralds");
-                helper.assertValueEqual(3, contents.getStackInSlot(13).getCount(), "emerald count in dropped crate");
+                helper.assertTrue(contents.getTemplateInSlot(0).orElseThrow().is(Items.DIAMOND), "Slot 0 of dropped crate should be diamonds");
+                helper.assertValueEqual(5, contents.getTemplateInSlot(0).orElseThrow().count(), "diamond count in dropped crate");
+                helper.assertTrue(contents.getTemplateInSlot(13).orElseThrow().is(Items.EMERALD), "Slot 13 of dropped crate should be emeralds");
+                helper.assertValueEqual(3, contents.getTemplateInSlot(13).orElseThrow().count(), "emerald count in dropped crate");
                 helper.succeed();
             });
         });
@@ -101,7 +101,7 @@ public final class CrateAndCapabilityTests {
                 helper.getLevel().destroyBlock(helper.absolutePos(TARGET), true);
             });
             helper.runAfterDelay(10, () -> {
-                List<ItemEntity> crateDrops = helper.getEntities(EntityType.ITEM, TARGET, 4.0).stream()
+                List<ItemEntity> crateDrops = helper.getEntities(EntityTypes.ITEM, TARGET, 4.0).stream()
                         .filter(entity -> entity.getItem().is(NTBlocks.CRATE.get().asItem()))
                         .toList();
                 helper.assertValueEqual(1, crateDrops.size(), "crate item entity count");

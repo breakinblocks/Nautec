@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:laser_purification_smelter"
+        "recipes": "nautec:laser_purification_smelter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

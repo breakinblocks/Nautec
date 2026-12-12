@@ -93,7 +93,7 @@ public final class ClientAcceptanceRegressionTests {
             SonarScanner scanner = new SonarScanner(helper.getLevel(), center, 48);
             scanner.tick();
             helper.assertTrue(!scanner.isDone(), "Fixture must still have distant sections to scan");
-            helper.assertTrue(scanner.collectClusters().stream().anyMatch(cluster -> cluster.box().contains(center.getCenter())),
+            helper.assertTrue(scanner.collectClusters().stream().anyMatch(cluster -> cluster.box().contains(Vec3.atCenterOf(center))),
                     "Nearby ore must be available for reveal before distant sections finish");
             helper.succeed();
         });

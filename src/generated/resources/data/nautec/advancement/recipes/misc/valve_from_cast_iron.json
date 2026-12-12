@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:valve_from_cast_iron"
+        "recipes": "nautec:valve_from_cast_iron"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks;
 
-import com.mojang.serialization.MapCodec;
 import com.breakinblocks.nautec.content.blockentities.LuckyFishingZoneBlockEntity;
 import com.breakinblocks.nautec.registries.NTParticles;
 import net.minecraft.core.BlockPos;
@@ -24,15 +23,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class LuckyFishingZoneBlock extends BaseEntityBlock {
-    public static final MapCodec<LuckyFishingZoneBlock> CODEC = simpleCodec(LuckyFishingZoneBlock::new);
-
     public LuckyFishingZoneBlock(BlockBehaviour.Properties properties) {
         super(properties.replaceable().noLootTable());
-    }
-
-    @Override
-    protected @NotNull MapCodec<LuckyFishingZoneBlock> codec() {
-        return CODEC;
     }
 
     @Override

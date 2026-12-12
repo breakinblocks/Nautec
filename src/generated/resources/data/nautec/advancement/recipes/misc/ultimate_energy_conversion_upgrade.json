@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:ultimate_energy_conversion_upgrade"
+        "recipes": "nautec:ultimate_energy_conversion_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

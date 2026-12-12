@@ -2,7 +2,6 @@ package com.breakinblocks.nautec.content.conduits;
 
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
 import com.breakinblocks.nautec.registries.NTBlocks;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -29,17 +28,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class ConduitTapBlock extends ConduitPartBlock implements EntityBlock {
-    public static final MapCodec<ConduitTapBlock> CODEC = simpleCodec(ConduitTapBlock::new);
     public static final EnumProperty<TapArm>[] ARMS = arms(TapArm.class);
 
     public ConduitTapBlock(Properties properties) {
         super(properties);
         registerDefaultState(withArms(getStateDefinition().any(), TapArm.NONE));
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

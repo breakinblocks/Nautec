@@ -4,7 +4,6 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.LiquidBlockContainer;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -26,15 +25,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class HeldWaterBlock extends Block implements LiquidBlockContainer {
-    public static final MapCodec<HeldWaterBlock> CODEC = simpleCodec(HeldWaterBlock::new);
-
     public HeldWaterBlock(Properties properties) {
-        super(properties.noCollision().noOcclusion().noLootTable().replaceable().pushReaction(PushReaction.DESTROY));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
+        super(properties.noCollision().noOcclusion().noLootTable().replaceable().pushReaction(PushReaction.POPPED));
     }
 
     @Override

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "A": "nautec:aquatic_catalyst",
     "F": "nautec:flawless_prismarine_crystal",

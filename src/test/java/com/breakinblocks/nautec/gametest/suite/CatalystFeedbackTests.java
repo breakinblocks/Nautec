@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.api.blockentities.BeamScan;
 import com.breakinblocks.nautec.content.blockentities.AquaticCatalystBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.MixerBlockEntity;
@@ -59,7 +60,7 @@ public final class CatalystFeedbackTests {
         ItemStack stack = new ItemStack(NTBlocks.PRISMARINE_RELAY.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         BlockPos absolute = helper.absolutePos(against);
-        BlockHitResult hit = new BlockHitResult(absolute.getCenter().relative(face, 0.5), face, absolute, false);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(absolute).relative(face, 0.5), face, absolute, false);
         BlockPlaceContext context = new BlockPlaceContext(helper.getLevel(), player, InteractionHand.MAIN_HAND, stack, hit);
         BlockState state = NTBlocks.PRISMARINE_RELAY.get().getStateForPlacement(context);
         if (state == null) {
@@ -130,7 +131,7 @@ public final class CatalystFeedbackTests {
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.PRISMARINE_CRYSTALS, 4));
             BlockPos absolute = helper.absolutePos(CATALYST_POS);
-            BlockHitResult hit = new BlockHitResult(absolute.getCenter(), Direction.UP, absolute, false);
+            BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(absolute), Direction.UP, absolute, false);
             BlockState state = helper.getLevel().getBlockState(absolute);
             InteractionResult fed = state.useItemOn(player.getMainHandItem(), helper.getLevel(), player, InteractionHand.MAIN_HAND, hit);
             InteractionResult offHand = state.useItemOn(player.getOffhandItem(), helper.getLevel(), player, InteractionHand.OFF_HAND, hit);

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:decorative_prismarine_crystal"
+        "recipes": "nautec:decorative_prismarine_crystal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

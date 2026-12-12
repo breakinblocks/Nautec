@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:impulse_laser_module"
+        "recipes": "nautec:impulse_laser_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "A": "nautec:atlantic_gold_ingot",
     "B": "nautec:prismatic_battery",

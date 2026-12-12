@@ -5,7 +5,6 @@ import com.breakinblocks.nautec.api.blocks.blockentities.LaserBlock;
 import com.breakinblocks.nautec.content.blockentities.CrystalCultivatorBlockEntity;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
 import com.breakinblocks.nautec.utils.ItemUtils;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -43,11 +42,6 @@ public class CrystalCultivatorBlock extends LaserBlock {
     @Override
     public boolean waterloggable() {
         return true;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(CrystalCultivatorBlock::new);
     }
 
     @Override

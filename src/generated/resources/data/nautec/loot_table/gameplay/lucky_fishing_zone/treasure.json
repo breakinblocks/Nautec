@@ -2,7 +2,6 @@
   "type": "minecraft:fishing",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -26,248 +25,206 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "type": "nautec:crate",
-              "function": "minecraft:set_loot_table",
-              "name": "nautec:chests/crate"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:set_loot_table",
+            "loot_table_id": "nautec:chests/crate"
+          },
           "name": "nautec:crate",
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:any_of",
-              "terms": [
-                {
-                  "condition": "minecraft:location_check",
-                  "predicate": {
-                    "biomes": "#minecraft:is_ocean"
-                  }
-                },
-                {
-                  "condition": "nautec:skyblock_option",
-                  "option": "skyblockFishingLoot"
+          "condition": {
+            "type": "minecraft:any_of",
+            "terms": [
+              {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "#minecraft:is_ocean"
                 }
-              ]
-            }
-          ],
+              },
+              {
+                "type": "nautec:skyblock_option",
+                "option": "skyblockFishingLoot"
+              }
+            ]
+          },
           "name": "minecraft:nautilus_shell",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:any_of",
-              "terms": [
-                {
-                  "condition": "minecraft:location_check",
-                  "predicate": {
-                    "biomes": "#minecraft:is_ocean"
-                  }
-                },
-                {
-                  "condition": "nautec:skyblock_option",
-                  "option": "skyblockFishingLoot"
+          "condition": {
+            "type": "minecraft:any_of",
+            "terms": [
+              {
+                "type": "minecraft:location_check",
+                "predicate": {
+                  "biomes": "#minecraft:is_ocean"
                 }
-              ]
-            }
-          ],
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 1.0
               },
-              "function": "minecraft:set_count"
+              {
+                "type": "nautec:skyblock_option",
+                "option": "skyblockFishingLoot"
+              }
+            ]
+          },
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 4,
+              "min": 1
             }
-          ],
+          },
           "name": "nautec:atlantic_gold_nugget",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "nautec:skyblock_option",
-              "option": "skyblockFishingLoot"
-            }
-          ],
+          "condition": {
+            "type": "nautec:skyblock_option",
+            "option": "skyblockFishingLoot"
+          },
           "name": "minecraft:heart_of_the_sea",
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:location_check",
-              "predicate": {
-                "biomes": "#nautec:abyssal"
-              }
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#nautec:abyssal"
             }
-          ],
+          },
           "name": "nautec:abyssal_organ",
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:location_check",
-              "predicate": {
-                "biomes": "#nautec:abyssal"
-              }
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#nautec:abyssal"
             }
-          ],
+          },
           "name": "nautec:budding_prismarine",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:location_check",
-              "predicate": {
-                "biomes": "#nautec:reef"
-              }
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#nautec:reef"
             }
-          ],
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
+          },
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 4,
+              "min": 2
             }
-          ],
+          },
           "name": "nautec:prismarine_crystal_shard",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:location_check",
-              "predicate": {
-                "biomes": "#nautec:reef"
-              }
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#nautec:reef"
             }
-          ],
+          },
           "name": "minecraft:heart_of_the_sea",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:location_check",
-              "predicate": {
-                "biomes": "#nautec:bioluminescent"
-              }
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#nautec:bioluminescent"
             }
-          ],
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 2.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
+          },
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 2,
+              "min": 1
             }
-          ],
+          },
           "name": "nautec:glow_polyp",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:location_check",
-              "predicate": {
-                "biomes": "#nautec:bioluminescent"
-              }
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#nautec:bioluminescent"
             }
-          ],
+          },
           "name": "nautec:aquatic_chip",
           "weight": 4
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:location_check",
-              "predicate": {
-                "biomes": "#nautec:vents"
-              }
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#nautec:vents"
             }
-          ],
+          },
           "name": "nautec:laser_channeling_coil",
           "weight": 6
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:location_check",
-              "predicate": {
-                "biomes": "#nautec:vents"
-              }
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#nautec:vents"
             }
-          ],
+          },
           "name": "minecraft:blaze_powder",
           "weight": 8
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:location_check",
-              "predicate": {
-                "biomes": "#nautec:abyssal"
-              }
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#nautec:abyssal"
             }
-          ],
-          "functions": [
-            {
-              "entity": "minecraft:squid",
-              "function": "nautec:catch_as_entity"
-            }
-          ],
+          },
+          "modifier": {
+            "type": "nautec:catch_as_entity",
+            "entity": "minecraft:squid"
+          },
           "name": "minecraft:ink_sac",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:location_check",
-              "predicate": {
-                "biomes": "#nautec:bioluminescent"
-              }
+          "condition": {
+            "type": "minecraft:location_check",
+            "predicate": {
+              "biomes": "#nautec:bioluminescent"
             }
-          ],
-          "functions": [
-            {
-              "entity": "nautec:lantern_jelly",
-              "function": "nautec:catch_as_entity"
-            }
-          ],
+          },
+          "modifier": {
+            "type": "nautec:catch_as_entity",
+            "entity": "nautec:lantern_jelly"
+          },
           "name": "nautec:luminous_membrane",
           "weight": 3
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "nautec:gameplay/lucky_fishing_zone/treasure"

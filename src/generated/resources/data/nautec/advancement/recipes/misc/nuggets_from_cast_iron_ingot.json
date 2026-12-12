@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:nuggets_from_cast_iron_ingot"
+        "recipes": "nautec:nuggets_from_cast_iron_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

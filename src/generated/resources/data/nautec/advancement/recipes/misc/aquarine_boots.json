@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:aquarine_boots"
+        "recipes": "nautec:aquarine_boots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

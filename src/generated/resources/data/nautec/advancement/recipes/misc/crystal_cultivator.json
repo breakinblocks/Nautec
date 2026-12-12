@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:crystal_cultivator"
+        "recipes": "nautec:crystal_cultivator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

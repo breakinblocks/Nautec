@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.menus;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.nautec.api.menu.NTAbstractContainerMenu;
 import com.breakinblocks.nautec.content.reservoir.DeepSeaReservoirBlockEntity;
 import com.breakinblocks.nautec.content.reservoir.ReservoirTank;
@@ -136,7 +137,7 @@ public class DeepSeaReservoirMenu extends AbstractContainerMenu {
             return false;
         }
         long voided = blockEntity.downgrade();
-        player.getInventory().placeItemBackInInventory(new ItemStack(upgradeFor(tier)));
+        player.getInventory().placeItemBackInInventory(new ItemStack(upgradeFor(tier)), Prediction.SERVER_ONLY);
         if (voided > 0) {
             player.sendOverlayMessage(Component.translatable("nautec.deep_sea_reservoir.voided", ReservoirText.buckets(voided))
                     .withStyle(ChatFormatting.GOLD));

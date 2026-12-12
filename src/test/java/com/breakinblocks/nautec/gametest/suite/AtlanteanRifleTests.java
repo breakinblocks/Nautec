@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.items.AtlanteanRifleItem;
@@ -35,7 +36,7 @@ public final class AtlanteanRifleTests {
     public static void register(NTTestRegistrar r) {
         r.add("atlantean_rifle/beam_hits_through_the_hurt_cooldown", 20, 1, helper -> {
             ServerLevel level = helper.getLevel();
-            IronGolem target = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, TARGET);
+            IronGolem target = helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, TARGET);
             Player shooter = shooter(helper, fullRifle());
             float before = target.getHealth();
 
@@ -73,7 +74,7 @@ public final class AtlanteanRifleTests {
             }
 
             ServerLevel level = helper.getLevel();
-            IronGolem target = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, TARGET);
+            IronGolem target = helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, TARGET);
             ItemStack stack = fullRifle();
             Player shooter = shooter(helper, stack);
             AtlanteanRifleItem rifle = NTItems.ATLANTEAN_RIFLE.get();
@@ -106,7 +107,7 @@ public final class AtlanteanRifleTests {
 
         r.add("atlantean_rifle/infinity_halves_the_power_draw", 20, 1, helper -> {
             ServerLevel level = helper.getLevel();
-            helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, TARGET);
+            helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, TARGET);
             ItemStack stack = fullRifle();
             Holder<Enchantment> infinity = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.INFINITY);
             stack.enchant(infinity, 1);
@@ -125,7 +126,7 @@ public final class AtlanteanRifleTests {
 
         r.add("atlantean_rifle/charge_up_neither_fires_nor_draws", 20, 1, helper -> {
             ServerLevel level = helper.getLevel();
-            IronGolem target = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, TARGET);
+            IronGolem target = helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, TARGET);
             ItemStack stack = fullRifle();
             Player shooter = shooter(helper, stack);
             int before = stored(stack);
@@ -148,7 +149,7 @@ public final class AtlanteanRifleTests {
 
         r.add("atlantean_rifle/an_empty_buffer_refuses_to_fire", 20, 1, helper -> {
             ServerLevel level = helper.getLevel();
-            IronGolem target = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, TARGET);
+            IronGolem target = helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, TARGET);
             ItemStack stack = new ItemStack(NTItems.ATLANTEAN_RIFLE.get());
             int trickle = NTConfig.rifleBaseDrain / 2;
             stack.set(NTDataComponents.POWER, new ComponentPowerStorage(trickle, NTConfig.riflePowerCapacity, 0F));

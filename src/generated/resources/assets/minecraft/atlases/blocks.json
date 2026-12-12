@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:directory",
+      "prefix": "fluid/",
+      "source": "fluid"
+    },
+    {
+      "type": "minecraft:directory",
+      "prefix": "augments/",
+      "source": "augments"
+    },
+    {
+      "type": "minecraft:directory",
+      "prefix": "entity/",
+      "source": "entity"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/bamboo"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/cocoa_beans"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/glow_berries"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/sea_pickle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:item/sugar_cane"
+    }
+  ]
+}

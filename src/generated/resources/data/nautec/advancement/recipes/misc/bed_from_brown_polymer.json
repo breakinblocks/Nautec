@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:bed_from_brown_polymer"
+        "recipes": "nautec:bed_from_brown_polymer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

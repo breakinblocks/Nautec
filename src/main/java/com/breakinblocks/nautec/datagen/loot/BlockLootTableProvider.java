@@ -1,5 +1,7 @@
 package com.breakinblocks.nautec.datagen.loot;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import com.breakinblocks.nautec.data.NTDataComponents;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -10,9 +12,8 @@ import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTItems;
 import com.breakinblocks.nautec.registries.NTMultiblocks;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
-import net.minecraft.advancements.criterion.StatePropertiesPredicate;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.flag.FeatureFlags;
@@ -27,9 +28,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
+import net.minecraft.data.loot.LootTableSubProvider;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
@@ -40,8 +40,8 @@ public class BlockLootTableProvider extends BlockLootSubProvider {
 
     private final Set<Block> knownBlocks = new ReferenceOpenHashSet<>();
 
-    public BlockLootTableProvider(HolderLookup.Provider pRegistries) {
-        super(Collections.emptySet(), FeatureFlags.VANILLA_SET, pRegistries);
+    public BlockLootTableProvider(LootTableSubProvider.Context output) {
+        super(Collections.emptySet(), FeatureFlags.VANILLA_SET, output);
     }
 
     @Override
@@ -56,21 +56,21 @@ public class BlockLootTableProvider extends BlockLootSubProvider {
     }
 
     private void dropKeepingPlant(Block block) {
-        add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+        add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .add(LootItem.lootTableItem(block)
                         .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
                                 .include(NTDataComponents.BIOME_TANK_PLANT.get()))))));
     }
 
     private void dropKeepingEnergy(Block block) {
-        add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+        add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .add(LootItem.lootTableItem(block)
                         .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
                                 .include(NTDataComponents.STORED_FE.get()))))));
     }
 
     private void dropKeepingLink(Block block) {
-        add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+        add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .add(LootItem.lootTableItem(block)
                         .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
                                 .include(NTDataComponents.RESONANT_LINK.get()))))));
@@ -78,6 +78,14 @@ public class BlockLootTableProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
+        add(NTBlocks.CRATE.get(), LootTable.lootTable().withPool(LootPool.lootPool()
+                .setRolls(ContextIntProviders.exactly(1))
+                .add(LootItem.lootTableItem(NTBlocks.CRATE.get())
+                        .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
+                                .include(DataComponents.CUSTOM_NAME)
+                                .include(DataComponents.CONTAINER)
+                                .include(DataComponents.LOCK)
+                                .include(DataComponents.CONTAINER_LOOT)))));
         prismarineSand(NTBlocks.PRISMARINE_SAND.get());
         dropSelf(NTBlocks.AQUATIC_CATALYST.get());
         dropSelf(NTBlocks.ADVANCED_AQUATIC_CATALYST.get());
@@ -124,7 +132,7 @@ public class BlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(NTBlocks.POLISHED_PRISMARINE.get());
         dropSelf(NTBlocks.MIXER.get());
         dropSelf(NTBlocks.OSMOSIS_FILTER.get());
-        add(NTBlocks.DEEP_SEA_RESERVOIR.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+        add(NTBlocks.DEEP_SEA_RESERVOIR.get(), LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
                 .add(LootItem.lootTableItem(NTBlocks.DEEP_SEA_RESERVOIR.get())
                         .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
                                 .include(NTDataComponents.RESERVOIR_FLUID.get())
@@ -195,12 +203,12 @@ public class BlockLootTableProvider extends BlockLootSubProvider {
 
         add(NTBlocks.BUDDING_PRISMARINE.get(), block -> createSilkTouchDispatchTable(block,
                 this.applyExplosionDecay(block, LootItem.lootTableItem(NTItems.PRISMARINE_CRYSTAL_SHARD.get())
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(4.0F, 6.0F))))));
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(4, 6))))));
         add(NTBlocks.PRISMARINE_CLUSTER.get(), block -> createSilkTouchDispatchTable(block,
                 this.applyExplosionDecay(block, LootItem.lootTableItem(NTItems.PRISMARINE_CRYSTAL_SHARD.get())
-                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2.0F)))
-                        .apply(ApplyBonusCount.addOreBonusCount(this.registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE)))
-                        .when(this.hasSilkTouch().invert()))));
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
+                        .apply(ApplyBonusCount.addOreBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE)))
+                        .when(this.doesNotHaveSilkTouch()))));
         add(NTBlocks.SMALL_PRISMARINE_BUD.get(), this::createSilkTouchOnlyTable);
         add(NTBlocks.MEDIUM_PRISMARINE_BUD.get(), this::createSilkTouchOnlyTable);
         add(NTBlocks.LARGE_PRISMARINE_BUD.get(), this::createSilkTouchOnlyTable);
@@ -216,7 +224,7 @@ public class BlockLootTableProvider extends BlockLootSubProvider {
 
     protected LootTable.Builder industrialBioReactorPartDrop(Block block) {
         Map<Integer, Block> definition = NTMultiblocks.INDUSTRIAL_BIO_REACTOR.get().getDefinition();
-        LootPool.Builder builder = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F));
+        LootPool.Builder builder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1));
         for (int layer = 0; layer < IndustrialBioReactorMultiblock.HEIGHT; layer++) {
             for (int cell = 0; cell < IndustrialBioReactorMultiblock.SIZE * IndustrialBioReactorMultiblock.SIZE; cell++) {
                 int key = IndustrialBioReactorMultiblock.keyAt(layer, cell);
@@ -224,8 +232,7 @@ public class BlockLootTableProvider extends BlockLootSubProvider {
                     continue;
                 }
                 builder.add(LootItem.lootTableItem(definition.get(key))
-                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                        .when(MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties()
                                         .hasProperty(IndustrialBioReactorMultiblock.LAYER, layer)
                                         .hasProperty(IndustrialBioReactorMultiblock.CELL, cell))));
             }
@@ -237,13 +244,12 @@ public class BlockLootTableProvider extends BlockLootSubProvider {
             Block block, IntegerProperty property, Map<Integer, Block> drops
     ) {
         LootPool.Builder builder = LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1.0F));
+                .setRolls(ContextIntProviders.exactly(1));
 
         for (Integer key : drops.keySet().stream().sorted().toList()) {
             builder.add(LootItem.lootTableItem(drops.get(key))
                     .when(
-                            LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(property, key))
+                            MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(property, key))
                     ));
         }
 
@@ -261,13 +267,12 @@ public class BlockLootTableProvider extends BlockLootSubProvider {
             Block block, Property<T> property, Map<T, Block> drops
     ) {
         LootPool.Builder builder = LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1.0F));
+                .setRolls(ContextIntProviders.exactly(1));
 
         for (T key : drops.keySet().stream().sorted().toList()) {
             builder.add(LootItem.lootTableItem(drops.get(key))
                     .when(
-                            LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                    .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(property, key))
+                            MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(property, key))
                     ));
         }
 
@@ -282,7 +287,7 @@ public class BlockLootTableProvider extends BlockLootSubProvider {
 
 
     protected void prismarineSand(Block prismarineSandOre) {
-        HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+        HolderGetter<Enchantment> registrylookup = this.enchantments;
 
         add(
                 prismarineSandOre,
@@ -290,23 +295,23 @@ public class BlockLootTableProvider extends BlockLootSubProvider {
                         .withPool(
                                 LootPool.lootPool()
                                         .add(LootItem.lootTableItem(prismarineSandOre))
-                                        .apply(SetItemCountFunction.setCount(new ConstantValue(1)))
+                                        .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)))
                                         .when(this.hasSilkTouch())
                         )
                         .withPool(
                                 LootPool.lootPool()
-                                        .setRolls(ConstantValue.exactly(1.0F))
+                                        .setRolls(ContextIntProviders.exactly(1))
                                         .add(LootItem.lootTableItem(Items.PRISMARINE_SHARD)
-                                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F)))
+                                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4)))
                                                 .apply(ApplyBonusCount.addUniformBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))
                                         )
                                         .when(this.doesNotHaveSilkTouch())
                         )
                         .withPool(
                                 LootPool.lootPool()
-                                        .setRolls(ConstantValue.exactly(1.0F))
+                                        .setRolls(ContextIntProviders.exactly(1))
                                         .add(LootItem.lootTableItem(Items.PRISMARINE_CRYSTALS)
-                                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F)))
+                                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4)))
                                                 .apply(ApplyBonusCount.addUniformBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))
                                         )
                                         .when(this.doesNotHaveSilkTouch())
@@ -318,12 +323,11 @@ public class BlockLootTableProvider extends BlockLootSubProvider {
             Block block, IntegerProperty partIndex, Map<Integer, Block> index2blocks
     ) {
         LootPool.Builder builder = LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1.0F));
+                .setRolls(ContextIntProviders.exactly(1));
         Integer last = partIndex.getPossibleValues().stream().toList().getLast();
         for (int i = 0; i < last; i++) {
             builder.add(LootItem.lootTableItem(index2blocks.get(i))
-                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(partIndex, i))));
+                    .when(MatchBlock.blockMatches(this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(partIndex, i))));
         }
         return LootTable.lootTable()
                 .withPool(

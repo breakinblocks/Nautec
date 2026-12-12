@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.content.blockentities.LaserJunctionBlockEntity;
 import com.breakinblocks.nautec.content.blocks.BeamFaces;
 import com.breakinblocks.nautec.content.blocks.PrismarineLaserRelayBlock;
@@ -64,7 +65,7 @@ public final class BeamFacesTests {
             for (BlockPos pos : new BlockPos[]{POS, POS.east(2)}) {
                 BlockPos abs = helper.absolutePos(pos);
                 InteractionResult result = helper.getBlockState(pos).useWithoutItem(helper.getLevel(), player,
-                        new BlockHitResult(abs.getCenter(), Direction.UP, abs, false));
+                        new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false));
                 helper.assertTrue(result.consumesAction(), "an empty hand is taken by " + helper.getBlockState(pos).getBlock().getName().getString());
             }
             helper.succeed();

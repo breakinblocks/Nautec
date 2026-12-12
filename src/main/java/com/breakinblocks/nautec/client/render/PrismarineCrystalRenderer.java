@@ -66,14 +66,14 @@ public final class PrismarineCrystalRenderer {
         poseStack.translate(0F, bob, 0F);
 
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(shellYaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(shellYaw));
         JsonMesh.submitTranslucent(poseStack, collector, JsonMesh.PRISMARINE_CRYSTAL.part("shell"), NTRenderTypes.crystalShell(TEXTURE), shellColor, world);
         poseStack.popPose();
 
         JsonMesh.Part core = JsonMesh.PRISMARINE_CRYSTAL.part("core");
         poseStack.pushPose();
         poseStack.translate(core.origin().x(), core.origin().y(), core.origin().z());
-        poseStack.mulPose(Axis.YP.rotationDegrees(-ticks * 1.1F * (1F + enriched) - phase * Mth.RAD_TO_DEG));
+        poseStack.rotate(Axis.YP.rotationDegrees(-ticks * 1.1F * (1F + enriched) - phase * Mth.RAD_TO_DEG));
         float pulse = 1F + Mth.sin(ticks * 0.11F + phase) * 0.04F;
         poseStack.scale(pulse, 1F, pulse);
         JsonMesh.submitTranslucent(poseStack, collector, core, NTRenderTypes.crystalCore(TEXTURE),
@@ -96,8 +96,8 @@ public final class PrismarineCrystalRenderer {
             float orbit = s.start + phase + ticks * 0.012F * Math.signum(s.spin);
             poseStack.pushPose();
             poseStack.translate(Mth.cos(orbit) * s.radius, s.height + Mth.sin(ticks * 0.06F + s.start) * 0.08F, Mth.sin(orbit) * s.radius);
-            poseStack.mulPose(Axis.YP.rotation(ticks * 0.04F * s.spin));
-            poseStack.mulPose(Axis.ZP.rotation(s.tilt));
+            poseStack.rotate(Axis.YP.rotation(ticks * 0.04F * s.spin));
+            poseStack.rotate(Axis.ZP.rotation(s.tilt));
             poseStack.scale(s.scale, s.scale, s.scale);
             JsonMesh.submitTranslucent(poseStack, collector, shard, NTRenderTypes.crystalShell(TEXTURE), shellColor, world);
             poseStack.popPose();

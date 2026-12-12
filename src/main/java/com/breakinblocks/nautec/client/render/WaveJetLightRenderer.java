@@ -1,14 +1,13 @@
 package com.breakinblocks.nautec.client.render;
 
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.items.WaveJetSpotlight;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -19,10 +18,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.event.GameShuttingDownEvent;
-import org.jetbrains.annotations.Nullable;
 
 @EventBusSubscriber(modid = Nautec.MODID, value = Dist.CLIENT)
 public final class WaveJetLightRenderer {
@@ -54,10 +49,8 @@ public final class WaveJetLightRenderer {
         }
     }
 
-    private static @Nullable ByteBufferBuilder renderBuffer;
-
     @SubscribeEvent
-    public static void render(RenderLevelStageEvent.AfterLevel event) {
+    public static void onSubmitGeometry(SubmitCustomGeometryEvent event) {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
         if (level == null) {
@@ -66,41 +59,12 @@ public final class WaveJetLightRenderer {
 
         Vec3 cameraPos = event.getLevelRenderState().cameraRenderState.pos;
         float partialTick = minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-        PoseStack poseStack = new PoseStack();
-        poseStack.last().pose().set(event.getModelViewMatrix());
-
-        MultiBufferSource.BufferSource source = null;
         for (Player player : level.players()) {
             if (WaveJetSpotlight.litWaveJet(player) == null) {
                 continue;
             }
-            if (source == null) {
-                if (renderBuffer == null) {
-                    renderBuffer = new ByteBufferBuilder(4096);
-                }
-                source = MultiBufferSource.immediate(renderBuffer);
-            }
-            renderCone(level, player, poseStack.last(), source.getBuffer(NTRenderTypes.spotlightCone()), cameraPos, partialTick);
-        }
-        if (source != null) {
-            source.endBatch();
-        }
-    }
-
-    @SubscribeEvent
-    public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
-        close();
-    }
-
-    @SubscribeEvent
-    public static void onShutdown(GameShuttingDownEvent event) {
-        close();
-    }
-
-    private static void close() {
-        if (renderBuffer != null) {
-            renderBuffer.close();
-            renderBuffer = null;
+            event.getSubmitNodeCollector().submitCustomGeometry(event.getPoseStack(), NTRenderTypes.spotlightCone(),
+                    (pose, buffer) -> renderCone(level, player, pose, buffer, cameraPos, partialTick));
         }
     }
 

@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.distributor;
 
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.sides.SideKind;
@@ -137,7 +138,7 @@ public class DistributorBlockEntity extends ContainerBlockEntity implements Menu
                 return LinkResult.UNLINKED;
             }
         }
-        if (pos.getCenter().distanceTo(worldPosition.getCenter()) > NTConfig.distributorRange) {
+        if (Vec3.atCenterOf(pos).distanceTo(Vec3.atCenterOf(worldPosition)) > NTConfig.distributorRange) {
             return LinkResult.TOO_FAR;
         }
         if (links.size() >= NTConfig.distributorMaxLinks) {

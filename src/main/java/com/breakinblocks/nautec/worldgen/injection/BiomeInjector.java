@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.worldgen.injection;
 
+import net.neoforged.neoforge.data.loading.DatagenModLoader;
 import com.mojang.datafixers.util.Pair;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.Nautec;
@@ -20,6 +21,9 @@ public final class BiomeInjector {
     public static Climate.ParameterList<Holder<Biome>> inject(MultiNoiseBiomeSourceParameterList.Preset preset,
                                                               Climate.ParameterList<Holder<Biome>> vanilla,
                                                               HolderGetter<Biome> biomes) {
+        if (DatagenModLoader.isRunningDataGen()) {
+            return vanilla;
+        }
         if (!NTConfig.biomeInjectionEnabled() || !NTConfig.injectableWorldPresets().contains(preset.id().toString())) {
             return vanilla;
         }

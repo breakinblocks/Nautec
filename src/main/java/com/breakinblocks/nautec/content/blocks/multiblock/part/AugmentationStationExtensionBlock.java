@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks.multiblock.part;
 
-import com.mojang.serialization.MapCodec;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.LaserBlock;
 import com.breakinblocks.nautec.api.multiblocks.Multiblock;
@@ -42,11 +41,6 @@ public class AugmentationStationExtensionBlock extends LaserBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder.add(BlockStateProperties.HORIZONTAL_FACING, Multiblock.FORMED));
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(AugmentationStationExtensionBlock::new);
     }
 
     @Override

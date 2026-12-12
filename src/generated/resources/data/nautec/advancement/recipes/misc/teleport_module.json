@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:teleport_module"
+        "recipes": "nautec:teleport_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.items;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.registries.NTItems;
 import net.minecraft.ChatFormatting;
@@ -40,7 +41,7 @@ public final class WaveJetHands {
         WaveJetSpotlight.extinguish(player);
 
         if (!stow(player, waveJet, crowded)) {
-            player.drop(waveJet, false);
+            player.drop(waveJet, false, Prediction.SERVER_ONLY);
         }
 
         if (player instanceof ServerPlayer serverPlayer) {

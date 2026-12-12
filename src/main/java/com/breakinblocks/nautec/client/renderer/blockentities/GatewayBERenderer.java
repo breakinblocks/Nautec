@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.renderer.blockentities;
 
+import net.minecraft.util.LightCoordsUtil;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.api.client.renderer.blockentities.NTBERenderer;
 import com.breakinblocks.nautec.api.gateways.GatewayAddress;
@@ -11,7 +12,6 @@ import com.breakinblocks.nautec.content.blockentities.GatewayBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
@@ -65,7 +65,7 @@ public class GatewayBERenderer extends NTBERenderer<GatewayBlockEntity, GatewayB
         state.open = gateway.isOpen();
         state.front = gateway.getFront();
         state.address = gateway.getAddress();
-        state.light = LevelRenderer.getLightCoords(gateway.getLevel(), gateway.getBlockPos().above(GatewayRing.CENTRE));
+        state.light = LightCoordsUtil.getLightCoords(gateway.getLevel(), gateway.getBlockPos().above(GatewayRing.CENTRE));
         state.rippleCount = 0;
         for (GatewayBlockEntity.Ripple ripple : gateway.getRipples()) {
             int o = state.rippleCount * 3;
@@ -90,7 +90,7 @@ public class GatewayBERenderer extends NTBERenderer<GatewayBlockEntity, GatewayB
         poseStack.pushPose();
         poseStack.translate(0.5, GatewayRing.CENTRE + 0.5, 0.5);
         Vec3 normal = GatewayRing.normal(state.front);
-        poseStack.mulPose(Axis.YP.rotation((float) Math.atan2(normal.x, normal.z)));
+        poseStack.rotate(Axis.YP.rotation((float) Math.atan2(normal.x, normal.z)));
 
         JsonMesh mesh = JsonMesh.GATEWAY_RING;
         int glowColor = ((int) (Mth.clamp(energy, 0F, 1F) * 255F) << 24) | 0x52E8FF;
@@ -99,7 +99,7 @@ public class GatewayBERenderer extends NTBERenderer<GatewayBlockEntity, GatewayB
         JsonMesh.submitTranslucent(poseStack, collector, mesh.part("frame"), NTRenderTypes.gatewayGlow(TEXTURE), glowColor, true);
 
         poseStack.pushPose();
-        poseStack.mulPose(Axis.ZP.rotationDegrees(trackAngle(state)));
+        poseStack.rotate(Axis.ZP.rotationDegrees(trackAngle(state)));
         JsonMesh.submitLit(poseStack, collector, mesh.part("track"), RenderTypes.entityCutout(TEXTURE), 0xFFFFFFFF, state.light, OverlayTexture.NO_OVERLAY);
         JsonMesh.submitTranslucent(poseStack, collector, mesh.part("track"), NTRenderTypes.gatewayGlow(TEXTURE), glowColor, true);
         poseStack.popPose();
@@ -156,7 +156,7 @@ public class GatewayBERenderer extends NTBERenderer<GatewayBlockEntity, GatewayB
         int dye = slot >= 0 ? 0xFF000000 | dyeColour(state.address.slots().get(slot)) : IDLE_CHEVRON;
 
         poseStack.pushPose();
-        poseStack.mulPose(Axis.ZP.rotationDegrees(40F * chevron));
+        poseStack.rotate(Axis.ZP.rotationDegrees(40F * chevron));
         JsonMesh.submitLit(poseStack, collector, mesh.part("chevron"), RenderTypes.entityCutout(TEXTURE), 0xFFFFFFFF, state.light, OverlayTexture.NO_OVERLAY);
 
         int glassAlpha = (int) Mth.lerp(lit, 140F, 255F);

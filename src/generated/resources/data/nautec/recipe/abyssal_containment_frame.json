@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "A": "nautec:abyssal_organ",
     "H": "nautec:eldritch_heart",

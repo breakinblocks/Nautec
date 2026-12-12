@@ -78,7 +78,7 @@ public class AquarineArmorItem extends Item implements IPowerItem {
     }
 
     @Override
-    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
+    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<ItemStack> onBroken) {
         if (stack.getItem() instanceof IPowerItem poweredTool) {
             IPowerStorage energyStorage = stack.getCapability(NTCapabilities.PowerStorage.ITEM);
             if (energyStorage == null) return amount;

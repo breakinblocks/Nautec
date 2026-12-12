@@ -1,15 +1,18 @@
 {
   "type": "nautec:add_item",
-  "conditions": [
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:archaeology/ocean_ruin_warm"
-    },
-    {
-      "chance": 0.05,
-      "condition": "minecraft:random_chance"
-    }
-  ],
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:archaeology/ocean_ruin_warm"
+      },
+      {
+        "type": "minecraft:random_chance",
+        "chance": 0.05
+      }
+    ]
+  },
   "item": {
     "components": {
       "minecraft:container_loot": {

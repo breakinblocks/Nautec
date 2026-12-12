@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:aquamarine_structural_glass"
+        "recipes": "nautec:aquamarine_structural_glass"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

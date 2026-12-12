@@ -2,7 +2,7 @@ package com.breakinblocks.nautec.worldgen.feature;
 
 import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTLootTables;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -18,20 +18,25 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class GlowGrottoFeature extends Feature<NoneFeatureConfiguration> {
+public final class GlowGrottoFeature implements Feature {
+    public static final GlowGrottoFeature INSTANCE = new GlowGrottoFeature();
+    public static final MapCodec<GlowGrottoFeature> CODEC = MapCodec.unit(INSTANCE);
     private static final int ATTEMPTS = 4;
     private static final int SPREAD = 4;
 
-    public GlowGrottoFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    private GlowGrottoFeature() {
+    }
+
+    @Override
+    public MapCodec<GlowGrottoFeature> codec() {
+        return CODEC;
     }
 
     private static boolean carvable(BlockState state) {
@@ -41,10 +46,7 @@ public class GlowGrottoFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        BlockPos origin = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
         for (int attempt = 0; attempt < ATTEMPTS; attempt++) {
             BlockPos column = origin;
             if (attempt > 0) {

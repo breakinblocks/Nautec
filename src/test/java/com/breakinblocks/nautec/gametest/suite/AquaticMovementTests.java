@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.content.entities.mobs.AbyssalMaw;
 import com.breakinblocks.nautec.registries.NTEntities;
 import net.minecraft.core.BlockPos;
@@ -76,7 +77,7 @@ public final class AquaticMovementTests {
 
     private static void keepsBiting(GameTestHelper helper) {
         tank(helper);
-        Pig prey = helper.spawn(EntityType.PIG, new BlockPos(4, 1, 4));
+        Pig prey = helper.spawn(EntityTypes.PIG, new BlockPos(4, 1, 4));
         prey.setNoAi(true);
         prey.setPersistenceRequired();
         prey.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500.0);
@@ -104,7 +105,7 @@ public final class AquaticMovementTests {
 
     private static void pursuesAndBites(GameTestHelper helper) {
         tank(helper);
-        Pig prey = helper.spawn(EntityType.PIG, new BlockPos(6, 1, 6));
+        Pig prey = helper.spawn(EntityTypes.PIG, new BlockPos(6, 1, 6));
         prey.setNoAi(true);
         prey.setPersistenceRequired();
         AbyssalMaw maw = helper.spawn(NTEntities.ABYSSAL_MAW.get(), new BlockPos(2, 5, 2));

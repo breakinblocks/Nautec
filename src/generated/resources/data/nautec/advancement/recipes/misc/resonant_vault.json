@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:resonant_vault"
+        "recipes": "nautec:resonant_vault"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

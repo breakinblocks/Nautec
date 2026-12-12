@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:ender_coil_arm"
+        "recipes": "nautec:ender_coil_arm"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:tidal_rotor"
+        "recipes": "nautec:tidal_rotor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

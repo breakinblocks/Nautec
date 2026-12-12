@@ -1,10 +1,10 @@
 package com.breakinblocks.nautec.content.resonance;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.ContainerBlock;
 import com.breakinblocks.nautec.content.conduits.ConduitUpgradeItem;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -130,7 +130,7 @@ public class ResonanceNodeBlock extends ContainerBlock implements SimpleWaterlog
         ItemStack previous = node.swapUpgrade(stack.copyWithCount(1));
         stack.consume(1, player);
         if (!previous.isEmpty()) {
-            player.getInventory().placeItemBackInInventory(previous);
+            player.getInventory().placeItemBackInInventory(previous, Prediction.SERVER_ONLY);
         }
         player.sendOverlayMessage(Component.translatable("nautec.resonance_node.upgrade.fitted", name,
                 ResonanceNodeBlockEntity.limitText(upgrade.tier())).withStyle(ChatFormatting.AQUA));
@@ -152,7 +152,7 @@ public class ResonanceNodeBlock extends ContainerBlock implements SimpleWaterlog
             }
             if (player.isSecondaryUseActive() && !node.getUpgrade().isEmpty()) {
                 ItemStack removed = node.swapUpgrade(ItemStack.EMPTY);
-                player.getInventory().placeItemBackInInventory(removed);
+                player.getInventory().placeItemBackInInventory(removed, Prediction.SERVER_ONLY);
                 player.sendOverlayMessage(Component.translatable("nautec.resonance_node.upgrade.removed", removed.getHoverName(),
                         ResonanceNodeBlockEntity.limitText(0)).withStyle(ChatFormatting.GRAY));
                 level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 0.8F, 1.0F);
@@ -164,8 +164,4 @@ public class ResonanceNodeBlock extends ContainerBlock implements SimpleWaterlog
         return InteractionResult.SUCCESS;
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(ResonanceNodeBlock::new);
-    }
 }

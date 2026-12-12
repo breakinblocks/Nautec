@@ -27,7 +27,7 @@ public final class ResonantLights {
                               float frontZ, float bottom, float top) {
         poseStack.pushPose();
         poseStack.translate(0.5, 0, 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180 - facing.toYRot()));
+        poseStack.rotate(Axis.YP.rotationDegrees(180 - facing.toYRot()));
         poseStack.translate(-0.5, 0, -0.5);
         int[] colours = new int[GatewayAddress.SLOTS];
         for (int slot = 0; slot < GatewayAddress.SLOTS; slot++) {

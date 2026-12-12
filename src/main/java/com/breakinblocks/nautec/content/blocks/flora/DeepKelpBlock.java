@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks.flora;
 
-import com.mojang.serialization.MapCodec;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.registries.NTBlocks;
 import net.minecraft.core.BlockPos;
@@ -27,16 +26,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class DeepKelpBlock extends GrowingPlantHeadBlock implements LiquidBlockContainer {
-    public static final MapCodec<DeepKelpBlock> CODEC = simpleCodec(DeepKelpBlock::new);
     private static final VoxelShape SHAPE = Block.column(16.0, 0.0, 9.0);
 
     public DeepKelpBlock(BlockBehaviour.Properties properties) {
         super(properties, Direction.UP, SHAPE, true, 0.14);
-    }
-
-    @Override
-    protected @NotNull MapCodec<DeepKelpBlock> codec() {
-        return CODEC;
     }
 
     @Override

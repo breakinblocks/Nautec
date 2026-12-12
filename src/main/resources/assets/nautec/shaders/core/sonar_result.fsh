@@ -1,4 +1,5 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
 // Adapted from Scannable Reforged 1.0.1 (MIT); see LICENSE-SCANNABLE.
 // Animated shimmer drawn over each scan-result box (additive): horizontal scanlines that scroll
@@ -16,10 +17,10 @@ layout(std140) uniform Globals {
     int UseRgss;
 };
 
-in vec2 texCoord0;
-in vec4 vertexColor;
+layout(location = 0) in vec2 texCoord0;
+layout(location = 1) in vec4 vertexColor;
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 
 void main() {
     float time = GameTime * 1200.0;

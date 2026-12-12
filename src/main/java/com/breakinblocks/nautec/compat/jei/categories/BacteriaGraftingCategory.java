@@ -13,7 +13,6 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -52,7 +51,7 @@ public class BacteriaGraftingCategory extends AbstractRecipeCategory<BacteriaGra
     public void createRecipeExtras(IRecipeExtrasBuilder builder, GraftingRecipe recipe, IFocusGroup focuses) {
         builder.addText(Component.translatable("nautec.jei.only_in", recipe.val.biome().location().toString()), getWidth(), Minecraft.getInstance().font.lineHeight)
                 .setPosition(0, 0)
-                .setColor(0xFF000000 | ChatFormatting.DARK_GRAY.getColor())
+                .setColor(0xFF555555)
                 .setShadow(false);
     }
 

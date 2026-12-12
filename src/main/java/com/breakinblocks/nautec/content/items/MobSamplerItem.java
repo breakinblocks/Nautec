@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.items;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.data.NTDataComponents;
 import com.breakinblocks.nautec.registries.NTItems;
@@ -26,15 +27,6 @@ import java.util.function.Consumer;
 public class MobSamplerItem extends Item {
     public MobSamplerItem(Properties properties) {
         super(properties);
-    }
-
-    // Handle the precise interaction before a mob opens its own menu or trades.
-    @SubscribeEvent
-    public static void onSampleEntity(PlayerInteractEvent.EntityInteractSpecific event) {
-        if (event.getItemStack().getItem() instanceof MobSamplerItem && event.getTarget() instanceof LivingEntity target) {
-            event.setCanceled(true);
-            event.setCancellationResult(sample(event.getItemStack(), event.getEntity(), target, event.getHand()));
-        }
     }
 
     @SubscribeEvent
@@ -69,7 +61,7 @@ public class MobSamplerItem extends Item {
         if (stack.isEmpty()) {
             player.setItemInHand(hand, sample);
         } else if (!player.getInventory().add(sample)) {
-            player.drop(sample, false);
+            player.drop(sample, false, Prediction.SERVER_ONLY);
         }
         player.level().playSound(null, target.blockPosition(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.7F, 1.2F);
         return InteractionResult.SUCCESS;

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:magnetic_coil_arm"
+        "recipes": "nautec:magnetic_coil_arm"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

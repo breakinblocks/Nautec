@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:crystal_cradle"
+        "recipes": "nautec:crystal_cradle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

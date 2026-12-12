@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:whisk"
+        "recipes": "nautec:whisk"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

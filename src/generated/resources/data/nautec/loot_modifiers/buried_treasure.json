@@ -1,15 +1,18 @@
 {
   "type": "neoforge:add_table",
-  "conditions": [
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:chests/buried_treasure"
-    },
-    {
-      "chance": 0.45,
-      "condition": "minecraft:random_chance"
-    }
-  ],
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/buried_treasure"
+      },
+      {
+        "type": "minecraft:random_chance",
+        "chance": 0.45
+      }
+    ]
+  },
   "priority": 0,
   "table": "nautec:chests/buried_treasure"
 }

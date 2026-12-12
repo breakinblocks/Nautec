@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.menus;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -159,7 +160,7 @@ public final class RecipeTransfer {
             ItemStack held = slot.getItem();
             if (!held.isEmpty() && !ItemStack.isSameItemSameComponents(held, plan.kinds()[e])) {
                 ItemStack removed = slot.safeTake(held.getCount(), Integer.MAX_VALUE, player);
-                inventory.placeItemBackInInventory(removed);
+                inventory.placeItemBackInInventory(removed, Prediction.SERVER_ONLY);
             }
         }
         for (int e = 0; e < entries.size(); e++) {
@@ -174,7 +175,7 @@ public final class RecipeTransfer {
                 need -= taken.getCount();
                 ItemStack left = slot.safeInsert(taken);
                 if (!left.isEmpty()) {
-                    inventory.placeItemBackInInventory(left);
+                    inventory.placeItemBackInInventory(left, Prediction.SERVER_ONLY);
                 }
             }
         }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:energy_converter"
+        "recipes": "nautec:energy_converter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

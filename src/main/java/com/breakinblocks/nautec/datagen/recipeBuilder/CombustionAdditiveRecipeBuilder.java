@@ -1,7 +1,7 @@
 package com.breakinblocks.nautec.datagen.recipeBuilder;
 
 import com.breakinblocks.nautec.content.recipes.CombustionAdditiveRecipe;
-import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;

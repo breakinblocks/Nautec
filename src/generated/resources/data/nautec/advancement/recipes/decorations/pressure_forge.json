@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:pressure_forge"
+        "recipes": "nautec:pressure_forge"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

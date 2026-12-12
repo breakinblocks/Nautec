@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.blockentities;
 
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.api.blockentities.LaserBlockEntity;
 import com.breakinblocks.nautec.api.sides.SlotRoles;
 import com.breakinblocks.nautec.capabilities.IOActions;
@@ -161,7 +162,7 @@ public class CrystalCultivatorBlockEntity extends LaserBlockEntity {
         List<ItemStack> drops;
         try {
             player.setItemInHand(InteractionHand.MAIN_HAND, tool);
-            player.setPos(worldPosition.getCenter());
+            player.setPos(Vec3.atCenterOf(worldPosition));
             drops = Block.getDrops(state, server, pos, null, player, tool);
         } finally {
             player.setItemInHand(InteractionHand.MAIN_HAND, previousTool);

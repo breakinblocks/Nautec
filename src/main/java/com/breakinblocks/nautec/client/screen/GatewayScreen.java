@@ -41,7 +41,7 @@ public class GatewayScreen extends Screen {
     }
 
     public static void open(BlockPos pos, GatewayAddress address) {
-        Minecraft.getInstance().setScreen(new GatewayScreen(pos, address));
+        Minecraft.getInstance().gui.setScreen(new GatewayScreen(pos, address));
     }
 
     private int panelX() {

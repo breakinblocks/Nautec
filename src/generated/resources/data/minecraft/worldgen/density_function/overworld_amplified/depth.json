@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:add",
+  "left": "deeper_oceans:overworld/warped_gradient",
+  "right": "minecraft:overworld_amplified/offset"
+}

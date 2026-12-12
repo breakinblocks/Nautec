@@ -84,9 +84,9 @@ public class AbyssalEnchanterRenderer extends NTBERenderer<AbyssalEnchanterBlock
             float d = PLATE_DEPTH[i];
             poseStack.pushPose();
             poseStack.translate(0.5F, (PLATE_Y[i] + bob) / 16F, 0.5F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(i * 45F + state.spin));
+            poseStack.rotate(Axis.YP.rotationDegrees(i * 45F + state.spin));
             poseStack.translate(RING_RADIUS / 16F, 0F, 0F);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(PLATE_TILT[i] + wobble));
+            poseStack.rotate(Axis.ZP.rotationDegrees(PLATE_TILT[i] + wobble));
             collector.submitCustomGeometry(poseStack, solid, (pose, buffer) -> {
                 box(buffer, pose, -d / 2, 0, -w / 2, d / 2, PLATE_HEIGHT, w / 2, ROCK_TOP, ROCK_SIDE, ROCK_TOP, 0xFFFFFFFF, state.lightCoords);
                 float inset = 1.5F;
@@ -99,7 +99,7 @@ public class AbyssalEnchanterRenderer extends NTBERenderer<AbyssalEnchanterBlock
             poseStack.pushPose();
             poseStack.translate(0.5F, ITEM_Y + Mth.sin(state.ticks * 0.06F) * 0.05F, 0.5F);
             poseStack.scale(0.6F, 0.6F, 0.6F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.ticks * (1.5F + 4F * speed) % 360F));
+            poseStack.rotate(Axis.YP.rotationDegrees(state.ticks * (1.5F + 4F * speed) % 360F));
             state.item.submit(poseStack, collector, speed > 0.5F ? FULL_BRIGHT : state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             poseStack.popPose();
         }

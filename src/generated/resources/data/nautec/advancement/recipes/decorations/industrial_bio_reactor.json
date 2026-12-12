@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:industrial_bio_reactor"
+        "recipes": "nautec:industrial_bio_reactor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

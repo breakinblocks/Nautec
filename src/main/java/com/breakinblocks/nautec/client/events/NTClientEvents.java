@@ -35,8 +35,8 @@ public final class NTClientEvents {
         public static void onClientTick(ClientTickEvent.Post event) {
             Minecraft mc = Minecraft.getInstance();
             if (NTKeybinds.AUGMENT_SCREEN_KEYBIND.get().consumeClick()) {
-                if (mc.screen == null && mc.player != null && !AugmentHelper.getAugments(mc.player).isEmpty()) {
-                    mc.setScreen(new AugmentationViewerScreen(Component.translatable("nautec.augment_viewer.title"), mc.player));
+                if (mc.gui.screen() == null && mc.player != null && !AugmentHelper.getAugments(mc.player).isEmpty()) {
+                    mc.gui.setScreen(new AugmentationViewerScreen(Component.translatable("nautec.augment_viewer.title"), mc.player));
                 }
             }
         }

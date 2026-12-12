@@ -37,7 +37,7 @@ public class InLuckyFishingZoneCondition implements LootItemCondition {
 
     @Override
     public boolean test(LootContext context) {
-        Vec3 origin = context.getOptionalParameter(LootContextParams.ORIGIN);
+        Vec3 origin = context.getOptional(LootContextParams.ORIGIN);
         if (origin == null) {
             return false;
         }

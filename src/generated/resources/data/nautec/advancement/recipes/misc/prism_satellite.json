@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:prism_satellite"
+        "recipes": "nautec:prism_satellite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

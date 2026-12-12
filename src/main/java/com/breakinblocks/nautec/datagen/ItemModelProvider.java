@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.datagen;
 
+import net.minecraft.client.data.models.model.ModelTemplate;
 import com.breakinblocks.nautec.data.NTDataComponents;
 import net.minecraft.client.renderer.item.properties.select.ComponentContents;
 import com.breakinblocks.nautec.Nautec;
@@ -199,10 +200,12 @@ public class ItemModelProvider extends ModelProvider {
         itemModels.itemModelOutput.accept(NTBlocks.EVENT_HORIZON_CONTAINMENT_FRAME.asItem(),
                 ItemModelUtils.plainModel(Nautec.rl("block/event_horizon_containment_frame_loose")));
         itemModels.itemModelOutput.accept(NTItems.SUBMARINE.get(), ItemModelUtils.specialModel(
-                Nautec.rl("item/submarine_base"), new GeckolibItemSpecialRenderer.Unbaked<>()));
+                displayModel("submarine_base", DisplayModels.SUBMARINE_BASE, DisplayModels.SUBMARINE_BASE_PARTICLE),
+                new GeckolibItemSpecialRenderer.Unbaked<>()));
 
         itemModels.itemModelOutput.accept(NTItems.WAVE_JET.get(), ItemModelUtils.specialModel(
-                Nautec.rl("item/wave_jet_base"), new GeckolibItemSpecialRenderer.Unbaked<>()));
+                displayModel("wave_jet_base", DisplayModels.WAVE_JET_BASE, DisplayModels.WAVE_JET_BASE_PARTICLE),
+                new GeckolibItemSpecialRenderer.Unbaked<>()));
 
         itemModels.itemModelOutput.accept(NTBlocks.LASER_CRAFTING_MATRIX.asItem(), ItemModelUtils.specialModel(
                 Nautec.rl("block/laser_crafting_matrix"), new GeckolibItemSpecialRenderer.Unbaked<>()));
@@ -212,7 +215,8 @@ public class ItemModelProvider extends ModelProvider {
                 Nautec.rl("block/resonant_vault"), new GeckolibItemSpecialRenderer.Unbaked<>()));
 
         itemModels.itemModelOutput.accept(NTItems.ATLANTEAN_RIFLE.get(), ItemModelUtils.specialModel(
-                Nautec.rl("item/atlantean_rifle_base"), new GeckolibItemSpecialRenderer.Unbaked<>()));
+                displayModel("atlantean_rifle_base", DisplayModels.ATLANTEAN_RIFLE_BASE, DisplayModels.ATLANTEAN_RIFLE_BASE_PARTICLE),
+                new GeckolibItemSpecialRenderer.Unbaked<>()));
 
         for (var module : NTItems.SUBMARINE_MODULES) {
             basicItem(module.get());
@@ -221,14 +225,15 @@ public class ItemModelProvider extends ModelProvider {
         handAuthoredItem(NTItems.VALVE.get());
         handAuthoredItem(NTItems.ANCIENT_VALVE.get());
         handAuthoredItem(NTBlocks.BACTERIAL_ANALYZER.asItem());
-        handAuthoredItem(NTItems.NAUTEC_GUIDE.get());
+        basicItem(NTItems.NAUTEC_GUIDE.get());
 
         itemModels.itemModelOutput.accept(NTItems.NEPTUNES_TRIDENT.get(), ItemModelUtils.select(
                 new DisplayContext(),
                 ItemModelUtils.plainModel(Nautec.rl("item/neptunes_trident_handheld")),
                 ItemModelUtils.when(
                         List.of(ItemDisplayContext.GUI, ItemDisplayContext.FIXED, ItemDisplayContext.GROUND),
-                        ItemModelUtils.plainModel(Nautec.rl("item/neptunes_trident_gui")))));
+                        ItemModelUtils.plainModel(ModelTemplates.FLAT_HANDHELD_ITEM.create(Nautec.rl("item/neptunes_trident_gui"),
+                                TextureMapping.layer0(new Material(Nautec.rl("item/neptunes_trident_gui"))), itemModels.modelOutput)))));
 
         itemModels.generateFishingRod(NTItems.NAUTEC_FISHING_ROD.get());
         handHeldItem(NTItems.AQUARINE_WRENCH.get());
@@ -330,6 +335,10 @@ public class ItemModelProvider extends ModelProvider {
 
     public void basicItem(Item item) {
         itemModels.generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+    }
+
+    private Identifier displayModel(String name, ModelTemplate template, String particle) {
+        return template.create(Nautec.rl("item/" + name), TextureMapping.particle(new Material(Identifier.parse(particle))), itemModels.modelOutput);
     }
 
     private void handAuthoredItem(Item item) {

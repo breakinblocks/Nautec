@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:reactor_efficiency_upgrade"
+        "recipes": "nautec:reactor_efficiency_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

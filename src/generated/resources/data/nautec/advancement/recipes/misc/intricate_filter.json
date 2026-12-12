@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:intricate_filter"
+        "recipes": "nautec:intricate_filter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

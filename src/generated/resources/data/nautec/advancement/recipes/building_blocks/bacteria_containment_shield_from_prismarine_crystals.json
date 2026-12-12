@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:bacteria_containment_shield_from_prismarine_crystals"
+        "recipes": "nautec:bacteria_containment_shield_from_prismarine_crystals"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

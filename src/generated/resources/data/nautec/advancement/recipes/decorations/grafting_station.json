@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:grafting_station"
+        "recipes": "nautec:grafting_station"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

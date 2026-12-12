@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks.multiblock.part;
 
-import com.mojang.serialization.MapCodec;
 import com.breakinblocks.nautec.api.multiblocks.Multiblock;
 import com.breakinblocks.nautec.content.blockentities.multiblock.part.AugmentationStationPartBlockEntity;
 import com.breakinblocks.nautec.content.blocks.multiblock.part.shapes.AugmentStationShapes;
@@ -29,11 +28,6 @@ public class AugmentationStationPartBlock extends BaseEntityBlock {
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(AugmentationStationPartBlock::new);
     }
 
     @Override

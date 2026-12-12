@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:void_containment_frame"
+        "recipes": "nautec:void_containment_frame"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

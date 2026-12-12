@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.network.SetGhostInputPayload;
 import net.minecraft.ChatFormatting;
@@ -13,7 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -72,7 +72,7 @@ public final class GhostSlots {
     }
 
     public static boolean click(MouseButtonEvent event, AbstractContainerMenu menu, ContainerBlockEntity machine, @Nullable Slot hovered) {
-        if ((event.modifiers() & GLFW.GLFW_MOD_SHIFT) == 0 || hovered == null || hovered.hasItem()) {
+        if ((event.modifiers() & InputConstants.MOD_SHIFT) == 0 || hovered == null || hovered.hasItem()) {
             return false;
         }
         int index = machineSlot(machine, hovered);

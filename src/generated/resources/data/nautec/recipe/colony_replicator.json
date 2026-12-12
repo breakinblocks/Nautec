@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "A": "nautec:bacterial_analyzer",
     "D": "nautec:deep_steel_plating",

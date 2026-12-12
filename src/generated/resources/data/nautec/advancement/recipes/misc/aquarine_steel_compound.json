@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:aquarine_steel_compound"
+        "recipes": "nautec:aquarine_steel_compound"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

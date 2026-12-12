@@ -1,15 +1,18 @@
 {
   "type": "neoforge:add_table",
-  "conditions": [
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:entities/elder_guardian"
-    },
-    {
-      "chance": 1.0,
-      "condition": "minecraft:random_chance"
-    }
-  ],
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:entities/elder_guardian"
+      },
+      {
+        "type": "minecraft:random_chance",
+        "chance": 1.0
+      }
+    ]
+  },
   "priority": 0,
   "table": "nautec:entities/elder_guardian"
 }

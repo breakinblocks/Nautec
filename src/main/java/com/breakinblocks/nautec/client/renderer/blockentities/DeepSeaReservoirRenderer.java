@@ -8,7 +8,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -59,7 +58,7 @@ public class DeepSeaReservoirRenderer implements BlockEntityRenderer<DeepSeaRese
         state.colour = FluidTints.colour(model, type) | 0xFF000000;
         state.fill = (float) Math.min(1.0, (double) contents.amount() / capacity);
         if (reservoir.getLevel() != null) {
-            state.lightCoords = LevelRenderer.getLightCoords(reservoir.getLevel(), reservoir.getBlockPos().relative(state.facing, 2));
+            state.lightCoords = LightCoordsUtil.getLightCoords(reservoir.getLevel(), reservoir.getBlockPos().relative(state.facing, 2));
         }
         int emission = type.getFluidType().getLightLevel(type);
         if (emission > 0) {
@@ -76,7 +75,7 @@ public class DeepSeaReservoirRenderer implements BlockEntityRenderer<DeepSeaRese
         float top = BOTTOM + Math.max(1f / 32f, state.fill * (TOP - BOTTOM));
         poseStack.pushPose();
         poseStack.translate(0.5f, 0f, 0.5f);
-        poseStack.mulPose(Axis.YP.rotationDegrees(-(state.facing.toYRot() + 180f)));
+        poseStack.rotate(Axis.YP.rotationDegrees(-(state.facing.toYRot() + 180f)));
         poseStack.translate(-0.5f, 0f, -0.5f);
         collector.submitCustomGeometry(poseStack, RenderTypes.translucentMovingBlock(), (pose, consumer) ->
                 column(pose, consumer, sprite, state.colour, state.lightCoords, top));

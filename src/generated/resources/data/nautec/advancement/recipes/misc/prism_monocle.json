@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:prism_monocle"
+        "recipes": "nautec:prism_monocle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

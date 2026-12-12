@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:stellar_combustion_booster"
+        "recipes": "nautec:stellar_combustion_booster"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

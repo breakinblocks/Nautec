@@ -3,9 +3,6 @@ package com.breakinblocks.nautec.content.dishstorage;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.ContainerBlock;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -24,11 +21,6 @@ import org.jetbrains.annotations.Nullable;
 
 public class DishStorageBlock extends ContainerBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
-    public static final MapCodec<DishStorageBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            Codec.INT.fieldOf("capacity").forGetter(DishStorageBlock::getCapacity),
-            propertiesCodec()
-    ).apply(instance, DishStorageBlock::new));
-
     private final int capacity;
 
     public DishStorageBlock(int capacity, Properties properties) {
@@ -81,8 +73,4 @@ public class DishStorageBlock extends ContainerBlock {
         return NTBlockEntityTypes.DISH_STORAGE.get();
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
-    }
 }

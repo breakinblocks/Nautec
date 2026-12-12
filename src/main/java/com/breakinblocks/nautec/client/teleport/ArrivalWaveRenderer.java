@@ -1,15 +1,17 @@
 package com.breakinblocks.nautec.client.teleport;
 
+import java.util.Optional;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.client.render.NTRenderPipelines;
-import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.buffers.Std140SizeCalculator;
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.systems.CommandEncoder;
-import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.renderpearl.api.commands.CommandEncoder;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.FilterMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MappableRingBuffer;
 import net.minecraft.world.phys.Vec3;
@@ -23,7 +25,6 @@ import org.joml.Matrix4f;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.OptionalInt;
 
 @EventBusSubscriber(modid = Nautec.MODID, value = Dist.CLIENT)
 public final class ArrivalWaveRenderer {
@@ -41,7 +42,7 @@ public final class ArrivalWaveRenderer {
         }
 
         Minecraft minecraft = Minecraft.getInstance();
-        RenderTarget target = minecraft.getMainRenderTarget();
+        RenderTarget target = minecraft.gameRenderer.mainRenderTarget();
         if (target.getColorTextureView() == null || target.getDepthTextureView() == null) {
             return;
         }
@@ -65,7 +66,7 @@ public final class ArrivalWaveRenderer {
 
         Vec3 center = wave.center().subtract(camera);
         GpuBuffer buffer = uniforms.currentBuffer();
-        try (GpuBuffer.MappedView view = encoder.mapBuffer(buffer, false, true)) {
+        try (GpuBufferSlice.MappedView view = buffer.map(false, true)) {
             Std140Builder.intoBuffer(view.data())
                     .putMat4f(inverseView)
                     .putVec4((float) center.x, (float) center.y, (float) center.z, wave.seconds(partialTick))
@@ -73,13 +74,13 @@ public final class ArrivalWaveRenderer {
         }
 
         try (RenderPass pass = encoder.createRenderPass(() -> "Nautec portal arrival",
-                target.getColorTextureView(), OptionalInt.empty())) {
-            pass.setPipeline(NTRenderPipelines.PORTAL_ARRIVAL);
+                target.getColorTextureView(), Optional.empty())) {
+            pass.setPipeline(RenderSystem.getCompiledPipeline(NTRenderPipelines.PORTAL_ARRIVAL));
             pass.setUniform("Projection", RenderSystem.getProjectionMatrixBuffer());
             pass.setUniform("ArrivalInfo", buffer);
-            pass.bindTexture("DepthSampler", target.getDepthTextureView(),
+            pass.setUniform("DepthSampler", target.getDepthTextureView(),
                     RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
-            pass.draw(0, 3);
+            pass.draw(3, 1, 0, 0);
         }
         uniforms.rotate();
     }

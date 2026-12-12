@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.sides.RelativeFace;
 import com.breakinblocks.nautec.api.sides.SideKind;
@@ -215,7 +216,7 @@ public final class SideConfigPanel {
                 RelativeFace face = GRID[row][column];
                 if (face != null && inside(mouseX, mouseY, x + left + column * PITCH, y + gridTop() + row * PITCH, CELL, CELL)) {
                     SideMode current = machine.getSideConfig().get(kind, face);
-                    SideMode next = event.button() == 1 ? current.previous() : current.next();
+                    SideMode next = event.button() == InputConstants.MOUSE_BUTTON_RIGHT ? current.previous() : current.next();
                     machine.getSideConfig().set(kind, face, next);
                     ClientPacketDistributor.sendToServer(new SetSideConfigPayload(containerId, kind, face, next));
                     return true;

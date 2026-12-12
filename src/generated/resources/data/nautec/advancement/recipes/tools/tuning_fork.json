@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:tuning_fork"
+        "recipes": "nautec:tuning_fork"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

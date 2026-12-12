@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:cast_iron_ingot_from_oil_barrel_blasting"
+        "recipes": "nautec:cast_iron_ingot_from_oil_barrel_blasting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

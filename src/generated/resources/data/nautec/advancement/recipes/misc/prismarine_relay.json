@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:prismarine_relay"
+        "recipes": "nautec:prismarine_relay"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

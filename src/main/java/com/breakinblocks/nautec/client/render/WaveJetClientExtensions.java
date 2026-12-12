@@ -1,8 +1,8 @@
 package com.breakinblocks.nautec.client.render;
 
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -34,7 +34,7 @@ public final class WaveJetClientExtensions implements IClientItemExtensions {
     }
 
     @Override
-    public boolean applyForgeHandTransform(PoseStack poseStack, LocalPlayer player, HumanoidArm arm,
+    public boolean applyForgeHandTransform(PoseStack poseStack, PlayerRenderState player, HumanoidArm arm,
                                            ItemStack stack, float partialTick, float equipProcess, float swingProcess) {
         poseStack.translate(0.0F, -0.35F - equipProcess * 0.6F, -0.9F);
         return true;

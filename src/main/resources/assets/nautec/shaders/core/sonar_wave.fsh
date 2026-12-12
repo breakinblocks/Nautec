@@ -1,4 +1,5 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
 // Adapted from Scannable Reforged 1.0.1 (MIT); see LICENSE-SCANNABLE.
 // Fullscreen scan-reveal effect. Reconstructs world position from the main depth buffer and
@@ -19,9 +20,17 @@ layout(std140) uniform ScanInfo {
     vec4 Params;      // x = current wave radius, y = band width
 };
 
-in vec2 texCoord;
+layout(location = 0) in vec2 texCoord;
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
+
+float ndcDepth(float depth) {
+#ifdef RENDERPEARL_DEPTH_IS_ZERO_TO_ONE
+    return depth;
+#else
+    return depth * 2.0 - 1.0;
+#endif
+}
 
 const float sharpness = 10.0;
 const vec4 outerColor = vec4(0.8, 1.0, 0.9, 1.0);
@@ -34,7 +43,7 @@ float scanlines() {
 }
 
 vec3 worldpos(float depth) {
-    float z = depth * 2.0 - 1.0;
+    float z = ndcDepth(depth);
     vec4 clipSpacePosition = vec4(texCoord * 2.0 - 1.0, z, 1.0);
     vec4 viewSpacePosition = inverse(ProjMat) * clipSpacePosition;
     viewSpacePosition /= viewSpacePosition.w;
@@ -51,7 +60,7 @@ void main() {
     float radius = Params.x;
     float width = Params.y;
 
-    if (dist < radius && dist > radius - width && depth < 1.0) {
+    if (dist < radius && dist > radius - width && depth > 0.0) {
         float diff = 1.0 - (radius - dist) / width;
         vec4 edge = mix(midColor, outerColor, pow(diff, sharpness));
         color = mix(innerColor, edge, diff) + scanlines() * scanlineColor;

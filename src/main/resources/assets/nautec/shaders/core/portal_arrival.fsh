@@ -1,4 +1,5 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
 uniform sampler2D DepthSampler;
 
@@ -12,9 +13,17 @@ layout(std140) uniform ArrivalInfo {
     vec4 Params;
 };
 
-in vec2 texCoord;
+layout(location = 0) in vec2 texCoord;
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
+
+float ndcDepth(float depth) {
+#ifdef RENDERPEARL_DEPTH_IS_ZERO_TO_ONE
+    return depth;
+#else
+    return depth * 2.0 - 1.0;
+#endif
+}
 
 const vec3 violet = vec3(0.69, 0.48, 1.0);
 const vec3 cyan = vec3(0.35, 0.86, 1.0);
@@ -48,7 +57,7 @@ float fbm3(vec3 p) {
 }
 
 vec3 worldpos(float depth) {
-    vec4 clip = vec4(texCoord * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
+    vec4 clip = vec4(texCoord * 2.0 - 1.0, ndcDepth(depth), 1.0);
     vec4 view = inverse(ProjMat) * clip;
     view /= view.w;
     return (InvViewMat * view).xyz;
@@ -56,8 +65,8 @@ vec3 worldpos(float depth) {
 
 void main() {
     float depth = texture(DepthSampler, texCoord).r;
-    bool sky = depth >= 1.0;
-    vec3 surface = worldpos(sky ? 0.9999 : depth);
+    bool sky = depth <= 0.0;
+    vec3 surface = worldpos(sky ? 0.0001 : depth);
     float sceneDist = sky ? 1.0e6 : length(surface);
     vec3 dir = normalize(surface);
 

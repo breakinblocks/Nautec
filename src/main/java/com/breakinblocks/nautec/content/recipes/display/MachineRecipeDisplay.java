@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.recipes.display;
 
+import net.neoforged.neoforge.fluids.FluidStackTemplate;
 import com.breakinblocks.nautec.content.recipes.AquaticCatalystChannelingRecipe;
 import com.breakinblocks.nautec.content.recipes.AugmentationRecipe;
 import com.breakinblocks.nautec.content.recipes.BacteriaIncubationRecipe;
@@ -26,7 +27,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.display.FluidStackSlotDisplay;
 
 import java.util.ArrayList;
@@ -61,7 +61,7 @@ public record MachineRecipeDisplay(List<SlotDisplay> inputs, List<SlotDisplay> o
         List<SlotDisplay> searchable = new ArrayList<>(outputs);
         for (SlotDisplay output : outputs) {
             if (output instanceof FluidStackSlotDisplay fluid) {
-                ItemLike bucket = fluid.stack().getFluid().getBucket();
+                ItemLike bucket = fluid.stack().typeHolder().value().getBucket();
                 if (!bucket.asItem().getDefaultInstance().isEmpty()) {
                     searchable.add(item(bucket));
                 }
@@ -91,18 +91,20 @@ public record MachineRecipeDisplay(List<SlotDisplay> inputs, List<SlotDisplay> o
         return switch (recipe) {
             case MixingRecipe r -> {
                 List<SlotDisplay> inputs = new ArrayList<>(r.ingredients().stream().map(MachineRecipeDisplay::counted).toList());
-                if (!r.fluidIngredient().isEmpty()) inputs.add(new FluidStackSlotDisplay(r.fluidIngredient()));
+                if (!r.fluidIngredient().isEmpty()) inputs.add(new FluidStackSlotDisplay(FluidStackTemplate.fromNonEmptyStack(r.fluidIngredient())));
                 List<SlotDisplay> outputs = new ArrayList<>();
                 r.resultTemplate().ifPresent(result -> outputs.add(stack(result)));
-                if (!r.fluidResult().isEmpty()) outputs.add(new FluidStackSlotDisplay(r.fluidResult()));
+                if (!r.fluidResult().isEmpty()) outputs.add(new FluidStackSlotDisplay(FluidStackTemplate.fromNonEmptyStack(r.fluidResult())));
                 yield new MachineRecipeDisplay(inputs, outputs, item(NTBlocks.MIXER.get()));
             }
             case LaserCraftingRecipe r -> {
                 List<SlotDisplay> inputs = new ArrayList<>(r.ingredients().stream().map(MachineRecipeDisplay::counted).toList());
                 r.fluidIngredients().forEach(ingredient -> inputs.add(new SlotDisplay.Composite(ingredient.ingredient().fluids().stream()
-                        .<SlotDisplay>map(fluid -> new FluidStackSlotDisplay(new FluidStack(fluid, ingredient.amount()))).toList())));
+                        .<SlotDisplay>map(fluid -> new FluidStackSlotDisplay(new FluidStackTemplate(fluid, ingredient.amount()))).toList())));
                 List<SlotDisplay> outputs = new ArrayList<>(r.resultTemplates().stream().map(MachineRecipeDisplay::stack).toList());
-                r.fluidResults().forEach(fluid -> outputs.add(new FluidStackSlotDisplay(fluid)));
+                r.fluidResults().forEach(fluid -> {
+                    if (!fluid.isEmpty()) outputs.add(new FluidStackSlotDisplay(FluidStackTemplate.fromNonEmptyStack(fluid)));
+                });
                 yield new MachineRecipeDisplay(inputs, outputs, item(NTBlocks.LASER_CRAFTING_MATRIX.get()));
             }
             case ItemTransformationRecipe r -> single(NTBlocks.AQUATIC_CATALYST.get(), counted(r.ingredient()), r.resultTemplate());

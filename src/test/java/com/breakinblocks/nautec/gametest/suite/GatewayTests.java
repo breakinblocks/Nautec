@@ -137,7 +137,7 @@ public final class GatewayTests {
         r.add("gateway/dye_click_changes_the_address_for_free", ARENA, 40, 0, helper -> {
             GatewayBlockEntity gateway = ring(helper, CORE_A, unique(20));
             BlockPos core = helper.absolutePos(CORE_A);
-            ItemStack dye = new ItemStack(Items.LIME_DYE, 3);
+            ItemStack dye = new ItemStack(Items.DYE.pick(DyeColor.LIME), 3);
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
             Vec3 centre = GatewayRing.centre(core);
             double angle = Math.toRadians(GatewayRing.SLOT_ANGLES[1]);

@@ -105,10 +105,13 @@ public class MixerBERenderer implements BlockEntityRenderer<MixerBlockEntity, Mi
         poseStack.pushPose();
         {
             poseStack.translate(0.5, 0, 0.5);
-            poseStack.mulPose(Axis.YP.rotation(state.whiskAngle));
+            poseStack.rotate(Axis.YP.rotation(state.whiskAngle));
             poseStack.translate(-0.5, 0, -0.5);
             poseStack.translate(0.5, 1.425, 0.75);
-            collector.submitModel(this.model, Unit.INSTANCE, poseStack, WhiskModel.RENDER_TYPE, state.lightCoords, OverlayTexture.NO_OVERLAY, 0, state.breakProgress);
+            collector.submitModel(this.model, Unit.INSTANCE, poseStack, WhiskModel.RENDER_TYPE, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            if (state.breakProgress != null) {
+                collector.order(1).submitCrumblingOverlay(this.model, Unit.INSTANCE, poseStack, WhiskModel.RENDER_TYPE, state.lightCoords, OverlayTexture.NO_OVERLAY, -1, state.breakProgress);
+            }
         }
         poseStack.popPose();
 
@@ -119,7 +122,7 @@ public class MixerBERenderer implements BlockEntityRenderer<MixerBlockEntity, Mi
         poseStack.pushPose();
         {
             poseStack.translate(0.5, 0.25, 0.5);
-            poseStack.mulPose(Axis.XP.rotationDegrees(90));
+            poseStack.rotate(Axis.XP.rotationDegrees(90));
             poseStack.scale(0.75f, 0.75f, 0.75f);
             state.centerItem.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         }
@@ -139,7 +142,7 @@ public class MixerBERenderer implements BlockEntityRenderer<MixerBlockEntity, Mi
             Vector3f normal = direction.step();
             poseStack.translate(normal.x / 5, normal.y / 5, normal.z / 5);
             poseStack.translate(0.5, 0.5, 0.5);
-            poseStack.mulPose(Axis.YP.rotation((float) Math.toRadians(index * 90)));
+            poseStack.rotate(Axis.YP.rotation((float) Math.toRadians(index * 90)));
             poseStack.scale(0.25f, 0.25f, 0.25f);
             itemState.submit(poseStack, collector, packedLight, OverlayTexture.NO_OVERLAY, 0);
         }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:thermal_vent_tap"
+        "recipes": "nautec:thermal_vent_tap"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

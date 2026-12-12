@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.level.biome.BiomeResolver;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.data.NTDataComponents;
 import com.breakinblocks.nautec.NTConfig;
@@ -29,7 +30,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
-import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
@@ -106,20 +106,22 @@ public final class EyeOfTheSeaTests {
             RegistryAccess access = level.registryAccess();
             BiomeSource source = MultiNoiseBiomeSource.createFromPreset(Holder.direct(new MultiNoiseBiomeSourceParameterList(
                     MultiNoiseBiomeSourceParameterList.Preset.OVERWORLD, access.lookupOrThrow(Registries.BIOME))));
-            Climate.Sampler sampler = RandomState.create(access, NoiseGeneratorSettings.OVERWORLD, 20261018L).sampler();
+            RandomState randomState = RandomState.create(access.lookupOrThrow(Registries.NOISE), 20261018L,
+                    access.lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(NoiseGeneratorSettings.OVERWORLD).value());
+            BiomeResolver resolver = source.createUncachedResolver(randomState);
             BlockPos origin = new BlockPos(0, 40, 0);
             for (SeaEyeTarget target : SeaEyeTarget.values()) {
                 ResourceKey<Biome> biome = target.biome();
                 if (biome == null) {
                     continue;
                 }
-                BlockPos found = SeaEyeSearch.findBiome(source, sampler, level, origin, biome, NTConfig.eyeOfTheSeaBiomeSearchRadius);
+                BlockPos found = SeaEyeSearch.findBiome(source, randomState, level, origin, biome, NTConfig.eyeOfTheSeaBiomeSearchRadius);
                 if (found == null) {
                     helper.fail("No " + biome.identifier() + " within " + NTConfig.eyeOfTheSeaBiomeSearchRadius + " blocks of the origin");
                     return;
                 }
-                Holder<Biome> at = source.getNoiseBiome(QuartPos.fromBlock(found.getX()), QuartPos.fromBlock(found.getY()),
-                        QuartPos.fromBlock(found.getZ()), sampler);
+                Holder<Biome> at = resolver.getNoiseBiome(QuartPos.fromBlock(found.getX()), QuartPos.fromBlock(found.getY()),
+                        QuartPos.fromBlock(found.getZ()));
                 helper.assertTrue(at.is(biome), target + " pointed at " + found + " which is " + at.getRegisteredName());
                 Nautec.LOGGER.info("Eye of the Sea found {} at {}, {} blocks away", biome.identifier(), found,
                         (int) Math.sqrt(found.distSqr(origin)));

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "nautec:bio_reactor",
     "D": "nautec:deep_steel_plating",

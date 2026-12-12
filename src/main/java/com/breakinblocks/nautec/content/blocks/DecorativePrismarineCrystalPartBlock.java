@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -55,11 +54,6 @@ public class DecorativePrismarineCrystalPartBlock extends Block implements Simpl
     @Override
     protected @NotNull RenderShape getRenderShape(BlockState state) {
         return RenderShape.INVISIBLE;
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends Block> codec() {
-        return simpleCodec(DecorativePrismarineCrystalPartBlock::new);
     }
 
     @Override

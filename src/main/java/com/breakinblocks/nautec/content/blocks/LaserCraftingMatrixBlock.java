@@ -5,7 +5,6 @@ import com.breakinblocks.nautec.api.blocks.blockentities.LaserBlock;
 import com.breakinblocks.nautec.capabilities.fluid.TankList;
 import com.breakinblocks.nautec.content.blockentities.LaserCraftingMatrixBlockEntity;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -52,11 +51,6 @@ public class LaserCraftingMatrixBlock extends LaserBlock {
     @Override
     public BlockEntityType<? extends ContainerBlockEntity> getBlockEntityType() {
         return NTBlockEntityTypes.LASER_CRAFTING_MATRIX.get();
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(LaserCraftingMatrixBlock::new);
     }
 
     @Override

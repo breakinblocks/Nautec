@@ -3,15 +3,13 @@
   "criteria": {
     "maw": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "type": "nautec:abyssal_maw"
-            }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "nautec:abyssal_maw"
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     }

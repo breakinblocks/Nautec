@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.entities.ThrownNeptunesTrident;
@@ -136,7 +137,7 @@ public final class NeptunesTridentTests {
 
         r.add("neptunes_trident/landing_on_a_mob_hits_it_and_releases_the_shockwave", 60, 1, helper -> {
             ServerLevel level = helper.getLevel();
-            IronGolem golem = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(4, 1, 4));
+            IronGolem golem = helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, new BlockPos(4, 1, 4));
             float before = golem.getHealth();
             Player thrower = thrower(helper, ItemStack.EMPTY);
             ItemStack stack = new ItemStack(NTItems.NEPTUNES_TRIDENT.get());
@@ -190,10 +191,10 @@ public final class NeptunesTridentTests {
             ServerLevel level = helper.getLevel();
             Vec3 center = helper.absoluteVec(CENTER);
             Player thrower = thrower(helper, ItemStack.EMPTY);
-            IronGolem golem = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(4, 1, 7));
-            Wolf pet = helper.spawnWithNoFreeWill(EntityType.WOLF, new BlockPos(2, 1, 4));
+            IronGolem golem = helper.spawnWithNoFreeWill(EntityTypes.IRON_GOLEM, new BlockPos(4, 1, 7));
+            Wolf pet = helper.spawnWithNoFreeWill(EntityTypes.WOLF, new BlockPos(2, 1, 4));
             pet.tame(thrower);
-            Zombie teammate = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(6, 1, 4));
+            Zombie teammate = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(6, 1, 4));
             Scoreboard scoreboard = level.getScoreboard();
             PlayerTeam existing = scoreboard.getPlayerTeam(TEAM);
             PlayerTeam team = existing != null ? existing : scoreboard.addPlayerTeam(TEAM);
@@ -231,8 +232,8 @@ public final class NeptunesTridentTests {
         r.add("neptunes_trident/shockwave_knocks_mobs_away_from_the_impact", 20, 1, helper -> {
             ServerLevel level = helper.getLevel();
             Vec3 center = helper.absoluteVec(CENTER);
-            Zombie east = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(7, 1, 4));
-            Zombie west = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(1, 1, 4));
+            Zombie east = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(7, 1, 4));
+            Zombie west = helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(1, 1, 4));
             ItemStack stack = new ItemStack(NTItems.NEPTUNES_TRIDENT.get());
 
             TidalShockwave.release(level, source(level, center, stack), null, stack, center);

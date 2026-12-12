@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:conduit_beacon"
+        "recipes": "nautec:conduit_beacon"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

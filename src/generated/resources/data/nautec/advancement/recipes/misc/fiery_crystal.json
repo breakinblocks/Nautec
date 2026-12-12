@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:fiery_crystal"
+        "recipes": "nautec:fiery_crystal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

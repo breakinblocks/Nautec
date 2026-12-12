@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.entities;
 
+import net.minecraft.util.Prediction;
 import net.minecraft.world.inventory.ChestMenu;
 import com.breakinblocks.nautec.content.entities.submarine.SubmarineCargoContainer;
 import com.breakinblocks.nautec.NTConfig;
@@ -583,7 +584,7 @@ public class SubmarineEntity extends LivingEntity implements GeoEntity {
             entity.push(push.x * speed * SHOVE_STRENGTH,
                     push.y * speed * SHOVE_STRENGTH + 0.05,
                     push.z * speed * SHOVE_STRENGTH);
-            entity.hurtMarked = true;
+            entity.syncVelocity = true;
         }
     }
 
@@ -879,7 +880,7 @@ public class SubmarineEntity extends LivingEntity implements GeoEntity {
     private void retrieve(Player player) {
         ItemStack stack = toStack();
         if (!player.getInventory().add(stack)) {
-            player.drop(stack, false);
+            player.drop(stack, false, Prediction.SERVER_ONLY);
         }
         gameEvent(GameEvent.ENTITY_PLACE, player);
         discard();

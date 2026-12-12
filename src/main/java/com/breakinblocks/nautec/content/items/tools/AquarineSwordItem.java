@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.items.tools;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.api.items.IPowerItem;
 import com.breakinblocks.nautec.capabilities.NTCapabilities;
@@ -92,7 +93,7 @@ public class AquarineSwordItem extends Item implements IPowerItem {
         if(NTDataComponentsUtils.isAbilityEnabled(stack)){
             powerStorage.tryDrainPower(10, false);
             if (!target.level().isClientSide()) {
-                LightningBolt lightningBolt = EntityType.LIGHTNING_BOLT.create(target.level(), EntitySpawnReason.TRIGGERED);
+                LightningBolt lightningBolt = EntityTypes.LIGHTNING_BOLT.create(target.level(), EntitySpawnReason.TRIGGERED);
                 if (lightningBolt != null) {
                     lightningBolt.setPos(target.getX(), target.getY(), target.getZ());
                     target.level().addFreshEntity(lightningBolt);

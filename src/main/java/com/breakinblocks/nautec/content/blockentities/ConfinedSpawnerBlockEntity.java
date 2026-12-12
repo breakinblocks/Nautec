@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.content.blockentities;
 
+import net.minecraft.world.entity.EntitySpawnRequest;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.Fluid;
@@ -461,7 +462,7 @@ public class ConfinedSpawnerBlockEntity extends LaserBlockEntity implements Menu
 
     public @Nullable Entity getOrCreateDisplayEntity() {
         if (displayEntity == null && !displayEntityFailed && level != null && !displayEntityTag.isEmpty()) {
-            displayEntity = EntityType.loadEntityRecursive(displayEntityTag.copy(), level, EntitySpawnReason.SPAWNER, entity -> entity);
+            displayEntity = EntityType.loadEntityRecursive(displayEntityTag.copy(), level, new EntitySpawnRequest(EntitySpawnReason.SPAWNER, false), entity -> entity);
             displayEntityFailed = displayEntity == null;
         }
         return displayEntity;

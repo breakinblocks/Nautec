@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:reservoir_upgrade_4"
+        "recipes": "nautec:reservoir_upgrade_4"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

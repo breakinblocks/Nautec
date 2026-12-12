@@ -1,15 +1,18 @@
 {
   "type": "neoforge:add_table",
-  "conditions": [
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:chests/underwater_ruin_small"
-    },
-    {
-      "chance": 0.25,
-      "condition": "minecraft:random_chance"
-    }
-  ],
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/underwater_ruin_small"
+      },
+      {
+        "type": "minecraft:random_chance",
+        "chance": 0.25
+      }
+    ]
+  },
   "priority": 0,
   "table": "nautec:chests/ocean_ruins_small"
 }

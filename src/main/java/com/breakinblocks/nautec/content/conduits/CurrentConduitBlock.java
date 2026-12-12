@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.conduits;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -18,17 +17,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class CurrentConduitBlock extends ConduitPartBlock {
-    public static final MapCodec<CurrentConduitBlock> CODEC = simpleCodec(CurrentConduitBlock::new);
     public static final EnumProperty<ConduitArm>[] ARMS = arms(ConduitArm.class);
 
     public CurrentConduitBlock(Properties properties) {
         super(properties);
         registerDefaultState(withArms(getStateDefinition().any(), ConduitArm.NONE));
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

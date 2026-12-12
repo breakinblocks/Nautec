@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "nautec:aquarine_steel_block",
     "C": "nautec:containment_coil",

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:tendon_weave"
+        "recipes": "nautec:tendon_weave"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

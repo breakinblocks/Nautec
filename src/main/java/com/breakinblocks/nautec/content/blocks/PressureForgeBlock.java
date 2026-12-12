@@ -1,12 +1,12 @@
 package com.breakinblocks.nautec.content.blocks;
 
+import net.minecraft.util.Prediction;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.LaserBlock;
 import com.breakinblocks.nautec.content.blockentities.PressureForgeBlockEntity;
 import com.breakinblocks.nautec.content.items.PressureSynthesizerItem;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -36,11 +36,6 @@ public class PressureForgeBlock extends LaserBlock {
     @Override
     public boolean waterloggable() {
         return false;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(PressureForgeBlock::new);
     }
 
     @Override
@@ -78,7 +73,7 @@ public class PressureForgeBlock extends LaserBlock {
             return InteractionResult.SUCCESS;
         }
         if (player.isShiftKeyDown() && forge.getSynthesizer() != PressureForgeBlockEntity.Synthesizer.NONE) {
-            player.getInventory().placeItemBackInInventory(forge.setSynthesizer(PressureForgeBlockEntity.Synthesizer.NONE));
+            player.getInventory().placeItemBackInInventory(forge.setSynthesizer(PressureForgeBlockEntity.Synthesizer.NONE), Prediction.SERVER_ONLY);
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1.0F, 0.8F);
             return InteractionResult.SUCCESS;
         }
@@ -95,7 +90,7 @@ public class PressureForgeBlock extends LaserBlock {
         ItemStack previous = forge.setSynthesizer(synthesizer.tier());
         stack.consume(1, player);
         if (!previous.isEmpty()) {
-            player.getInventory().placeItemBackInInventory(previous);
+            player.getInventory().placeItemBackInInventory(previous, Prediction.SERVER_ONLY);
         }
         level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.8F, 1.6F);
         player.sendOverlayMessage(Component.translatable("nautec.pressure_synthesizer.fitted", synthesizer.tier().stack().getHoverName()).withStyle(ChatFormatting.AQUA));

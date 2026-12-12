@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:dark_prismarine_pillar"
+        "recipes": "nautec:dark_prismarine_pillar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

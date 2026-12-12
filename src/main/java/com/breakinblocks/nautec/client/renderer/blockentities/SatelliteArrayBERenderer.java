@@ -123,8 +123,8 @@ public class SatelliteArrayBERenderer extends LaserBlockEntityRenderer<Satellite
         float scale = Mth.lerp(Math.min(1F, state.launch * 3F), 0.6F, SATELLITE_SCALE);
         poseStack.pushPose();
         poseStack.translate(at.x, at.y, at.z);
-        poseStack.mulPose(Axis.YP.rotation(-(state.ticks * ORBIT_SPEED)));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(state.ticks * 0.02F) * 6F));
+        poseStack.rotate(Axis.YP.rotation(-(state.ticks * ORBIT_SPEED)));
+        poseStack.rotate(Axis.ZP.rotationDegrees(Mth.sin(state.ticks * 0.02F) * 6F));
         poseStack.scale(scale, scale, scale);
         state.item.submit(poseStack, collector, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();

@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.breakinblocks.nautec.api.client.screen.FluidTankRenderer;
 import com.breakinblocks.nautec.content.distributor.DistributorLink;
 import com.breakinblocks.nautec.content.menus.DistributorMenu;
@@ -23,7 +24,6 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -317,7 +317,7 @@ public class DistributorScreen extends AbstractContainerScreen<DistributorMenu> 
         }
         if (current() != null) {
             ItemStack carried = this.menu.getCarried();
-            boolean right = event.button() == GLFW.GLFW_MOUSE_BUTTON_RIGHT;
+            boolean right = event.button() == InputConstants.MOUSE_BUTTON_RIGHT;
             for (int i = 0; i < DistributorLink.ITEM_REQUESTS; i++) {
                 if (inside(mouseX, mouseY, itemSlotArea(i))) {
                     if (right) {

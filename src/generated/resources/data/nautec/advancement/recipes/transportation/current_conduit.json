@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:current_conduit"
+        "recipes": "nautec:current_conduit"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

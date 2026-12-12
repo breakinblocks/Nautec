@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.breakinblocks.nautec.api.gateways.GatewayAddress;
 import com.breakinblocks.nautec.content.menus.ResonantStorageMenu;
 import com.breakinblocks.nautec.content.resonantstorage.ChannelAccess;
@@ -16,7 +17,6 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.DyeColor;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -224,7 +224,7 @@ public abstract class ResonantStorageScreen<M extends ResonantStorageMenu<?>> ex
                 }
             }
         }
-        if (tab == Tab.SIDES && event.button() == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+        if (tab == Tab.SIDES && event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
             for (int i = 0; i < FACE_ORDER.length; i++) {
                 AbstractWidget widget = sideWidgets.get(i);
                 if (widget.isMouseOver(event.x(), event.y())) {

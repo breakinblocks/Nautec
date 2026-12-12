@@ -252,7 +252,7 @@ public final class DeepSeaReservoirTests {
             placed(helper, new ItemStack(NTBlocks.DEEP_SEA_RESERVOIR.get()));
             ServerLevel level = helper.getLevel();
             BlockPos core = helper.absolutePos(CORE);
-            AABB whole = new AABB(core.offset(-1, -1, -1).getCenter(), core.offset(1, 1, 1).getCenter()).inflate(0.5);
+            AABB whole = new AABB(Vec3.atCenterOf(core.offset(-1, -1, -1)), Vec3.atCenterOf(core.offset(1, 1, 1))).inflate(0.5);
             for (int cell = 0; cell < ReservoirStructure.CELLS; cell++) {
                 BlockPos pos = ReservoirStructure.cellPos(core, cell);
                 var state = level.getBlockState(pos);

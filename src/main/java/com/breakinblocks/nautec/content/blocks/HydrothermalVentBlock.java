@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -29,7 +28,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class HydrothermalVentBlock extends Block implements SimpleWaterloggedBlock {
-    public static final MapCodec<HydrothermalVentBlock> CODEC = simpleCodec(HydrothermalVentBlock::new);
     public static final VoxelShape SHAPE = Shapes.or(
             Block.box(0, 0, 0, 16, 3, 16),
             Block.box(1, 3, 1, 15, 6, 15),
@@ -40,11 +38,6 @@ public class HydrothermalVentBlock extends Block implements SimpleWaterloggedBlo
     public HydrothermalVentBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, false));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

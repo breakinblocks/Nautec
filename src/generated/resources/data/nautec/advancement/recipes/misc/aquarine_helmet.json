@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:aquarine_helmet"
+        "recipes": "nautec:aquarine_helmet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

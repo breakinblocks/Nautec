@@ -3,7 +3,6 @@ package com.breakinblocks.nautec.content.bubble;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.LaserBlock;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -67,8 +66,4 @@ public class BubbleAnchorBlock extends LaserBlock {
         return NTBlockEntityTypes.BUBBLE_ANCHOR.get();
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(BubbleAnchorBlock::new);
-    }
 }

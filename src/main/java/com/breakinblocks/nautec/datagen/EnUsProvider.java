@@ -847,7 +847,20 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.jade.osmosis_filter.full", "Full, empty it to make more");
         add("nautec.conduit.filter.dish_strain", "Matches dishes holding this strain");
         add("nautec.conduit.filter.dish_empty", "Matches empty dishes only");
-        add("nautec.conduit.filter.exact.toggle", "Shift-click to switch component matching");
+        add("nautec.conduit.filter.dish_at_least", "Matches analyzed dishes of this strain with every stat at its minimum or higher");
+        add("nautec.conduit.filter.exact.toggle", "Shift-click to change how this slot matches");
+        add("nautec.conduit.floor.title", "Minimum Stats");
+        add("nautec.conduit.floor.growth", "Growth %s");
+        add("nautec.conduit.floor.resistance", "Resist. %s");
+        add("nautec.conduit.floor.production", "Prod. %s");
+        add("nautec.conduit.floor.lifespan", "Life %s");
+        add("nautec.conduit.floor.lower", "Lower the minimum. Shift-click for bigger steps");
+        add("nautec.conduit.floor.raise", "Raise the minimum. Shift-click for bigger steps");
+        add("nautec.conduit.floor.done", "Done");
+        add("nautec.conduit.floor.done.desc", "Close the minimum stats");
+        add("nautec.conduit.floor.hint", "Scroll to adjust. Hold Shift for bigger steps");
+        add("nautec.conduit.floor.line", "%s: %s or more");
+        add("nautec.conduit.floor.edit", "Click to edit the minimums");
         add("nautec.conduit.filter.clear", "Right-click to clear");
         add("nautec.conduit.readout.items", "Items: %s per %st");
         add("nautec.conduit.readout.fluids", "Fluids: %s mB/t");
@@ -1894,9 +1907,6 @@ public class EnUsProvider extends LanguageProvider {
         }
     }
 
-    private void addFluidType(Supplier<? extends FluidType> fluidType, String val) {
-        add(Utils.registryTranslation(NeoForgeRegistries.FLUID_TYPES, fluidType.get()).getString(), val);
-    }
 
     private void curiosIdent(String key, String val) {
         add("curios.identifier." + key, val);

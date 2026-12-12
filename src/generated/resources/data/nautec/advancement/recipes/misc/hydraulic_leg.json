@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:hydraulic_leg"
+        "recipes": "nautec:hydraulic_leg"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

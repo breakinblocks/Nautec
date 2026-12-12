@@ -1,5 +1,8 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.tags.BlockTags;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.api.blockentities.LaserBlockEntity;
 import com.breakinblocks.nautec.api.multiblocks.Multiblock;
 import com.breakinblocks.nautec.content.blockentities.AquaticCatalystBlockEntity;
@@ -55,7 +58,7 @@ public final class IssueTrackerTests {
             adjusted.getBlock().destroy(level, pos, adjusted);
         }
         if (removed && canHarvest) {
-            adjusted.getBlock().playerDestroy(level, player, pos, adjusted, blockEntity, tool);
+            adjusted.getBlock().playerDestroy(level, (ServerPlayer) player, pos, adjusted, blockEntity, tool);
         }
     }
 
@@ -73,7 +76,7 @@ public final class IssueTrackerTests {
             BlockPos base = new BlockPos(4, 2, 4);
             helper.setBlock(base, NTBlocks.BACTERIAL_ANALYZER.get());
             helper.assertBlockPresent(NTBlocks.BACTERIAL_ANALYZER_TOP.get(), base.above());
-            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+            Player player = helper.makeMockServerPlayer(GameType.SURVIVAL);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_PICKAXE));
             breakAs(helper, player, base.above());
             helper.assertBlockNotPresent(NTBlocks.BACTERIAL_ANALYZER_TOP.get(), base.above());
@@ -85,7 +88,7 @@ public final class IssueTrackerTests {
         r.add("issues/breaking_the_analyzer_microscope_in_creative_drops_nothing", 20, helper -> {
             BlockPos base = new BlockPos(4, 2, 4);
             helper.setBlock(base, NTBlocks.BACTERIAL_ANALYZER.get());
-            Player player = helper.makeMockPlayer(GameType.CREATIVE);
+            Player player = helper.makeMockServerPlayer(GameType.CREATIVE);
             player.getAbilities().instabuild = true;
             breakAs(helper, player, base.above());
             helper.assertBlockNotPresent(NTBlocks.BACTERIAL_ANALYZER.get(), base);
@@ -103,7 +106,7 @@ public final class IssueTrackerTests {
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
             for (int i = 0; i < eggs.length; i++) {
                 player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(eggs[i]));
-                BlockHitResult hit = new BlockHitResult(abs.getCenter().add(0, 0.5, 0), Direction.UP, abs, false);
+                BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(abs).add(0, 0.5, 0), Direction.UP, abs, false);
                 player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
                 EntityType<?> expected = types[i];
                 helper.assertTrue(!helper.getLevel().getEntitiesOfClass(Mob.class, new AABB(abs).inflate(3),
@@ -119,7 +122,7 @@ public final class IssueTrackerTests {
             for (int i = 0; i < frames.length; i++) {
                 BlockPos pos = new BlockPos(1 + i * 2, 2, 4);
                 for (FramePart part : FramePart.values()) {
-                    helper.assertTrue(frames[i].defaultBlockState().setValue(ExtradimensionalFrameBlock.PART, part).blocksMotion(),
+                    helper.assertFalse(frames[i].defaultBlockState().setValue(ExtradimensionalFrameBlock.PART, part).is(BlockTags.WASHED_AWAY_BY_FLUIDS),
                             "Water must not replace " + frames[i] + " in state " + part);
                 }
                 helper.setBlock(pos, frames[i]);
@@ -139,7 +142,7 @@ public final class IssueTrackerTests {
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WATER_BUCKET));
             BlockPos abs = helper.absolutePos(POS);
-            BlockHitResult hit = new BlockHitResult(abs.getCenter(), Direction.UP, abs, false);
+            BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false);
             helper.getBlockState(POS).useWithoutItem(helper.getLevel(), player, hit);
             helper.assertTrue(player.getMainHandItem().is(Items.WATER_BUCKET), "Filled bucket remains intact");
             helper.assertTrue(drain.getFluidTank().getFluid().isEmpty(), "Empty drain stays empty");
@@ -155,7 +158,7 @@ public final class IssueTrackerTests {
             helper.setBlock(POS, NTBlocks.AQUAMARINE_STRUCTURAL_GLASS.get());
             BlockPos abs = helper.absolutePos(POS);
             helper.assertFalse(LaserBlockEntity.stopsBeam(helper.getLevel(), abs, helper.getBlockState(POS),
-                    abs.west().getCenter(), abs.east().getCenter()), "Aquarine glass blocks the beam");
+                    Vec3.atCenterOf(abs.west()), Vec3.atCenterOf(abs.east())), "Aquarine glass blocks the beam");
             helper.succeed();
         });
         r.add("issues/catalyst_transmits_and_syncs_fuel_purity", 80, helper -> {

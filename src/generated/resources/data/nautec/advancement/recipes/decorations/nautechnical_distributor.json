@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:nautechnical_distributor"
+        "recipes": "nautec:nautechnical_distributor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

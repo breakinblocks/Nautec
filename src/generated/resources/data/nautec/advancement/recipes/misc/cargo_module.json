@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:cargo_module"
+        "recipes": "nautec:cargo_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -63,8 +63,8 @@ public final class BacteriaJsonWriter {
 
     public static JsonElement encodeRecipe(Recipe<?> recipe, HolderLookup.Provider registries) {
         RegistryOps<JsonElement> ops = RegistryOps.create(JsonOps.INSTANCE, registries);
-        JsonElement encoded = Recipe.CODEC.encodeStart(ops, recipe).getOrThrow();
-        Recipe.CODEC.parse(ops, encoded).getOrThrow();
+        JsonElement encoded = Recipe.DIRECT_CODEC.encodeStart(ops, recipe).getOrThrow();
+        Recipe.DIRECT_CODEC.parse(ops, encoded).getOrThrow();
         return encoded;
     }
 

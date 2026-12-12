@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.blocks;
 
-import com.mojang.serialization.MapCodec;
 import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTParticles;
 import net.minecraft.core.BlockPos;
@@ -18,18 +17,12 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class BuddingPrismarineBlock extends Block {
-    public static final MapCodec<BuddingPrismarineBlock> CODEC = simpleCodec(BuddingPrismarineBlock::new);
     public static final int GROWTH_CHANCE = 5;
     public static final int LIGHT = 4;
     private static final Direction[] DIRECTIONS = Direction.values();
 
     public BuddingPrismarineBlock(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected @NotNull MapCodec<BuddingPrismarineBlock> codec() {
-        return CODEC;
     }
 
     @Override

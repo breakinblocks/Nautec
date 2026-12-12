@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "M": "#c:gems/emerald",
     "P": "nautec:eddy_upgrade",

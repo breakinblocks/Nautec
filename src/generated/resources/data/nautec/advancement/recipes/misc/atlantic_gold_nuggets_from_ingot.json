@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:atlantic_gold_nuggets_from_ingot"
+        "recipes": "nautec:atlantic_gold_nuggets_from_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

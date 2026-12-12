@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "A": "nautec:abyssal_containment_frame",
     "C": "nautec:containment_coil",

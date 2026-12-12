@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.compat.guideme;
 
+import net.neoforged.neoforge.fluids.FluidStackTemplate;
 import com.breakinblocks.nautec.NTRegistries;
 import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.api.bacteria.Bacteria;
@@ -147,7 +148,7 @@ public final class NautecRecipeMappings implements RecipeTypeMappingSupplier {
         return recipe.enchantment(registries).stream().flatMap(enchantment -> IntStream.rangeClosed(1, EnchantingRules.maxLevel(enchantment))
                 .mapToObj(level -> {
                     List<SlotDisplay> inputs = List.of(new CountedIngredientDisplay(recipe.input().ingredient().display(), recipe.reagentCount(level)),
-                            new FluidStackSlotDisplay(new FluidStack(NTFluids.EXPERIENCE_ALGAE.getStillFluid(), EnchantingRules.experienceMb(enchantment, level, recipe.costMultiplier()))));
+                            new FluidStackSlotDisplay(new FluidStackTemplate(NTFluids.EXPERIENCE_ALGAE.getStillFluid(), EnchantingRules.experienceMb(enchantment, level, recipe.costMultiplier()))));
                     ItemStack book = EnchantmentHelper.createBook(new EnchantmentInstance(enchantment, level));
                     List<SlotDisplay> outputs = List.of(new SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate.fromNonEmptyStack(book)));
                     List<Component> notes = List.of(text("power", EnchantingRules.sustainedPower(enchantment, level, recipe.costMultiplier())),

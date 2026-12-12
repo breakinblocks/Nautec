@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:bacterial_fuel_cell"
+        "recipes": "nautec:bacterial_fuel_cell"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -5,9 +5,7 @@ import com.breakinblocks.nautec.worldgen.NTBiomeKeys;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.TagAppender;
 import net.minecraft.data.tags.TagsProvider;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
@@ -31,6 +29,7 @@ public class BiomeTagProvider extends TagsProvider<Biome> {
 
     @Override
     protected void addTags(HolderLookup.@NotNull Provider provider) {
+        tag(StarcatcherTags.IS_WARM_OCEAN).addOptional(NTBiomeKeys.PRISMARINE_REEF).addOptional(NTBiomeKeys.HYDROTHERMAL_VENTS);
         tag(BiomeTags.IS_OCEAN).add(NTBiomeKeys.ABYSSAL_TRENCH, NTBiomeKeys.BIOLUMINESCENT_GROVE,
                 NTBiomeKeys.HYDROTHERMAL_VENTS, NTBiomeKeys.PRISMARINE_REEF);
         tag(BiomeTags.IS_OVERWORLD).add(NTBiomeKeys.ABYSSAL_TRENCH, NTBiomeKeys.BIOLUMINESCENT_GROVE,
@@ -63,10 +62,6 @@ public class BiomeTagProvider extends TagsProvider<Biome> {
         tag(HAS_BUDDING_PRISMARINE).add(Biomes.WARM_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN);
         tag(BUDDING_PRISMARINE_GRAFTING).addTag(HAS_BUDDING_PRISMARINE)
                 .add(NTBiomeKeys.PRISMARINE_REEF, NTBiomeKeys.BIOLUMINESCENT_GROVE, NTBiomeKeys.ABYSSAL_TRENCH);
-    }
-
-    private TagAppender<ResourceKey<Biome>, Biome> tag(TagKey<Biome> tag) {
-        return TagAppender.forBuilder(getOrCreateRawBuilder(tag));
     }
 
     private static TagKey<Biome> modTag(String name) {

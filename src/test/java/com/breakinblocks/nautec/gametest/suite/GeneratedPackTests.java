@@ -114,7 +114,7 @@ public final class GeneratedPackTests {
             helper.assertValueEqual("#c:ingots/iron", tagged.getAsJsonObject().get("nutrient").getAsString(),
                     "A tag nutrient must stay a tag so it follows whichever mod fills it");
 
-            Recipe<?> decoded = Recipe.CODEC.parse(ops, mutation).getOrThrow();
+            Recipe<?> decoded = Recipe.DIRECT_CODEC.parse(ops, mutation).getOrThrow();
             helper.assertTrue(decoded instanceof BacteriaMutationRecipe,
                     "decoded mutation recipe has the wrong class");
             helper.succeed();

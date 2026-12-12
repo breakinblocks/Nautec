@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.gametest.suite;
 
+import net.minecraft.server.level.ServerPlayer;
 import com.breakinblocks.nautec.content.blockentities.EnergyConverterBlockEntity;
 import com.breakinblocks.nautec.capabilities.NTCapabilities;
 import com.breakinblocks.nautec.capabilities.power.IPowerStorage;
@@ -100,7 +101,7 @@ public final class LaserFixTests {
     }
 
     private static Player player(GameTestHelper helper, GameType gameType, ItemStack held) {
-        Player player = helper.makeMockPlayer(gameType);
+        Player player = helper.makeMockServerPlayer(gameType);
         if (gameType == GameType.CREATIVE) {
             player.getAbilities().instabuild = true;
         }
@@ -121,7 +122,7 @@ public final class LaserFixTests {
             adjusted.getBlock().destroy(level, pos, adjusted);
         }
         if (removed && canHarvest) {
-            adjusted.getBlock().playerDestroy(level, player, pos, adjusted, blockEntity, tool);
+            adjusted.getBlock().playerDestroy(level, (ServerPlayer) player, pos, adjusted, blockEntity, tool);
         }
     }
 

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "nautec:prismatic_battery",
     "F": "nautec:flawless_prismarine_crystal",

@@ -129,15 +129,15 @@ public class LaserBlockEntityRenderer<T extends LaserBlockEntity, S extends Lase
             }
             BlockPos originPos = BlockPos.ZERO;
             BlockPos targetPos = originPos.relative(direction, laserDistance - 1);
-            Vec3 vec3 = vec3Relative(targetPos.relative(direction, -offset).getCenter(), direction, targetOffset - (direction != Direction.DOWN ? 0.9d : -0.1d));
-            Vec3 vec31 = originPos.relative(direction, offset2).getCenter();
+            Vec3 vec3 = vec3Relative(Vec3.atCenterOf(targetPos.relative(direction, -offset)), direction, targetOffset - (direction != Direction.DOWN ? 0.9d : -0.1d));
+            Vec3 vec31 = Vec3.atCenterOf(originPos.relative(direction, offset2));
             Vec3 vec32 = vec3.subtract(vec31);
             float f4 = (float) (vec32.length() + 1.0);
             vec32 = vec32.normalize();
             float f5 = (float) Math.acos(vec32.y);
             float f6 = (float) Math.atan2(vec32.z, vec32.x);
-            poseStack.mulPose(Axis.YP.rotationDegrees(((float) (Math.PI / 2) - f6) * (180.0F / (float) Math.PI)));
-            poseStack.mulPose(Axis.XP.rotationDegrees(f5 * (180.0F / (float) Math.PI)));
+            poseStack.rotate(Axis.YP.rotationDegrees(((float) (Math.PI / 2) - f6) * (180.0F / (float) Math.PI)));
+            poseStack.rotate(Axis.XP.rotationDegrees(f5 * (180.0F / (float) Math.PI)));
             float f7 = f1 * 0.05F * -1.5F;
             float f11 = Mth.cos(f7 + (float) (Math.PI * 3.0 / 4.0)) * 0.282F;
             float f12 = Mth.sin(f7 + (float) (Math.PI * 3.0 / 4.0)) * 0.282F;
@@ -224,7 +224,7 @@ public class LaserBlockEntityRenderer<T extends LaserBlockEntity, S extends Lase
         float f1 = height < 0 ? f : -f;
         float f2 = Mth.frac(f1 * 0.2F - (float) Mth.floor(f1 * 0.1F));
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(f * 2.25F - 45.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(f * 2.25F - 45.0F));
         float f6 = -beamRadius;
         float f9 = -beamRadius;
         float f12 = -1.0F + f2;

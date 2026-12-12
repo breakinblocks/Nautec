@@ -58,7 +58,7 @@ public class GraftingToolItem extends Item {
                 }
                 ItemStack itemInHand = context.getItemInHand();
                 itemInHand.hurtAndBreak(1, player, player.getEquipmentSlotForItem(itemInHand));
-                level.playSound(null, pos, SoundEvents.AXE_SCRAPE, SoundSource.PLAYERS);
+                level.playSound(null, pos, SoundEvents.AXE_SCRAPE.value(), SoundSource.PLAYERS);
                 return InteractionResult.SUCCESS;
             }
         }

@@ -34,7 +34,7 @@ public class SatelliteArrayTopBlock extends Block implements SimpleWaterloggedBl
     private static final VoxelShape SHAPE = Shapes.or(Block.box(6, 0, 6, 10, 8, 10), Block.box(0, 8, 0, 16, 12, 16));
 
     public SatelliteArrayTopBlock(Properties properties) {
-        super(properties.pushReaction(PushReaction.BLOCK));
+        super(properties.pushReaction(PushReaction.IMMOVEABLE));
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, false));
     }
 

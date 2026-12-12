@@ -42,7 +42,7 @@ public final class ArtPassTests {
             helper.assertValueEqual(shape.max(Direction.Axis.Y), 1.0, "the rim reaches the top of the block");
             helper.assertTrue(shape.bounds().getXsize() == 1.0, "the base spans the block");
             helper.assertTrue(helper.getLevel().getFluidState(helper.absolutePos(PLANT)).is(Fluids.WATER), "the cone keeps its water");
-            helper.assertFalse(vent.emissiveRendering(helper.getLevel(), helper.absolutePos(PLANT)), "only the emissive layer glows");
+            helper.assertFalse(vent.emissiveRendering(), "only the emissive layer glows");
             helper.assertTrue(vent.getLightEmission() > 0, "the vent still lights the sea floor");
             helper.succeed();
         });

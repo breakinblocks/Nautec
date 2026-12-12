@@ -36,7 +36,7 @@ public final class WaveJetClientEvents {
 
         boolean toggled = false;
         while (toggle.consumeClick()) {
-            toggled = minecraft.screen == null;
+            toggled = minecraft.gui.screen() == null;
         }
 
         if (toggle.same(minecraft.options.keySwapOffhand)) {

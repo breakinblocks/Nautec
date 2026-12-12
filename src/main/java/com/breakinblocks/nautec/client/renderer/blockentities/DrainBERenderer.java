@@ -1,5 +1,6 @@
 package com.breakinblocks.nautec.client.renderer.blockentities;
 
+import net.minecraft.util.LightCoordsUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.breakinblocks.nautec.api.client.renderer.blockentities.LaserBlockEntityRenderer;
@@ -7,7 +8,6 @@ import com.breakinblocks.nautec.api.client.renderer.blockentities.LaserRenderSta
 import com.breakinblocks.nautec.client.model.block.DrainTopModel;
 import com.breakinblocks.nautec.content.blockentities.multiblock.controller.DrainBlockEntity;
 import com.breakinblocks.nautec.content.multiblocks.DrainMultiblock;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
@@ -40,7 +40,7 @@ public class DrainBERenderer extends LaserBlockEntityRenderer<DrainBlockEntity, 
             state.lidAngle = blockEntity.getLidIndependentAngle(partialTick);
             state.valveAngle = blockEntity.getValveIndependentAngle(partialTick);
             state.lightAbove = blockEntity.getLevel() != null
-                    ? LevelRenderer.getLightCoords(blockEntity.getLevel(), blockEntity.getBlockPos().above())
+                    ? LightCoordsUtil.getLightCoords(blockEntity.getLevel(), blockEntity.getBlockPos().above())
                     : 15728880;
         }
     }
@@ -54,12 +54,12 @@ public class DrainBERenderer extends LaserBlockEntityRenderer<DrainBlockEntity, 
                 poseStack.translate(0, 1, 0);
 
                 poseStack.translate(-0.75, 0, -0.75);
-                poseStack.mulPose(Axis.YP.rotation(state.lidAngle));
+                poseStack.rotate(Axis.YP.rotation(state.lidAngle));
                 poseStack.translate(0.75, 0, 0.75);
                 this.model.submitLid(poseStack, collector, state.lightAbove, OverlayTexture.NO_OVERLAY);
 
                 poseStack.translate(0.5, 0, 0.5);
-                poseStack.mulPose(Axis.YP.rotation(state.valveAngle));
+                poseStack.rotate(Axis.YP.rotation(state.valveAngle));
                 poseStack.translate(-0.5, 0, -0.5);
                 this.model.submitValve(poseStack, collector, state.lightAbove, OverlayTexture.NO_OVERLAY);
             }

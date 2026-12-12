@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nautec:prismatic_emitter"
+        "recipes": "nautec:prismatic_emitter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

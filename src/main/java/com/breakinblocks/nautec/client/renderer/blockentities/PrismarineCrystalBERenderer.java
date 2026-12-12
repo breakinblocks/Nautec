@@ -53,9 +53,9 @@ public class PrismarineCrystalBERenderer extends LaserBlockEntityRenderer<Prisma
                 if (f >= 0.0F && f <= 1.0F) {
                     float f2 = f * 6.2831855F;
                     float f3 = -1.5F * (Mth.cos(f2) + 0.5F) * Mth.sin(f2 / 2.0F);
-                    poseStack.mulPose(Axis.XP.rotation(f3 * 0.015625F));
+                    poseStack.rotate(Axis.XP.rotation(f3 * 0.015625F));
                     float f4 = Mth.sin(f2);
-                    poseStack.mulPose(Axis.ZP.rotation(f4 * 0.015625F));
+                    poseStack.rotate(Axis.ZP.rotation(f4 * 0.015625F));
                     flash = Mth.sin(f * Mth.PI) * 0.6F;
                 }
             }

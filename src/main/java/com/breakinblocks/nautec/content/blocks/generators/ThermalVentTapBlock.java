@@ -3,7 +3,6 @@ package com.breakinblocks.nautec.content.blocks.generators;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.blocks.blockentities.ContainerBlock;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -106,8 +105,4 @@ public class ThermalVentTapBlock extends ContainerBlock implements SimpleWaterlo
         level.addParticle(wet ? ParticleTypes.BUBBLE_COLUMN_UP : ParticleTypes.CLOUD, x, pos.getY() + 1.05, z, 0.0, 0.04, 0.0);
     }
 
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(ThermalVentTapBlock::new);
-    }
 }
