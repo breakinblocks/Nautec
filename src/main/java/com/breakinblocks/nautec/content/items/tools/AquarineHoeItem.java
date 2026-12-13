@@ -61,7 +61,11 @@ public class AquarineHoeItem extends HoeItem implements IPowerItem {
             return InteractionResult.SUCCESS;
         }
 
-        return super.useOn(context);
+        InteractionResult result = super.useOn(context);
+        if (result.consumesAction() && !context.getLevel().isClientSide()) {
+            powerStorage.tryDrainPower(1, false);
+        }
+        return result;
     }
 
     private void createFarmland3x3(Level level, BlockPos center, Player player, ItemStack stack) {
