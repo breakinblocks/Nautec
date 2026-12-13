@@ -47,11 +47,15 @@ public class GuideReferencesGameTest {
 
         RecipeManager recipes = helper.getLevel().recipeAccess();
         List<String> errors = new ArrayList<>();
-        Map<Identifier, String> claimed = new HashMap<>();
-        pages.forEach((path, text) -> each(CLAIMED_ITEM, text, id -> {
-            String previous = claimed.putIfAbsent(id, path);
-            if (previous != null) errors.add(path + " claims " + id + " already claimed by " + previous);
-        }));
+        Map<String, Map<Identifier, String>> claimedByLanguage = new HashMap<>();
+        pages.forEach((path, text) -> {
+            Map<Identifier, String> languageClaims = claimedByLanguage.computeIfAbsent(language(path), language -> new HashMap<>());
+            each(CLAIMED_ITEM, text, id -> {
+                String previous = languageClaims.putIfAbsent(id, path);
+                if (previous != null) errors.add(path + " claims " + id + " already claimed by " + previous);
+            });
+        });
+        Map<Identifier, String> claimed = claimedByLanguage.getOrDefault("", Map.of());
         pages.forEach((path, text) -> {
             each(ITEM_LINK, text, id -> {
                 if (id.getNamespace().equals(Nautec.MODID) && !claimed.containsKey(id)) errors.add(path + " links " + id + " which no page lists in item_ids");
@@ -86,5 +90,11 @@ public class GuideReferencesGameTest {
             String raw = matcher.group(1);
             action.accept(raw.contains(":") ? Identifier.parse(raw) : Nautec.rl(raw));
         }
+    }
+
+    private static String language(String path) {
+        String relative = path.startsWith(GUIDE_ROOT + "/") ? path.substring(GUIDE_ROOT.length() + 1) : path;
+        int slash = relative.indexOf('/');
+        return relative.startsWith("_") && slash > 0 ? relative.substring(0, slash) : "";
     }
 }
