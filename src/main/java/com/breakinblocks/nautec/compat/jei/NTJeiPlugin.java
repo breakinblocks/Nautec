@@ -10,6 +10,7 @@ import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.blocks.multiblock.semi.PrismarineCrystalBlock;
 import com.breakinblocks.nautec.api.bacteria.Bacteria;
 import com.breakinblocks.nautec.api.items.IBacteriaItem;
+import com.breakinblocks.nautec.api.items.IPowerItem;
 import com.breakinblocks.nautec.client.ClientRecipes;
 import com.breakinblocks.nautec.client.screen.ConfinedSpawnerScreen;
 import com.breakinblocks.nautec.compat.jei.categories.AquaticCatalystChannelingRecipeCategory;
@@ -195,6 +196,12 @@ public class NTJeiPlugin implements IModPlugin {
         }
         for (Map.Entry<Item, Set<DataComponentType<?>>> entry : variantComponents.entrySet()) {
             registration.registerSubtypeInterpreter(entry.getKey(), new ComponentSubtypeInterpreter(entry.getValue().toArray(DataComponentType<?>[]::new)));
+        }
+        for (ItemLike item : NTItems.creativeTabItems()) {
+            Item power = item.asItem();
+            if (power instanceof IPowerItem && !(power instanceof IBacteriaItem) && !variantComponents.containsKey(power)) {
+                registration.registerSubtypeInterpreter(power, PowerSubtypeInterpreter.INSTANCE);
+            }
         }
     }
 

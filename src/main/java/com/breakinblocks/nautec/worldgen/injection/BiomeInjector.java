@@ -6,10 +6,12 @@ import com.breakinblocks.nautec.Nautec;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.MappedRegistry;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.data.loading.DatagenModLoader;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +22,9 @@ public final class BiomeInjector {
     public static Climate.ParameterList<Holder<Biome>> inject(MultiNoiseBiomeSourceParameterList.Preset preset,
                                                               Climate.ParameterList<Holder<Biome>> vanilla,
                                                               HolderGetter<Biome> biomes) {
+        if (DatagenModLoader.isRunningDataGen()) {
+            return vanilla;
+        }
         if (!NTConfig.biomeInjectionEnabled() || !NTConfig.injectableWorldPresets().contains(preset.id().toString())) {
             return vanilla;
         }
@@ -34,12 +39,12 @@ public final class BiomeInjector {
             return vanilla;
         }
 
-        if (!(biomes instanceof HolderLookup.RegistryLookup<Biome> loadedBiomes)) {
+        if (!(biomes instanceof HolderLookup.RegistryLookup<Biome>) && biomes.getClass().getEnclosingClass() != MappedRegistry.class) {
             return vanilla;
         }
 
         List<Pair<Climate.ParameterPoint, Holder<Biome>>> additions = new ArrayList<>();
-        NTOceanRegion.forEachPoint((point, key) -> loadedBiomes.get(key)
+        NTOceanRegion.forEachPoint((point, key) -> biomes.get(key)
                 .ifPresent(holder -> additions.add(Pair.of(point, holder))));
 
         if (additions.isEmpty()) {

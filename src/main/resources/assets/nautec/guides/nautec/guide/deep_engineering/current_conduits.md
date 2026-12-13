@@ -79,10 +79,13 @@ Put a <ItemLink id="filter"/> in the tap to unlock 9 item slots and 9 fluid slot
 
 * Click a slot with an item, bucket, or tank, or drag one in from JEI. Right-click clears it.
 * Shift-click an item slot to make it match components exactly, such as an enchanted book or a filled dish. A gold corner marks those slots.
-* A Petri Dish holding a colony starts out matching its strain, at any colony size. Shift-click it to take any dish instead. An empty dish set to match exactly takes only empty dishes.
+* A Petri Dish holding a colony starts out matching its strain, at any colony size. Shift-click it once to match by minimum stats, and again to take any dish. An empty dish set to match exactly takes only empty dishes.
+* A dish slot set to minimum stats takes only analyzed dishes of that strain with Growth Rate, Mutation Resistance, Production Rate, and Lifespan all at or above their minimums. The minimums start at the stats of the dish you set and show in a panel on the right. Use the - and + buttons or scroll over a stat, and hold Shift for bigger steps. Click the slot to open the panel again. A blue corner marks these slots.
 * **Whitelist** lets only the listed things through that face, **Blacklist** blocks them. A face with no filter set lets everything through.
 
 Filters limit both what an Extract face sends out and what an Insert face accepts.
+
+To refine a strain until it reaches the stats you want, send the Mutator's output through a <ItemLink id="bacterial_analyzer"/>. Give the face into the chest for finished colonies a whitelist with the minimums, and the face back into the <ItemLink id="mutator"/> a blacklist with the same dish slot. A dish then goes back to the Mutator until its stats qualify.
 
 ***
 

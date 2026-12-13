@@ -92,6 +92,25 @@ public final class WorldgenInjectionTests {
             helper.succeed();
         });
 
+        r.add("worldgen/loaded_overworld_preset_contains_our_biomes", 20, helper -> {
+            MultiNoiseBiomeSourceParameterList loaded = helper.getLevel().registryAccess()
+                    .lookupOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
+                    .getOrThrow(ResourceKey.create(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST, ResourceLocation.withDefaultNamespace("overworld")))
+                    .value();
+
+            Set<ResourceKey<Biome>> present = new HashSet<>();
+            for (Pair<Climate.ParameterPoint, Holder<Biome>> entry : loaded.parameters().values()) {
+                entry.getSecond().unwrapKey().ifPresent(present::add);
+            }
+
+            for (ResourceKey<Biome> key : NTOceanRegion.biomes()) {
+                if (!present.contains(key)) {
+                    helper.fail("The overworld preset the server loaded does not contain " + key.location());
+                }
+            }
+            helper.succeed();
+        });
+
         r.add("worldgen/lithostitched_injectors_match_our_slices", 20, helper -> {
             for (NTOceanRegion.Slice slice : NTOceanRegion.slices()) {
                 String name = slice.biome().location().getPath();

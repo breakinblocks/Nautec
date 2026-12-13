@@ -38,6 +38,7 @@ public record ConduitTapEditPayload(int containerId, int face, int side, int act
     public static final int ITEM = 6;
     public static final int FLUID = 7;
     public static final int DISABLED = 8;
+    public static final int FLOOR = 9;
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ConduitTapEditPayload> STREAM_CODEC = StreamCodecs.composite(
             ByteBufCodecs.VAR_INT, ConduitTapEditPayload::containerId,
@@ -127,7 +128,18 @@ public record ConduitTapEditPayload(int containerId, int face, int side, int act
                 if (index < 0 || index >= tap.itemFilterSlots() || filter.item(index).isEmpty()) {
                     return false;
                 }
-                filter.setExact(index, value != 0);
+                if (value < TapFilter.MATCH_LOOSE || value > TapFilter.MATCH_AT_LEAST
+                        || (value == TapFilter.MATCH_AT_LEAST && !filter.canMatchAtLeast(index))) {
+                    return false;
+                }
+                filter.setMatch(index, value);
+            }
+            case FLOOR -> {
+                int slot = index / TapFilter.STATS;
+                if (index < 0 || slot >= tap.itemFilterSlots() || !filter.atLeast(slot)) {
+                    return false;
+                }
+                filter.setFloor(slot, index % TapFilter.STATS, Float.intBitsToFloat(value));
             }
             case ITEM -> {
                 if (index < 0 || index >= tap.itemFilterSlots()) {

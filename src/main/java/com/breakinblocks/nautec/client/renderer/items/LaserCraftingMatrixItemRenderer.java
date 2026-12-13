@@ -5,9 +5,8 @@ import com.breakinblocks.nautec.client.renderer.entity.EmissiveGeoLayer;
 import com.breakinblocks.nautec.content.items.blocks.LaserCraftingMatrixItem;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.DefaultedBlockGeoModel;
-import software.bernie.geckolib.renderer.GeoItemRenderer;
 
-public class LaserCraftingMatrixItemRenderer extends GeoItemRenderer<LaserCraftingMatrixItem> {
+public class LaserCraftingMatrixItemRenderer extends GeoBlockItemRenderer<LaserCraftingMatrixItem> {
     private static final ResourceLocation GLOWMASK = Nautec.rl("textures/block/laser_crafting_matrix_glowmask.png");
 
     public LaserCraftingMatrixItemRenderer() {
