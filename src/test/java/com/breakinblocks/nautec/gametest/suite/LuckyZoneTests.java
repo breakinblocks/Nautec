@@ -50,6 +50,26 @@ public final class LuckyZoneTests {
             helper.succeed();
         });
 
+        r.add("fishing/spawn_skips_columns_in_unloaded_chunks", 20, 1, helper -> {
+            ServerLevel level = helper.getLevel();
+            BlockPos centre = helper.absolutePos(new BlockPos(4, 1, 4));
+            if (!LuckyFishingZoneEvents.footprintLoaded(level, centre.getX(), centre.getZ(), 6)) {
+                helper.fail("The loaded arena should count as a loaded footprint");
+                return;
+            }
+            int farX = centre.getX() + 4_000_000;
+            int farZ = centre.getZ() + 4_000_000;
+            if (LuckyFishingZoneEvents.footprintLoaded(level, farX, farZ, 6)) {
+                helper.fail("A column in ungenerated terrain should not count as loaded");
+                return;
+            }
+            if (level.getChunkSource().getChunkNow(farX >> 4, farZ >> 4) != null) {
+                helper.fail("Checking the footprint loaded the far chunk");
+                return;
+            }
+            helper.succeed();
+        });
+
         r.add("fishing/zone_block_dies_when_water_goes", 20, 1, helper -> {
             ServerLevel level = helper.getLevel();
             BlockPos centre = pool(helper, 2);

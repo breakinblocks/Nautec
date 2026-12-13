@@ -94,8 +94,11 @@ public final class LuckyFishingZoneEvents {
         int range = NTConfig.luckyZoneSpawnDistance;
         int offsetX = RANDOM.nextInt(range * 2 + 1) - range;
         int offsetZ = RANDOM.nextInt(range * 2 + 1) - range;
-        BlockPos candidate = level.getHeightmapPos(Heightmap.Types.WORLD_SURFACE,
-                player.blockPosition().offset(offsetX, 0, offsetZ));
+        BlockPos column = player.blockPosition().offset(offsetX, 0, offsetZ);
+        if (!footprintLoaded(level, column.getX(), column.getZ(), NTConfig.luckyZoneMaxRadius)) {
+            return false;
+        }
+        BlockPos candidate = level.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, column);
 
         if (!zoneAllowedIn(level.getBiome(candidate))) {
             return false;
@@ -123,6 +126,21 @@ public final class LuckyFishingZoneEvents {
 
     public static boolean zoneAllowedIn(Holder<Biome> biome) {
         return NTConfig.skyblockLuckyZonesAnyBiome || biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_RIVER);
+    }
+
+    public static boolean footprintLoaded(ServerLevel level, int x, int z, int reach) {
+        int minX = SectionPos.blockToSectionCoord(x - reach);
+        int maxX = SectionPos.blockToSectionCoord(x + reach);
+        int minZ = SectionPos.blockToSectionCoord(z - reach);
+        int maxZ = SectionPos.blockToSectionCoord(z + reach);
+        for (int cx = minX; cx <= maxX; cx++) {
+            for (int cz = minZ; cz <= maxZ; cz++) {
+                if (level.getChunkSource().getChunkNow(cx, cz) == null) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     public static int largestOpenRadius(ServerLevel level, BlockPos centre) {
