@@ -211,7 +211,7 @@ public class LaserEnchantingCategory extends AbstractRecipeCategory<LaserEnchant
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, Page page, IFocusGroup focuses) {
         page.setLevel(focusedLevel(page, focuses));
-        builder.addAnimatedRecipeArrow(ARROW_TICKS).setPosition(ARROW_X, ARROW_Y);
+        builder.addAnimatedRecipeArrowWidget(ARROW_TICKS).setPosition(ARROW_X, ARROW_Y);
         LevelSelector selector = new LevelSelector(page, builder.getRecipeSlots());
         builder.addWidget(selector);
         builder.addInputHandler(selector);

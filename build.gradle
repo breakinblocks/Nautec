@@ -83,6 +83,7 @@ neoForge {
 
         client {
             client()
+            gameDirectory = project.file('run/client-26.3')
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             if (project.hasProperty('quickPlayWorld')) {
                 programArguments.addAll('--quickPlaySingleplayer', project.property('quickPlayWorld').toString())

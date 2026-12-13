@@ -967,6 +967,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.replicator.requirements", "Needs a beam of %s AP at purity %s or higher");
         addBlock(NTBlocks.HELD_WATER, "Held Water");
         addBlock(NTBlocks.AIR_POCKET, "Air Pocket");
+        addBlock(NTBlocks.LUCKY_FISHING_ZONE, "Lucky Fishing Zone");
         add("nautec.bubble_anchor.status.off", "Off");
         add("nautec.bubble_anchor.status.no_fuel", "No fuel");
         add("nautec.bubble_anchor.status.fuel", "Holding");

@@ -86,6 +86,14 @@ public final class PrismarineCrystalRenderer {
             LaserBeamRenderer.submitFlare(poseStack, collector, new Vector3f(core.origin().x(), core.origin().y(), core.origin().z()), star, starColor, true);
         }
 
+        boolean writeDepth = world && !ShaderPackOverlay.shaderPackActive();
+        if (writeDepth) {
+            poseStack.pushPose();
+            poseStack.rotate(Axis.YP.rotationDegrees(shellYaw));
+            JsonMesh.submitTranslucent(poseStack, collector, JsonMesh.PRISMARINE_CRYSTAL.part("shell"), NTRenderTypes.crystalDepth(TEXTURE), shellColor);
+            poseStack.popPose();
+        }
+
         if (world && farAway(poseStack.last().pose())) {
             poseStack.popPose();
             return;
@@ -100,6 +108,9 @@ public final class PrismarineCrystalRenderer {
             poseStack.rotate(Axis.ZP.rotation(s.tilt));
             poseStack.scale(s.scale, s.scale, s.scale);
             JsonMesh.submitTranslucent(poseStack, collector, shard, NTRenderTypes.crystalShell(TEXTURE), shellColor, world);
+            if (writeDepth) {
+                JsonMesh.submitTranslucent(poseStack, collector, shard, NTRenderTypes.crystalDepth(TEXTURE), shellColor);
+            }
             poseStack.popPose();
         }
 

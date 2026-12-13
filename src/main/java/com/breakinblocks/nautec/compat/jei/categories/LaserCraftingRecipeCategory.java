@@ -96,7 +96,7 @@ public class LaserCraftingRecipeCategory extends AbstractRecipeCategory<LaserCra
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, LaserCraftingRecipe recipe, IFocusGroup focuses) {
-        builder.addAnimatedRecipeArrow(recipe.duration()).setPosition(ARROW_X, ARROW_Y);
+        builder.addAnimatedRecipeArrowWidget(recipe.duration()).setPosition(ARROW_X, ARROW_Y);
         int lineHeight = Minecraft.getInstance().font.lineHeight;
         int y = TANK_HEIGHT + 4;
         builder.addText(Component.translatable("nautec.jei.laser_crafting.power", recipe.power()), WIDTH / 2, lineHeight)

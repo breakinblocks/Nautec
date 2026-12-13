@@ -28,8 +28,6 @@ import com.breakinblocks.nautec.content.conduits.TapSide;
 import com.breakinblocks.nautec.content.items.ConfigurationCardItem;
 import com.breakinblocks.nautec.content.items.MachineSettings;
 import com.breakinblocks.nautec.data.NTDataComponents;
-import com.mojang.authlib.GameProfile;
-import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import com.breakinblocks.nautec.network.ConduitTapEditPayload;
@@ -64,7 +62,6 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.Set;
-import java.util.UUID;
 
 public final class ConduitTests {
     private static final int Y = 1;
@@ -458,10 +455,7 @@ public final class ConduitTests {
             ServerPlayer player = serverPlayer(helper, "WetPaster");
             player.setItemInHand(InteractionHand.MAIN_HAND, card);
             BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(targetPos), Direction.UP, targetPos, false);
-            try {
-                player.gameMode.useItemOn(player, level, card, InteractionHand.MAIN_HAND, hit);
-            } catch (NullPointerException expected) {
-            }
+            player.gameMode.useItemOn(player, level, card, InteractionHand.MAIN_HAND, hit);
             helper.assertValueEqual(FlowMode.BOTH, target.face(Direction.SOUTH).mode(ConduitChannel.FLUIDS), "the click pasted instead of opening the tap");
             helper.succeed();
         });
@@ -589,8 +583,7 @@ public final class ConduitTests {
     }
 
     private static ServerPlayer serverPlayer(GameTestHelper helper, String name) {
-        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), new GameProfile(UUID.randomUUID(), name),
-                ClientInformation.createDefault());
+        ServerPlayer player = TestPlayers.connected(helper.getLevel(), name);
         player.getAbilities().instabuild = false;
         return player;
     }

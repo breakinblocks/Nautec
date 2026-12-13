@@ -6,6 +6,7 @@ import com.breakinblocks.nautec.network.RecipeTransferPayload;
 import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.transfer.IRecipeTransferContext;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
@@ -54,7 +55,17 @@ public final class MachineTransferHandler<C extends NTAbstractContainerMenu<?>, 
     }
 
     @Override
+    public @Nullable IRecipeTransferError transferRecipe(IRecipeTransferContext<R, C> context, boolean doTransfer) {
+        return transfer(context.getContainer(), context.getRecipe(), context.getRecipeSlots(), context.getPlayer(), context.isMaxTransfer(), doTransfer);
+    }
+
+    @Override
+    @SuppressWarnings("removal")
     public @Nullable IRecipeTransferError transferRecipe(C menu, R recipe, IRecipeSlotsView recipeSlots, Player player, boolean maxTransfer, boolean doTransfer) {
+        return transfer(menu, recipe, recipeSlots, player, maxTransfer, doTransfer);
+    }
+
+    private @Nullable IRecipeTransferError transfer(C menu, R recipe, IRecipeSlotsView recipeSlots, Player player, boolean maxTransfer, boolean doTransfer) {
         List<RecipeTransfer.Entry> wanted = entries.apply(menu, recipe);
         if (wanted.isEmpty()) {
             return helper.createUserErrorWithTooltip(Component.translatable("nautec.jei.transfer.nothing"));

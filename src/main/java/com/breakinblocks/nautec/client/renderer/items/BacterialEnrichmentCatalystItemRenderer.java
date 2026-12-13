@@ -8,7 +8,7 @@ import com.geckolib.renderer.base.GeoRenderState;
 import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 import net.minecraft.resources.Identifier;
 
-public class BacterialEnrichmentCatalystItemRenderer extends GeoItemRenderer<BacterialEnrichmentCatalystItem> {
+public class BacterialEnrichmentCatalystItemRenderer extends GeoBlockItemRenderer<BacterialEnrichmentCatalystItem> {
     private static final Identifier GLOWMASK = Nautec.rl("textures/block/bacterial_enrichment_catalyst_glowmask.png");
 
     public BacterialEnrichmentCatalystItemRenderer() {

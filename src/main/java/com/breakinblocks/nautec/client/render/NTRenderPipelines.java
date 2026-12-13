@@ -2,6 +2,7 @@ package com.breakinblocks.nautec.client.render;
 
 import com.breakinblocks.nautec.Nautec;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
@@ -19,6 +20,7 @@ public final class NTRenderPipelines {
     private static final BindGroupLayout SCENE_SAMPLER = sampler("SceneSampler");
     private static final BindGroupLayout DEPTH_SAMPLER = sampler("DepthSampler");
     private static final DepthStencilState TEST_NO_WRITE = new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false);
+    private static final DepthStencilState TEST_AND_WRITE = new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, true);
     private static final DepthStencilState SURFACE_OVERLAY_DEPTH = new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false, 1.0F, 10.0F);
 
     public static final RenderPipeline TELEPORT_BLUR = screenPass("teleport_blur", ColorTargetState.DEFAULT)
@@ -78,6 +80,18 @@ public final class NTRenderPipelines {
     public static final RenderPipeline ENRICHMENT_PULSE = textured("enrichment_pulse", BlendFunction.ADDITIVE, TEST_NO_WRITE);
 
     public static final RenderPipeline CRYSTAL_SHELL = crystal("crystal_shell", BlendFunction.TRANSLUCENT, TEST_NO_WRITE);
+
+    public static final RenderPipeline CRYSTAL_DEPTH = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET)
+            .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+            .withLocation(Nautec.rl("pipeline/crystal_depth"))
+            .withVertexShader(Nautec.rl("core/crystal"))
+            .withFragmentShader(Nautec.rl("core/crystal_shell"))
+            .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.TRANSLUCENT), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_NONE))
+            .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR_NORMAL)
+            .withPrimitiveTopology(PrimitiveTopology.QUADS)
+            .withDepthStencilState(TEST_AND_WRITE)
+            .withCull(false)
+            .build();
 
     public static final RenderPipeline CRYSTAL_CORE = crystal("crystal_core", BlendFunction.ADDITIVE, TEST_NO_WRITE);
 

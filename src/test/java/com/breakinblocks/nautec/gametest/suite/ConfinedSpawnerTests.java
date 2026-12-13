@@ -14,7 +14,6 @@ import com.breakinblocks.nautec.content.menus.ConfinedSpawnerMenu;
 import com.breakinblocks.nautec.content.spawner.SpawnerFilterEntry;
 import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTItems;
-import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -22,7 +21,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
@@ -54,7 +52,6 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 public final class ConfinedSpawnerTests {
     private static final BlockPos SPAWNER = new BlockPos(4, 1, 4);
@@ -126,16 +123,12 @@ public final class ConfinedSpawnerTests {
             confinedChickens(helper, 4, 20);
             ServerLevel level = helper.getLevel();
             BlockPos pos = helper.absolutePos(SPAWNER);
-            ServerPlayer player = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "OffHandReleaser"),
-                    ClientInformation.createDefault());
+            ServerPlayer player = TestPlayers.connected(level, "OffHandReleaser");
             player.getAbilities().instabuild = false;
             player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TORCH));
             player.setShiftKeyDown(true);
             BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
-            try {
-                player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
-            } catch (NullPointerException expected) {
-            }
+            player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
             helper.assertTrue(helper.getBlockState(SPAWNER).is(Blocks.SPAWNER), "a sneak-click with an empty main hand releases the spawner");
             helper.assertTrue(player.getInventory().contains(new ItemStack(NTItems.SPAWNER_CONFINEMENT_MATRIX.get())),
                     "the matrix goes back to the player");

@@ -17,12 +17,10 @@ import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTItems;
 import com.breakinblocks.nautec.registries.NTMultiblocks;
 import com.breakinblocks.nautec.utils.MultiblockHelper;
-import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
@@ -41,7 +39,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
-import java.util.UUID;
 
 public final class DistributorTests {
     private static final BlockPos DISTRIBUTOR = new BlockPos(4, 1, 4);
@@ -216,21 +213,14 @@ public final class DistributorTests {
             helper.runAfterDelay(1, () -> {
                 ServerLevel level = helper.getLevel();
                 helper.assertTrue(MultiblockHelper.form(NTMultiblocks.BIO_REACTOR.get(), helper.absolutePos(reactor), level), "the bio reactor forms");
-                ServerPlayer player = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "ReactorLinker"),
-                        ClientInformation.createDefault());
+                ServerPlayer player = TestPlayers.connected(level, "ReactorLinker");
                 player.getAbilities().instabuild = false;
                 player.setShiftKeyDown(true);
-                try {
-                    DistributorLinking.toggle(player, helper.absolutePos(distributorPos));
-                } catch (NullPointerException expected) {
-                }
+                DistributorLinking.toggle(player, helper.absolutePos(distributorPos));
                 List<BlockPos> targets = List.of(helper.absolutePos(reactor.east()), helper.absolutePos(reactor), helper.absolutePos(reactor.below().north()));
                 for (BlockPos target : targets) {
                     BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(target), Direction.UP, target, false);
-                    try {
-                        player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
-                    } catch (NullPointerException expected) {
-                    }
+                    player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
                 }
                 DistributorBlockEntity distributor = helper.getBlockEntity(distributorPos, DistributorBlockEntity.class);
                 helper.assertValueEqual(distributor.getLinks().size(), targets.size(), "every sneak-clicked bio reactor block is linked");

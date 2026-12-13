@@ -8,7 +8,7 @@ import com.geckolib.renderer.base.GeoRenderState;
 import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 import net.minecraft.resources.Identifier;
 
-public class ResonantVaultItemRenderer extends GeoItemRenderer<ResonantVaultItem> {
+public class ResonantVaultItemRenderer extends GeoBlockItemRenderer<ResonantVaultItem> {
     private static final Identifier GLOWMASK = Nautec.rl("textures/block/resonant_vault_glowmask.png");
 
     public ResonantVaultItemRenderer() {

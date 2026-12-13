@@ -35,6 +35,9 @@ public final class NTRenderTypes {
     private static final Function<Identifier, RenderType> CRYSTAL_SHELL = Util.memoize(texture -> RenderType.create("nautec_crystal_shell",
             RenderSetup.builder(NTRenderPipelines.CRYSTAL_SHELL).withTexture("Sampler0", texture).sortOnUpload().createRenderSetup()));
 
+    private static final Function<Identifier, RenderType> CRYSTAL_DEPTH = Util.memoize(texture -> RenderType.create("nautec_crystal_depth",
+            RenderSetup.builder(NTRenderPipelines.CRYSTAL_DEPTH).withTexture("Sampler0", texture).createRenderSetup()));
+
     private static final Function<Identifier, RenderType> CRYSTAL_CORE = Util.memoize(texture -> RenderType.create("nautec_crystal_core",
             RenderSetup.builder(NTRenderPipelines.CRYSTAL_CORE).withTexture("Sampler0", texture).createRenderSetup()));
 
@@ -103,6 +106,10 @@ public final class NTRenderTypes {
 
     public static RenderType crystalShell(Identifier texture) {
         return CRYSTAL_SHELL.apply(texture);
+    }
+
+    public static RenderType crystalDepth(Identifier texture) {
+        return CRYSTAL_DEPTH.apply(texture);
     }
 
     public static RenderType crystalCore(Identifier texture) {

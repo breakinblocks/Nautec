@@ -214,6 +214,7 @@ public final class NautecClient {
         event.registerPipeline(NTRenderPipelines.REACTOR_GLOW);
         event.registerPipeline(NTRenderPipelines.CRYSTAL_SHELL);
         event.registerPipeline(NTRenderPipelines.CRYSTAL_CORE);
+        event.registerPipeline(NTRenderPipelines.CRYSTAL_DEPTH);
         event.registerPipeline(NTRenderPipelines.CRYSTAL_HALO);
         event.registerPipeline(NTRenderPipelines.ENRICHMENT_STREAM);
         event.registerPipeline(NTRenderPipelines.ENRICHMENT_PULSE);
