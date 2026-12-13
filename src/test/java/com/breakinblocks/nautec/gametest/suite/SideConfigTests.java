@@ -2,8 +2,6 @@ package com.breakinblocks.nautec.gametest.suite;
 
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.server.level.ClientInformation;
-import com.mojang.authlib.GameProfile;
 import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
 import com.breakinblocks.nautec.api.sides.RelativeFace;
 import com.breakinblocks.nautec.api.sides.SideKind;
@@ -56,8 +54,7 @@ public final class SideConfigTests {
     }
 
     private static ServerPlayer player(GameTestHelper helper, String name) {
-        return new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), new GameProfile(UUID.randomUUID(), name),
-                ClientInformation.createDefault());
+        return TestPlayers.connected(helper.getLevel(), name);
     }
 
     private static ResourceHandler<ItemResource> items(GameTestHelper helper, BlockPos pos, Direction side) {
@@ -197,13 +194,9 @@ public final class SideConfigTests {
             source.setOutput(true);
             MachineSettings card = ConfigurationCardItem.copy(source, helper.getLevel());
 
-            boolean refused = false;
-            try {
-                ConfigurationCardItem.paste(card, target, player(helper, "Stranger"));
-            } catch (NullPointerException expected) {
-                refused = true;
-            }
-            helper.assertTrue(refused, "The stranger should be told the network is off limits");
+            ServerPlayer stranger = player(helper, "Stranger");
+            ConfigurationCardItem.paste(card, target, stranger);
+            helper.assertTrue(TestPlayers.receivedSystemMessage(stranger), "The stranger should be told the network is off limits");
             helper.assertTrue(target.getNetworkId() == null, "A stranger cannot paste a private network");
             ConfigurationCardItem.paste(card, target, owner);
             helper.assertValueEqual(network.id(), target.getNetworkId(), "the owner pastes the network");

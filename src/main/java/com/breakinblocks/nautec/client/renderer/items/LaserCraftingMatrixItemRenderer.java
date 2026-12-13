@@ -8,7 +8,7 @@ import com.geckolib.renderer.base.GeoRenderState;
 import com.geckolib.renderer.layer.builtin.AutoGlowingGeoLayer;
 import net.minecraft.resources.Identifier;
 
-public class LaserCraftingMatrixItemRenderer extends GeoItemRenderer<LaserCraftingMatrixItem> {
+public class LaserCraftingMatrixItemRenderer extends GeoBlockItemRenderer<LaserCraftingMatrixItem> {
     private static final Identifier GLOWMASK = Nautec.rl("textures/block/laser_crafting_matrix_glowmask.png");
 
     public LaserCraftingMatrixItemRenderer() {

@@ -14,13 +14,20 @@ import com.breakinblocks.nautec.content.conduits.RedstoneMode;
 import com.breakinblocks.nautec.content.conduits.TapArm;
 import com.breakinblocks.nautec.content.conduits.TapFace;
 import com.breakinblocks.nautec.content.conduits.TapFilter;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import io.netty.buffer.Unpooled;
+import com.breakinblocks.nautec.content.bacteria.SimpleCollapsedStats;
+import com.breakinblocks.nautec.api.bacteria.BacteriaInstance;
+import com.breakinblocks.nautec.api.bacteria.Bacteria;
 import com.breakinblocks.nautec.content.conduits.TapFlow;
 import com.breakinblocks.nautec.content.conduits.TapSide;
 import com.breakinblocks.nautec.content.items.ConfigurationCardItem;
 import com.breakinblocks.nautec.content.items.MachineSettings;
 import com.breakinblocks.nautec.data.NTDataComponents;
-import com.mojang.authlib.GameProfile;
-import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import com.breakinblocks.nautec.network.ConduitTapEditPayload;
@@ -55,7 +62,6 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.Set;
-import java.util.UUID;
 
 public final class ConduitTests {
     private static final int Y = 1;
@@ -148,6 +154,87 @@ public final class ConduitTests {
             emptyFilter.setExact(0, true);
             helper.assertTrue(emptyFilter.passes(ItemResource.of(empty), 9), "an exact empty dish takes empty dishes");
             helper.assertFalse(emptyFilter.passes(ItemResource.of(calciophiles), 9), "an exact empty dish holds back colonies");
+            helper.succeed();
+        });
+
+        r.add("conduit/filter_passes_dishes_at_or_above_minimum_stats", 5, helper -> {
+            RegistryAccess registries = helper.getLevel().registryAccess();
+            ItemStack template = statDish(helper, NTBacterias.LITHOPHILES, 1.0f, 0.5f, 1.0f, 12000, true);
+            ItemStack above = statDish(helper, NTBacterias.LITHOPHILES, 2.0f, 0.75f, 1.5f, 20000, true);
+            ItemStack equal = statDish(helper, NTBacterias.LITHOPHILES, 1.0f, 0.5f, 1.0f, 12000, true);
+            ItemStack shortLived = statDish(helper, NTBacterias.LITHOPHILES, 2.0f, 0.75f, 1.5f, 11000, true);
+            ItemStack hidden = statDish(helper, NTBacterias.LITHOPHILES, 2.0f, 0.75f, 1.5f, 20000, false);
+            ItemStack otherStrain = statDish(helper, NTBacterias.CALCIOPHILES, 2.0f, 0.75f, 1.5f, 20000, true);
+            TapFilter filter = new TapFilter();
+            filter.setItem(0, TemplateSanitizer.item(template, registries));
+            helper.assertValueEqual(TapFilter.MATCH_AT_LEAST, filter.nextMatch(0), "a colony dish offers minimum stats after strain matching");
+            filter.setMatch(0, TapFilter.MATCH_AT_LEAST);
+            helper.assertTrue(filter.atLeast(0), "the slot switched to minimum stats");
+            helper.assertValueEqual(1.0f, filter.floor(0, TapFilter.GROWTH), "growth minimum taken from the template");
+            helper.assertValueEqual(12000.0f, filter.floor(0, TapFilter.LIFESPAN), "lifespan minimum taken from the template");
+            helper.assertTrue(filter.passes(ItemResource.of(above), 9), "better stats pass");
+            helper.assertTrue(filter.passes(ItemResource.of(equal), 9), "stats equal to the minimums pass");
+            helper.assertFalse(filter.passes(ItemResource.of(shortLived), 9), "one stat under its minimum is held back");
+            helper.assertFalse(filter.passes(ItemResource.of(hidden), 9), "an unanalyzed colony is held back");
+            helper.assertFalse(filter.passes(ItemResource.of(otherStrain), 9), "another strain is held back");
+            filter.setFloor(0, TapFilter.GROWTH, 3.0f);
+            helper.assertFalse(filter.passes(ItemResource.of(above), 9), "raising a minimum holds back a dish under it");
+            filter.setWhitelist(false);
+            helper.assertTrue(filter.passes(ItemResource.of(shortLived), 9), "a blacklist lets dishes under the minimums through");
+            filter.setWhitelist(true);
+
+            TagValueOutput out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
+            filter.save(out);
+            TapFilter loaded = new TapFilter();
+            loaded.load(TagValueInput.create(ProblemReporter.DISCARDING, registries, out.buildResult()));
+            helper.assertTrue(loaded.atLeast(0), "minimum stats mode survives a save");
+            helper.assertValueEqual(3.0f, loaded.floor(0, TapFilter.GROWTH), "a raised minimum survives a save");
+
+            TapFace face = new TapFace();
+            face.filter(TapSide.INPUT).copyFrom(filter);
+            RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries);
+            TapFace.STREAM_CODEC.encode(buffer, face);
+            TapFilter synced = TapFace.STREAM_CODEC.decode(buffer).filter(TapSide.INPUT);
+            helper.assertTrue(synced.atLeast(0), "minimum stats mode reaches the client");
+            helper.assertValueEqual(12000.0f, synced.floor(0, TapFilter.LIFESPAN), "minimums reach the client");
+
+            filter.setMatch(0, TapFilter.MATCH_LOOSE);
+            helper.assertFalse(filter.atLeast(0), "switching to loose matching drops the minimums");
+            filter.setItem(1, new ItemStack(Items.COBBLESTONE));
+            filter.setMatch(1, TapFilter.MATCH_AT_LEAST);
+            helper.assertFalse(filter.atLeast(1), "a plain item cannot match by minimum stats");
+            helper.succeed();
+        });
+
+        r.add("conduit/payload_rejects_minimums_without_a_colony", 5, helper -> {
+            line(helper, 3, 5);
+            ConduitTapBlockEntity tap = tap(helper, 4);
+            TapFace face = tap.face(Direction.WEST);
+            RegistryAccess registries = helper.getLevel().registryAccess();
+            tap.getItemStackHandler().setStackInSlot(ConduitTapBlockEntity.FILTER_SLOT, new ItemStack(NTItems.FILTER.get()));
+            TapFilter filter = face.filter(TapSide.INPUT);
+            filter.setItem(0, new ItemStack(Items.COBBLESTONE));
+            filter.setItem(1, statDish(helper, NTBacterias.LITHOPHILES, 1.0f, 0.5f, 1.0f, 12000, true));
+            helper.assertFalse(ConduitTapEditPayload.apply(tap, face,
+                    ConduitTapEditPayload.value(0, Direction.WEST, ConduitTapEditPayload.COMPONENTS, 0, TapFilter.MATCH_AT_LEAST), registries),
+                    "a plain item was set to match minimum stats");
+            helper.assertFalse(ConduitTapEditPayload.apply(tap, face,
+                    ConduitTapEditPayload.value(0, Direction.WEST, ConduitTapEditPayload.FLOOR, TapFilter.STATS + TapFilter.GROWTH,
+                            Float.floatToIntBits(2.0f)), registries),
+                    "a minimum was set on a slot matching by strain");
+            helper.assertTrue(ConduitTapEditPayload.apply(tap, face,
+                    ConduitTapEditPayload.value(0, Direction.WEST, ConduitTapEditPayload.COMPONENTS, 1, TapFilter.MATCH_AT_LEAST), registries),
+                    "a colony dish switches to minimum stats");
+            helper.assertTrue(ConduitTapEditPayload.apply(tap, face,
+                    ConduitTapEditPayload.value(0, Direction.WEST, ConduitTapEditPayload.FLOOR, TapFilter.STATS + TapFilter.GROWTH,
+                            Float.floatToIntBits(Float.NaN)), registries),
+                    "a minimum edit on a minimum stats slot is accepted");
+            helper.assertValueEqual(0.0f, filter.floor(1, TapFilter.GROWTH), "a NaN minimum is stored as zero");
+            helper.assertTrue(ConduitTapEditPayload.apply(tap, face,
+                    ConduitTapEditPayload.value(0, Direction.WEST, ConduitTapEditPayload.FLOOR, TapFilter.STATS + TapFilter.GROWTH,
+                            Float.floatToIntBits(1.0e9f)), registries),
+                    "an oversized minimum edit is accepted");
+            helper.assertValueEqual(TapFilter.statCap(TapFilter.GROWTH), filter.floor(1, TapFilter.GROWTH), "a minimum is capped at the stat cap");
             helper.succeed();
         });
 
@@ -368,10 +455,7 @@ public final class ConduitTests {
             ServerPlayer player = serverPlayer(helper, "WetPaster");
             player.setItemInHand(InteractionHand.MAIN_HAND, card);
             BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(targetPos), Direction.UP, targetPos, false);
-            try {
-                player.gameMode.useItemOn(player, level, card, InteractionHand.MAIN_HAND, hit);
-            } catch (NullPointerException expected) {
-            }
+            player.gameMode.useItemOn(player, level, card, InteractionHand.MAIN_HAND, hit);
             helper.assertValueEqual(FlowMode.BOTH, target.face(Direction.SOUTH).mode(ConduitChannel.FLUIDS), "the click pasted instead of opening the tap");
             helper.succeed();
         });
@@ -499,8 +583,7 @@ public final class ConduitTests {
     }
 
     private static ServerPlayer serverPlayer(GameTestHelper helper, String name) {
-        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), new GameProfile(UUID.randomUUID(), name),
-                ClientInformation.createDefault());
+        ServerPlayer player = TestPlayers.connected(helper.getLevel(), name);
         player.getAbilities().instabuild = false;
         return player;
     }
@@ -549,5 +632,13 @@ public final class ConduitTests {
     }
 
     private ConduitTests() {
+    }
+
+    private static ItemStack statDish(GameTestHelper helper, ResourceKey<Bacteria> key, float growth, float resistance, float production,
+                                      int lifespan, boolean analyzed) {
+        BacteriaInstance rolled = DishPortTests.colony(helper, key, 400);
+        SimpleCollapsedStats base = (SimpleCollapsedStats) rolled.getStats();
+        SimpleCollapsedStats stats = new SimpleCollapsedStats(base.baseStats(), growth, resistance, production, lifespan, base.color());
+        return DishPortTests.dish(new BacteriaInstance(key, 400, stats, analyzed, 0));
     }
 }

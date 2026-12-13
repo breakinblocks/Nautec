@@ -1,5 +1,7 @@
 package com.breakinblocks.nautec.datagen;
 
+import com.breakinblocks.nautec.api.fluids.NTFluid;
+import com.breakinblocks.nautec.registries.NTFluids;
 import com.breakinblocks.nautec.content.reservoir.ReservoirFluid;
 import com.breakinblocks.nautec.content.reservoir.DeepSeaReservoirBlock;
 import com.breakinblocks.nautec.content.enchanter.AbyssalEnchanterBlock;
@@ -174,6 +176,7 @@ public class BlockModelProvider extends ModelProvider {
         simpleBlock(NTBlocks.CRYSTAL_CRADLE.get(), existingModelFile(NTBlocks.CRYSTAL_CRADLE.get()));
         simpleBlock(NTBlocks.FISHING_STATION.get(), existingModelFile(NTBlocks.FISHING_STATION.get()));
         crateBlock(NTBlocks.CRATE.get());
+        fluidBlocks();
         rustyCrateBlock(NTBlocks.RUSTY_CRATE.get());
 
         simpleBlock(NTBlocks.MUTATOR.get(), existingModelFile(NTBlocks.MUTATOR.get()));
@@ -418,6 +421,17 @@ public class BlockModelProvider extends ModelProvider {
                         .put(TextureSlot.SIDE, blockTexture(block, "_side"))
                         .put(TextureSlot.END, blockTexture(block, "_end")), blockModels.modelOutput));
         blockModels.blockStateOutput.accept(BlockModelGenerators.createAxisAlignedPillarBlock(block, BlockModelGenerators.plainVariant(model)));
+    }
+
+    private void fluidBlocks() {
+        Identifier fluidParticle = ModelTemplates.PARTICLE_ONLY.create(Nautec.rl("block/fluid_particle"),
+                TextureMapping.particle(new Material(Identifier.withDefaultNamespace("block/water_still"))), blockModels.modelOutput);
+        for (NTFluid fluid : NTFluids.HELPER.getFluids()) {
+            simpleBlock(fluid.block.get(), fluidParticle);
+        }
+        simpleBlock(NTBlocks.HELD_WATER.get(), fluidParticle);
+        simpleBlock(NTBlocks.AIR_POCKET.get(), fluidParticle);
+        simpleBlock(NTBlocks.LUCKY_FISHING_ZONE.get(), fluidParticle);
     }
 
     private void simpleBlock(Block block) {

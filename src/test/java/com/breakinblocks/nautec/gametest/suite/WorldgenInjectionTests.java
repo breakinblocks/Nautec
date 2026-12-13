@@ -78,7 +78,7 @@ public final class WorldgenInjectionTests {
 
             Set<ResourceKey<Biome>> present = list.parameters().values().stream()
                     .map(Pair::getSecond)
-                    .map(Holder::getKey)
+                    .flatMap(holder -> holder.unwrapKey().stream())
                     .collect(Collectors.toSet());
 
             for (ResourceKey<Biome> key : NTOceanRegion.biomes()) {
@@ -89,6 +89,25 @@ public final class WorldgenInjectionTests {
 
             if (!present.contains(Biomes.DEEP_OCEAN) || !present.contains(Biomes.WARM_OCEAN)) {
                 helper.fail("Injection removed a vanilla ocean biome from the preset entirely");
+            }
+            helper.succeed();
+        });
+
+        r.add("worldgen/loaded_overworld_preset_contains_our_biomes", 20, helper -> {
+            MultiNoiseBiomeSourceParameterList loaded = helper.getLevel().registryAccess()
+                    .lookupOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
+                    .getOrThrow(ResourceKey.create(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST, Identifier.withDefaultNamespace("overworld")))
+                    .value();
+
+            Set<ResourceKey<Biome>> present = new HashSet<>();
+            for (Pair<Climate.ParameterPoint, Holder<Biome>> entry : loaded.parameters().values()) {
+                entry.getSecond().unwrapKey().ifPresent(present::add);
+            }
+
+            for (ResourceKey<Biome> key : NTOceanRegion.biomes()) {
+                if (!present.contains(key)) {
+                    helper.fail("The overworld preset the server loaded does not contain " + key.identifier());
+                }
             }
             helper.succeed();
         });

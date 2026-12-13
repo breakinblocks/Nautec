@@ -6,6 +6,7 @@ import com.breakinblocks.nautec.Nautec;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.ConcurrentHolderGetter;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
@@ -34,12 +35,12 @@ public final class BiomeInjector {
             return vanilla;
         }
 
-        if (!(biomes instanceof HolderLookup.RegistryLookup<Biome> loadedBiomes)) {
+        if (!(biomes instanceof HolderLookup.RegistryLookup<Biome>) && !(biomes instanceof ConcurrentHolderGetter<Biome>)) {
             return vanilla;
         }
 
         List<Pair<Climate.ParameterPoint, Holder<Biome>>> additions = new ArrayList<>();
-        NTOceanRegion.forEachPoint((point, key) -> loadedBiomes.get(key)
+        NTOceanRegion.forEachPoint((point, key) -> biomes.get(key)
                 .ifPresent(holder -> additions.add(Pair.of(point, holder))));
 
         if (additions.isEmpty()) {
