@@ -27,6 +27,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -37,6 +38,11 @@ public class AquarineHoeItem extends Item implements IPowerItem {
         super(properties
                 .hoe(NTToolMaterials.AQUARINE, -3.0f, -3.0f).stacksTo(1).component(NTDataComponents.ABILITY_ENABLED, false)
                 .component(NTDataComponents.IS_INFUSED,false).component(NTDataComponents.POWER, ComponentPowerStorage.withCapacity(700)));
+    }
+
+    @Override
+    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<ItemStack> onBroken) {
+        return 0;
     }
 
     @Override

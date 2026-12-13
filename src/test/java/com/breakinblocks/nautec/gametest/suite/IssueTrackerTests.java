@@ -198,6 +198,21 @@ public final class IssueTrackerTests {
             helper.assertValueEqual(beacon.getFrameSize(), tag.getIntOr("frame_size", 0), "Client sees the frame size");
             helper.succeed();
         });
+        r.add("issues/aquarine_tools_take_no_durability_damage", 20, helper -> {
+            ServerLevel level = helper.getLevel();
+            Item[] tools = {NTItems.AQUARINE_SWORD.get(), NTItems.AQUARINE_AXE.get(), NTItems.AQUARINE_HOE.get(),
+                    NTItems.AQUARINE_PICKAXE.get(), NTItems.AQUARINE_SHOVEL.get()};
+            for (Item tool : tools) {
+                ItemStack stack = new ItemStack(tool);
+                boolean[] broken = {false};
+                for (int i = 0; i < 100; i++) {
+                    stack.hurtAndBreak(10, level, null, item -> broken[0] = true);
+                }
+                helper.assertValueEqual(0, stack.getDamageValue(), tool + " took durability damage");
+                helper.assertFalse(broken[0] || stack.isEmpty(), tool + " broke");
+            }
+            helper.succeed();
+        });
         r.add("issues/combustion_boosters_scale_output_and_consumption", 20, helper -> {
             helper.setBlock(POS, NTBlocks.COMBUSTION_DYNAMO.get());
             CombustionDynamoBlockEntity dynamo = helper.getBlockEntity(POS, CombustionDynamoBlockEntity.class);

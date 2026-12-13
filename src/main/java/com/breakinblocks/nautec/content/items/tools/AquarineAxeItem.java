@@ -23,6 +23,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Consumer;
 
@@ -39,7 +40,6 @@ public class AquarineAxeItem extends Item implements IPowerItem {
         );
     }
 
-
     @Override
     public InteractionResult useOn(UseOnContext context) {
         ItemStack stack = context.getItemInHand();
@@ -48,6 +48,11 @@ public class AquarineAxeItem extends Item implements IPowerItem {
             return InteractionResult.FAIL;
         }
         return super.useOn(context);
+    }
+
+    @Override
+    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<ItemStack> onBroken) {
+        return 0;
     }
 
     @Override
