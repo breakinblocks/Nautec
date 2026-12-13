@@ -13,11 +13,14 @@ import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTEntities;
 import com.breakinblocks.nautec.registries.NTFluids;
 import com.breakinblocks.nautec.registries.NTItems;
+import com.breakinblocks.nautec.data.components.ComponentPowerStorage;
+import com.breakinblocks.nautec.data.NTDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -27,6 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -34,6 +38,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public final class IssueTrackerTests {
@@ -57,6 +62,20 @@ public final class IssueTrackerTests {
         if (removed && canHarvest) {
             adjusted.getBlock().playerDestroy(level, player, pos, adjusted, blockEntity, tool);
         }
+    }
+
+    private static void rightClickCostsOnePower(GameTestHelper helper, Player player, Item tool, BlockPos relative, Block from, Block to) {
+        helper.setBlock(relative, from);
+        ItemStack stack = new ItemStack(tool);
+        ComponentPowerStorage power = stack.get(NTDataComponents.POWER);
+        stack.set(NTDataComponents.POWER, new ComponentPowerStorage(100, power.powerCapacity(), power.purity()));
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockPos pos = helper.absolutePos(relative);
+        InteractionResult result = player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(pos).add(0, 0.5, 0), Direction.UP, pos, false)));
+        helper.assertTrue(result.consumesAction(), tool + " should act on " + from);
+        helper.assertBlockPresent(to, relative);
+        helper.assertValueEqual(player.getMainHandItem().get(NTDataComponents.POWER).powerStored(), 99, tool + " power after one use");
     }
 
     private static int analyzerDrops(GameTestHelper helper, BlockPos relative) {
@@ -205,9 +224,16 @@ public final class IssueTrackerTests {
                 for (int i = 0; i < 100; i++) {
                     stack.hurtAndBreak(10, level, null, item -> broken[0] = true);
                 }
-                helper.assertValueEqual(0, stack.getDamageValue(), tool + " took durability damage");
+                helper.assertValueEqual(stack.getDamageValue(), 0, tool + " durability damage");
                 helper.assertFalse(broken[0] || stack.isEmpty(), tool + " broke");
             }
+            helper.succeed();
+        });
+        r.add("issues/aquarine_tool_right_click_actions_cost_power", 20, helper -> {
+            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+            rightClickCostsOnePower(helper, player, NTItems.AQUARINE_AXE.get(), new BlockPos(1, 1, 1), Blocks.OAK_LOG, Blocks.STRIPPED_OAK_LOG);
+            rightClickCostsOnePower(helper, player, NTItems.AQUARINE_SHOVEL.get(), new BlockPos(4, 1, 1), Blocks.GRASS_BLOCK, Blocks.DIRT_PATH);
+            rightClickCostsOnePower(helper, player, NTItems.AQUARINE_HOE.get(), new BlockPos(7, 1, 1), Blocks.DIRT, Blocks.FARMLAND);
             helper.succeed();
         });
         r.add("issues/combustion_boosters_scale_output_and_consumption", 20, helper -> {

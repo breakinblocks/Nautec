@@ -47,7 +47,11 @@ public class AquarineAxeItem extends AxeItem implements IPowerItem {
         if (powerStorage.getPowerStored() <= 0) {
             return InteractionResult.FAIL;
         }
-        return super.useOn(context);
+        InteractionResult result = super.useOn(context);
+        if (result.consumesAction() && !context.getLevel().isClientSide()) {
+            powerStorage.tryDrainPower(1, false);
+        }
+        return result;
     }
 
     @Override
