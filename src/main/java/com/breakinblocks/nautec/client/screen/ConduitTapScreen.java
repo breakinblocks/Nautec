@@ -236,24 +236,20 @@ public class ConduitTapScreen extends AbstractContainerScreen<ConduitTapMenu> {
                     send(TapSide.INPUT, ConduitTapEditPayload.DISTRIBUTION, 0, face().distribution().ordinal());
                 });
         button(outputWidgets, x, rowY(1), 14, () -> Component.literal("-"),
-                () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER, () -> Component.translatable("nautec.conduit.priority.down"),
-                () -> changePriority(-1));
+                () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER, () -> null, () -> changePriority(-1));
         button(outputWidgets, x + RIGHT_WIDTH - 14, rowY(1), 14, () -> Component.literal("+"),
-                () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER, () -> Component.translatable("nautec.conduit.priority.up"),
-                () -> changePriority(1));
+                () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER, () -> null, () -> changePriority(1));
         for (int stat = 0; stat < TapFilter.STATS; stat++) {
             int index = stat;
             int y = editRowY(stat + 1);
             floorWidgets.add(addRenderableWidget(new NTPanelButton(this.font, x, y, STEP_WIDTH, ROW_HEIGHT, () -> Component.literal("-"),
-                    () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER, () -> Component.translatable("nautec.conduit.floor.lower"),
-                    () -> adjustFloor(index, -1))));
+                    () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER, () -> adjustFloor(index, -1))));
             floorWidgets.add(addRenderableWidget(new NTPanelButton(this.font, x + RIGHT_WIDTH - STEP_WIDTH, y, STEP_WIDTH, ROW_HEIGHT,
-                    () -> Component.literal("+"), () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER,
-                    () -> Component.translatable("nautec.conduit.floor.raise"), () -> adjustFloor(index, 1))));
+                    () -> Component.literal("+"), () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER, () -> adjustFloor(index, 1))));
         }
         floorWidgets.add(addRenderableWidget(new NTPanelButton(this.font, x, editRowY(5), RIGHT_WIDTH, ROW_HEIGHT,
                 () -> Component.translatable("nautec.conduit.floor.done"), () -> PanelStyle.SEND_COLOR, () -> PanelStyle.SEND_HOVER,
-                () -> Component.translatable("nautec.conduit.floor.done.desc"), this::closeEditor)));
+                this::closeEditor)));
         setPage(page);
         refreshNeighbours();
         selectConnectedFace();
@@ -562,6 +558,10 @@ public class ConduitTapScreen extends AbstractContainerScreen<ConduitTapMenu> {
             Component priority = Component.translatable("nautec.conduit.priority", face().priority());
             graphics.drawString(this.font, priority, this.leftPos + RIGHT_X + (RIGHT_WIDTH - this.font.width(priority)) / 2, rowY(1) + 2,
                     PanelStyle.LABEL, false);
+            if (mouseX >= this.leftPos + RIGHT_X + 14 && mouseX < this.leftPos + RIGHT_X + RIGHT_WIDTH - 14
+                    && mouseY >= rowY(1) && mouseY < rowY(1) + ROW_HEIGHT) {
+                tooltip.add(Component.translatable("nautec.conduit.priority.desc").withStyle(ChatFormatting.GRAY));
+            }
         }
         int open = itemFilterSlots();
         boolean unlocked = tap().hasFilterUpgrade();

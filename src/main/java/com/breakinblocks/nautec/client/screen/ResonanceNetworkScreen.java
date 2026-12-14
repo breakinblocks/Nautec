@@ -142,9 +142,9 @@ public abstract class ResonanceNetworkScreen<M extends NTAbstractContainerMenu<?
         addHeaderWidgets(x, y);
 
         addRenderableWidget(new PanelButton(x + 8, ny + 10, 14, 14, () -> Component.literal("<"), () -> NEUTRAL, () -> NEUTRAL_HOVER,
-                () -> Component.translatable("nautec.resonance.cycle.desc"), () -> cycle(-1)));
+                () -> cycle(-1)));
         addRenderableWidget(new PanelButton(x + IMAGE_WIDTH - 22, ny + 10, 14, 14, () -> Component.literal(">"), () -> NEUTRAL, () -> NEUTRAL_HOVER,
-                () -> Component.translatable("nautec.resonance.cycle.desc"), () -> cycle(1)));
+                () -> cycle(1)));
 
         this.nameBox = new EditBox(this.font, x + 8, ny + 30, IMAGE_WIDTH - 112, 14, Component.translatable("nautec.resonance.new_name"));
         this.nameBox.setMaxLength(24);
@@ -386,6 +386,11 @@ public abstract class ResonanceNetworkScreen<M extends NTAbstractContainerMenu<?
     }
 
     protected final class PanelButton extends NTPanelButton {
+        protected PanelButton(int x, int y, int width, int height, Supplier<Component> label, Supplier<Integer> color,
+                              Supplier<Integer> hover, Runnable action) {
+            super(ResonanceNetworkScreen.this.font, x, y, width, height, label, color, hover, action);
+        }
+
         protected PanelButton(int x, int y, int width, int height, Supplier<Component> label, Supplier<Integer> color,
                               Supplier<Integer> hover, Supplier<Component> tooltip, Runnable action) {
             super(ResonanceNetworkScreen.this.font, x, y, width, height, label, color, hover, tooltip, action);

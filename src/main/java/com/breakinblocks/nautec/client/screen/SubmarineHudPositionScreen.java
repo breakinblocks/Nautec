@@ -30,14 +30,13 @@ public class SubmarineHudPositionScreen extends Screen {
         super.init();
         int x = (this.width - INFO_W) / 2;
         addRenderableWidget(new NTPanelButton(this.font, x + INFO_W - 62, 18 + INFO_H - 20, 54, 14,
-                () -> Component.translatable("nautec.submarine.hud_position.reset"), () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER,
-                () -> Component.translatable("nautec.submarine.hud_position.reset.desc"), () -> {
+                () -> Component.translatable("nautec.submarine.hud_position.reset"), () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER, () -> {
             this.hudX = DEFAULT_X;
             this.hudY = DEFAULT_Y;
         }));
         addRenderableWidget(new NTPanelButton(this.font, x + INFO_W - 120, 18 + INFO_H - 20, 54, 14,
                 () -> Component.translatable("nautec.submarine.hud_position.done"), () -> PanelStyle.SEND_COLOR, () -> PanelStyle.SEND_HOVER,
-                () -> Component.translatable("nautec.submarine.hud_position.done.desc"), this::onClose));
+                this::onClose));
     }
 
     @Override
