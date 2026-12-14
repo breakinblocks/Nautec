@@ -88,7 +88,7 @@ public class GatewayScreen extends Screen {
 
         addRenderableWidget(new NTPanelButton(this.font, panelX() + PANEL_W / 2 + GAP, buttonY, buttonW, 16,
                 () -> Component.translatable("nautec.gateway.cancel"), () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER,
-                () -> Component.translatable("nautec.gateway.cancel"), this::onClose));
+                this::onClose));
 
         refreshApply();
     }
