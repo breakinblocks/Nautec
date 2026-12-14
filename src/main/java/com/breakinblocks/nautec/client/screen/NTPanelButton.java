@@ -9,6 +9,7 @@ import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Objects;
 import java.util.function.Supplier;
 
 public class NTPanelButton extends AbstractButton {
@@ -19,6 +20,11 @@ public class NTPanelButton extends AbstractButton {
     private final Supplier<Component> tooltip;
     private final Runnable action;
     private @Nullable Component lastTooltip;
+
+    public NTPanelButton(Font font, int x, int y, int width, int height, Supplier<Component> label, Supplier<Integer> color,
+                         Supplier<Integer> hover, Runnable action) {
+        this(font, x, y, width, height, label, color, hover, () -> null, action);
+    }
 
     public NTPanelButton(Font font, int x, int y, int width, int height, Supplier<Component> label, Supplier<Integer> color,
                          Supplier<Integer> hover, Supplier<Component> tooltip, Runnable action) {
@@ -44,9 +50,9 @@ public class NTPanelButton extends AbstractButton {
     @Override
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         Component tip = tooltip.get();
-        if (!tip.equals(lastTooltip)) {
+        if (!Objects.equals(tip, lastTooltip)) {
             lastTooltip = tip;
-            setTooltip(Tooltip.create(tip));
+            setTooltip(tip == null ? null : Tooltip.create(tip));
         }
         int x = getX();
         int y = getY();

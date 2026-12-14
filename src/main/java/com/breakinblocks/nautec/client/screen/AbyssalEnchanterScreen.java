@@ -56,19 +56,16 @@ public class AbyssalEnchanterScreen extends NTMachineScreen<AbyssalEnchanterBloc
         super.init();
         addRenderableWidget(new NTPanelButton(this.font, this.leftPos + READOUT_X + 3, this.topPos + LEVEL_Y - 2, BUTTON_SIZE, BUTTON_SIZE,
                 () -> Component.literal("<"), () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER,
-                () -> Component.translatable("nautec.abyssal_enchanter.screen.level_down"),
                 () -> press(AbyssalEnchanterBlockEntity.BUTTON_LEVEL_DOWN)));
         addRenderableWidget(new NTPanelButton(this.font, this.leftPos + READOUT_X + READOUT_WIDTH - 3 - BUTTON_SIZE, this.topPos + LEVEL_Y - 2,
                 BUTTON_SIZE, BUTTON_SIZE,
                 () -> Component.literal(">"), () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER,
-                () -> Component.translatable("nautec.abyssal_enchanter.screen.level_up"),
                 () -> press(AbyssalEnchanterBlockEntity.BUTTON_LEVEL_UP)));
         addRenderableWidget(new NTPanelButton(this.font, this.leftPos + READOUT_X + READOUT_WIDTH - 3 - BUTTON_SIZE, this.topPos + READOUT_Y + 2,
                 BUTTON_SIZE, BUTTON_SIZE,
                 () -> Component.literal("»"),
                 () -> enchanter().getRecipeCount() > 1 ? PanelStyle.SEND_COLOR : PanelStyle.NEUTRAL,
                 () -> enchanter().getRecipeCount() > 1 ? PanelStyle.SEND_HOVER : PanelStyle.NEUTRAL_HOVER,
-                () -> Component.translatable("nautec.abyssal_enchanter.screen.next_recipe", enchanter().getRecipeCount()),
                 () -> press(AbyssalEnchanterBlockEntity.BUTTON_NEXT_RECIPE)));
     }
 

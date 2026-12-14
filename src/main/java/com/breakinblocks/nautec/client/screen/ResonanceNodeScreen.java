@@ -34,7 +34,6 @@ public class ResonanceNodeScreen extends ResonanceNetworkScreen<ResonanceNodeMen
     protected void addHeaderWidgets(int x, int y) {
         int left = x + IMAGE_WIDTH - 136;
         addRenderableWidget(new PanelButton(left, y + 4, 12, 14, () -> Component.literal("-"), () -> NEUTRAL, () -> NEUTRAL_HOVER,
-                () -> Component.translatable("nautec.satellite.priority.lower"),
                 () -> sendNumber(ResonanceActionPayload.PRIORITY, this.menu.getPriority() - 1)));
         addRenderableWidget(new PanelButton(left + 12, y + 4, 30, 14, () -> Component.literal("P " + this.menu.getPriority()),
                 () -> RECEIVE_COLOR, () -> RECEIVE_HOVER,
@@ -42,29 +41,26 @@ public class ResonanceNodeScreen extends ResonanceNetworkScreen<ResonanceNodeMen
                         .append(Component.translatable("nautec.resonance_node.priority.desc").withStyle(ChatFormatting.GRAY)),
                 () -> sendNumber(ResonanceActionPayload.PRIORITY, 0)));
         addRenderableWidget(new PanelButton(left + 42, y + 4, 12, 14, () -> Component.literal("+"), () -> NEUTRAL, () -> NEUTRAL_HOVER,
-                () -> Component.translatable("nautec.satellite.priority.raise"),
                 () -> sendNumber(ResonanceActionPayload.PRIORITY, this.menu.getPriority() + 1)));
 
         int limitLeft = left + 58;
         addRenderableWidget(new PanelButton(limitLeft, y + 4, 12, 14, () -> Component.literal("-"), () -> NEUTRAL, () -> NEUTRAL_HOVER,
-                () -> Component.translatable("nautec.satellite.limit.lower").append("\n")
-                        .append(Component.translatable("nautec.resonance_node.limit.step").withStyle(ChatFormatting.GRAY)), () -> sendNumber(ResonanceActionPayload.LIMIT, step(-1))));
+                () -> sendNumber(ResonanceActionPayload.LIMIT, step(-1))));
         addRenderableWidget(new PanelButton(limitLeft + 12, y + 4, 42, 14, () -> Component.literal(compact(this.menu.getLimit()) + "/t"),
                 () -> RECEIVE_COLOR, () -> RECEIVE_HOVER,
                 () -> Component.translatable("nautec.satellite.limit", number(this.menu.getLimit()), number(this.menu.getLimit()),
                                 ResonanceNodeBlockEntity.limitText(this.menu.getTier()))
-                        .append("\n").append(Component.translatable("nautec.resonance_node.limit.desc").withStyle(ChatFormatting.GRAY)),
+                        .append("\n").append(Component.translatable("nautec.resonance_node.limit.desc").withStyle(ChatFormatting.GRAY))
+                        .append("\n").append(Component.translatable("nautec.resonance_node.limit.step").withStyle(ChatFormatting.GRAY)),
                 () -> sendNumber(ResonanceActionPayload.LIMIT, Integer.MAX_VALUE)));
         addRenderableWidget(new PanelButton(limitLeft + 54, y + 4, 12, 14, () -> Component.literal("+"), () -> NEUTRAL, () -> NEUTRAL_HOVER,
-                () -> Component.translatable("nautec.satellite.limit.raise").append("\n")
-                        .append(Component.translatable("nautec.resonance_node.limit.step").withStyle(ChatFormatting.GRAY)), () -> sendNumber(ResonanceActionPayload.LIMIT, step(1))));
+                () -> sendNumber(ResonanceActionPayload.LIMIT, step(1))));
 
         addRenderableWidget(new PanelButton(x + IMAGE_WIDTH - 50, y + READOUT_Y + 3, 40, 12,
                 () -> Component.translatable(this.menu.isOutput() ? "nautec.resonance_node.mode.output" : "nautec.resonance_node.mode.input"),
                 () -> this.menu.isOutput() ? RECEIVE_COLOR : SEND_COLOR,
                 () -> this.menu.isOutput() ? RECEIVE_HOVER : SEND_HOVER,
-                () -> Component.translatable(this.menu.isOutput() ? "nautec.resonance_node.mode.output.desc" : "nautec.resonance_node.mode.input.desc")
-                        .append("\n").append(Component.translatable("nautec.resonance.mode.click").withStyle(ChatFormatting.GRAY)),
+                () -> Component.translatable(this.menu.isOutput() ? "nautec.resonance_node.mode.output.desc" : "nautec.resonance_node.mode.input.desc"),
                 () -> send(ResonanceActionPayload.MODE, null, "")));
     }
 
@@ -129,7 +125,6 @@ public class ResonanceNodeScreen extends ResonanceNetworkScreen<ResonanceNodeMen
             lines.add(icon.isEmpty() ? Component.translatable("nautec.resonance_node.upgrade.none") : icon.getHoverName());
             lines.add(Component.translatable("nautec.resonance_node.upgrade.cap", ResonanceNodeBlockEntity.limitText(this.menu.getTier()))
                     .withStyle(ChatFormatting.GRAY));
-            lines.add(Component.translatable("nautec.resonance_node.upgrade.hint").withStyle(ChatFormatting.DARK_GRAY));
             return true;
         }
         if (!inside(mouseX, mouseY, rx, ry, IMAGE_WIDTH - 60, READOUT_HEIGHT)) {
@@ -140,8 +135,6 @@ public class ResonanceNodeScreen extends ResonanceNetworkScreen<ResonanceNodeMen
         lines.add(Component.translatable("nautec.resonance_node.cores", this.menu.getCores()).withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("nautec.resonance_node.dimension.desc",
                 Math.round(NTConfig.satelliteCrossDimensionPurityLoss * 100)).withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable(this.menu.isOutput() ? "nautec.resonance_node.buffer.output" : "nautec.resonance_node.buffer.input")
-                .withStyle(ChatFormatting.GRAY));
         return true;
     }
 }

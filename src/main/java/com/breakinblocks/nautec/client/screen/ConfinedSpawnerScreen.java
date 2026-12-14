@@ -448,9 +448,7 @@ public class ConfinedSpawnerScreen extends AbstractContainerScreen<ConfinedSpawn
         }
 
         private static Tooltip modeTooltip(String key) {
-            return Tooltip.create(Component.translatable(key)
-                    .append("\n")
-                    .append(Component.translatable("nautec.confined_spawner.mode.click").withStyle(ChatFormatting.GRAY)));
+            return Tooltip.create(Component.translatable(key));
         }
 
         @Override

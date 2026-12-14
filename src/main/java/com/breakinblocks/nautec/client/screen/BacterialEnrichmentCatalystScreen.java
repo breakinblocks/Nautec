@@ -68,20 +68,19 @@ public class BacterialEnrichmentCatalystScreen extends NTMachineScreen<Bacterial
         }
     }
 
-    private void addTargetButton(int index, String label, String tooltipKey, int id) {
+    private void addTargetButton(int index, String label, int id) {
         int x = this.leftPos + TARGET_X + 2 + index * (BUTTON_WIDTH + BUTTON_GAP);
         addRenderableWidget(new NTPanelButton(this.font, x, this.topPos + BUTTON_Y, BUTTON_WIDTH, BUTTON_HEIGHT,
-                () -> Component.literal(label), () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER,
-                () -> Component.translatable(KEY + tooltipKey), () -> press(id)));
+                () -> Component.literal(label), () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER, () -> press(id)));
     }
 
     @Override
     protected void init() {
         super.init();
-        addTargetButton(0, "-0.5", "target_down", BacterialEnrichmentCatalystBlockEntity.BUTTON_TARGET_DOWN);
-        addTargetButton(1, "-0.1", "target_down_fine", BacterialEnrichmentCatalystBlockEntity.BUTTON_TARGET_DOWN_FINE);
-        addTargetButton(2, "+0.1", "target_up_fine", BacterialEnrichmentCatalystBlockEntity.BUTTON_TARGET_UP_FINE);
-        addTargetButton(3, "+0.5", "target_up", BacterialEnrichmentCatalystBlockEntity.BUTTON_TARGET_UP);
+        addTargetButton(0, "-0.5", BacterialEnrichmentCatalystBlockEntity.BUTTON_TARGET_DOWN);
+        addTargetButton(1, "-0.1", BacterialEnrichmentCatalystBlockEntity.BUTTON_TARGET_DOWN_FINE);
+        addTargetButton(2, "+0.1", BacterialEnrichmentCatalystBlockEntity.BUTTON_TARGET_UP_FINE);
+        addTargetButton(3, "+0.5", BacterialEnrichmentCatalystBlockEntity.BUTTON_TARGET_UP);
     }
 
     private record Requirement(Component line, boolean met, Component description) {
