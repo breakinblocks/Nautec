@@ -1,6 +1,7 @@
 package com.breakinblocks.nautec.gametest;
 
 import com.breakinblocks.nautec.Nautec;
+import com.breakinblocks.nautec.gametest.suite.NTGameTestRegistration;
 import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
@@ -29,21 +30,7 @@ public class NautecGameTests {
         tests.add(function("all_guide_references_resolve", Nautec.rl("empty_9x9x9").toString(), 100, 0,
                 GuideReferencesGameTest::allGuideReferencesResolve));
 
-        try {
-            Class<?> suite = Class.forName("com.breakinblocks.nautec.gametest.suite.NTGameTestRegistration");
-            Object registered = suite.getMethod("registerTests").invoke(null);
-            if (registered instanceof Collection<?> functions) {
-                for (Object function : functions) {
-                    tests.add((TestFunction) function);
-                }
-            }
-        } catch (ClassNotFoundException missing) {
-            if (Boolean.getBoolean("nautec.requireGameTests")) {
-                throw new IllegalStateException("GameTest suites are missing", missing);
-            }
-        } catch (Throwable t) {
-            throw new IllegalStateException("Failed to register nautec gametest suite", t);
-        }
+        tests.addAll(NTGameTestRegistration.registerTests());
         return tests;
     }
 
