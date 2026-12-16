@@ -2,7 +2,7 @@ package com.breakinblocks.nautec.content.blockentities;
 
 import com.google.common.collect.ImmutableMap;
 import com.breakinblocks.nautec.NTConfig;
-import com.breakinblocks.nautec.api.blockentities.LaserBlockEntity;
+import com.breakinblocks.nautec.api.blockentities.LaserRelayBlockEntity;
 import com.breakinblocks.nautec.capabilities.IOActions;
 import com.breakinblocks.nautec.content.blocks.PrismarineLaserRelayBlock;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
@@ -16,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Set;
 
-public class PrismarineLaserRelayBlockEntity extends LaserBlockEntity {
+public class PrismarineLaserRelayBlockEntity extends LaserRelayBlockEntity {
     public PrismarineLaserRelayBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(NTBlockEntityTypes.PRISMARINE_LASER_RELAY.get(), blockPos, blockState);
     }
@@ -43,12 +43,5 @@ public class PrismarineLaserRelayBlockEntity extends LaserBlockEntity {
     @Override
     public int getMaxLaserDistance() {
         return NTConfig.relayLaserDistance;
-    }
-
-    @Override
-    public void commonTick() {
-        super.commonTick();
-
-        transmitPower(this.getPower());
     }
 }

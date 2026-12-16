@@ -2,7 +2,7 @@ package com.breakinblocks.nautec.content.blockentities;
 
 import com.breakinblocks.nautec.content.blocks.LaserJunctionBlock;
 import net.minecraft.server.level.ServerPlayer;
-import com.breakinblocks.nautec.api.blockentities.LaserBlockEntity;
+import com.breakinblocks.nautec.api.blockentities.LaserRelayBlockEntity;
 import com.breakinblocks.nautec.capabilities.IOActions;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
 import it.unimi.dsi.fastutil.Pair;
@@ -22,7 +22,7 @@ import java.util.Set;
 import static org.codehaus.plexus.util.StringUtils.capitalizeFirstLetter;
 import java.util.List;
 
-public class LaserJunctionBlockEntity extends LaserBlockEntity {
+public class LaserJunctionBlockEntity extends LaserRelayBlockEntity {
     private final Set<Direction> inputDirections;
     private final Set<Direction> outputDirections;
     private final int[] outputLimits = new int[Direction.values().length];
@@ -69,12 +69,6 @@ public class LaserJunctionBlockEntity extends LaserBlockEntity {
     @Override
     public <T> Map<Direction, Pair<IOActions, int[]>> getSidedInteractions(BlockCapability<T, @Nullable Direction> capability) {
         return Map.of();
-    }
-
-    @Override
-    public void commonTick() {
-        super.commonTick();
-        transmitPower(this.power);
     }
 
     @Override
