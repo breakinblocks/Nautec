@@ -96,7 +96,6 @@ neoForge {
 
         gameTestServer {
             type = "gameTestServer"
-            systemProperty 'nautec.requireGameTests', 'true'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 

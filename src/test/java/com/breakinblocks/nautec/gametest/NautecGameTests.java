@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.breakinblocks.nautec.Nautec;
+import com.breakinblocks.nautec.gametest.suite.NTGameTestRegistration;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -37,14 +38,7 @@ public class NautecGameTests {
 
         reg(event, "all_guide_references_resolve", GuideReferencesGameTest::allGuideReferencesResolve, env, 100);
 
-        try {
-            Class<?> suite = Class.forName("com.breakinblocks.nautec.gametest.suite.NTGameTestRegistration");
-            suite.getMethod("registerTests", RegisterGameTestsEvent.class).invoke(null, event);
-        } catch (ClassNotFoundException missing) {
-            if (Boolean.getBoolean("nautec.requireGameTests")) throw new IllegalStateException("GameTest suites are missing", missing);
-        } catch (Throwable t) {
-            throw new IllegalStateException("Failed to register nautec gametest suite", t);
-        }
+        NTGameTestRegistration.registerTests(event);
     }
 
     private static void reg(RegisterGameTestsEvent event, String name,
