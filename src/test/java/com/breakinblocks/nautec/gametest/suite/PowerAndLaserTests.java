@@ -322,6 +322,32 @@ public final class PowerAndLaserTests {
             });
         });
 
+        r.add("laser/junction_keeps_power_during_extra_ticks", 80, helper -> {
+            BlockPos junctionPos = SOURCE_POS.east(2);
+            BlockPos mixerPos = junctionPos.east(2);
+            placeShieldedSource(helper, SOURCE_POS, Direction.EAST);
+            helper.getBlockEntity(SOURCE_POS, CreativePowerSourceBlockEntity.class).setPurity(1.5f);
+            placeJunction(helper, junctionPos, Direction.EAST, Direction.WEST);
+            LaserJunctionBlockEntity junction = junction(helper, junctionPos);
+            helper.setBlock(mixerPos, NTBlocks.MIXER.get().defaultBlockState());
+
+            // Simulate three accelerator ticks per game tick once the beam has connected.
+            for (int tick = 30; tick < 35; tick++) {
+                helper.runAfterDelay(tick, () -> {
+                    for (int extra = 0; extra < 3; extra++) {
+                        junction.commonTick();
+                    }
+                    helper.assertValueEqual(100, mixer(helper, mixerPos).getPower(), "power through accelerated junction");
+                    assertPurityNear(helper, 1.5f, mixer(helper, mixerPos).getPurity(), "purity through accelerated junction");
+                });
+            }
+            helper.runAfterDelay(35, () -> helper.setBlock(SOURCE_POS, Blocks.AIR.defaultBlockState()));
+            helper.runAfterDelay(45, () -> {
+                helper.assertValueEqual(0, mixer(helper, mixerPos).getPower(), "power after removing source");
+                helper.succeed();
+            });
+        });
+
         r.add("laser/junction_loop_does_not_amplify", 200, helper -> {
             BlockPos entry = new BlockPos(4, 1, 4);
             BlockPos last = new BlockPos(7, 1, 4);
