@@ -1,6 +1,6 @@
 package com.breakinblocks.nautec.content.blockentities.fusion;
 
-import com.breakinblocks.nautec.api.blockentities.LaserBlockEntity;
+import com.breakinblocks.nautec.api.blockentities.LaserRelayBlockEntity;
 import com.breakinblocks.nautec.capabilities.IOActions;
 import com.breakinblocks.nautec.content.blocks.fusion.LaserInjectorBlock;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
@@ -15,19 +15,13 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Map;
 import java.util.Set;
 
-public class LaserInjectorBlockEntity extends LaserBlockEntity {
+public class LaserInjectorBlockEntity extends LaserRelayBlockEntity {
     public LaserInjectorBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(NTBlockEntityTypes.LASER_INJECTOR.get(), blockPos, blockState);
     }
 
     public Direction getFacing() {
         return getBlockState().getValue(LaserInjectorBlock.FACING);
-    }
-
-    @Override
-    public void commonTick() {
-        super.commonTick();
-        transmitPower(getPower());
     }
 
     @Override

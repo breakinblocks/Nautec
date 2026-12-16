@@ -1,7 +1,7 @@
 package com.breakinblocks.nautec.content.blockentities.multiblock.part;
 
 import com.google.common.collect.ImmutableMap;
-import com.breakinblocks.nautec.api.blockentities.LaserBlockEntity;
+import com.breakinblocks.nautec.api.blockentities.LaserRelayBlockEntity;
 import com.breakinblocks.nautec.api.blockentities.multiblock.FakeBlockEntity;
 import com.breakinblocks.nautec.api.blockentities.multiblock.MultiblockEntity;
 import com.breakinblocks.nautec.api.blockentities.multiblock.SavesControllerPosBlockEntity;
@@ -21,7 +21,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Set;
 
-public class DrainPartBlockEntity extends LaserBlockEntity implements FakeBlockEntity, SavesControllerPosBlockEntity {
+public class DrainPartBlockEntity extends LaserRelayBlockEntity implements FakeBlockEntity, SavesControllerPosBlockEntity {
     private BlockPos controllerPos;
     private Direction laserPort;
 
@@ -97,12 +97,6 @@ public class DrainPartBlockEntity extends LaserBlockEntity implements FakeBlockE
         if (this.laserPort != null) {
             out.putInt("laserPort", this.laserPort.ordinal());
         }
-    }
-
-    @Override
-    public void commonTick() {
-        super.commonTick();
-        transmitPower(getPower());
     }
 
     @Override

@@ -1,7 +1,7 @@
 package com.breakinblocks.nautec.content.blockentities;
 
 import com.breakinblocks.nautec.NTConfig;
-import com.breakinblocks.nautec.api.blockentities.LaserBlockEntity;
+import com.breakinblocks.nautec.api.blockentities.LaserRelayBlockEntity;
 import com.breakinblocks.nautec.capabilities.IOActions;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
 import com.breakinblocks.nautec.registries.NTSounds;
@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Map;
 import java.util.Set;
 
-public class FocusingLensBlockEntity extends LaserBlockEntity {
+public class FocusingLensBlockEntity extends LaserRelayBlockEntity {
     private static final int HUM_PERIOD = 100;
     public static final float MAX_FOCUSED_PURITY = 2.0f;
 
@@ -31,11 +31,7 @@ public class FocusingLensBlockEntity extends LaserBlockEntity {
     }
 
     @Override
-    public void commonTick() {
-        super.commonTick();
-
-        transmitPower(getPower());
-
+    protected void onRelayTick() {
         if (getPower() > 0) {
             MachineSounds.interval(level, worldPosition, NTSounds.OPTICS_HUM, HUM_PERIOD, 0.3f, 1.5f);
         }
