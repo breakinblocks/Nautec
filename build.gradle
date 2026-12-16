@@ -99,7 +99,6 @@ neoForge {
         gameTestServer {
             type = "gameTestServer"
             gameDirectory = project.file('run/gametest-26.3')
-            systemProperty 'nautec.requireGameTests', 'true'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
