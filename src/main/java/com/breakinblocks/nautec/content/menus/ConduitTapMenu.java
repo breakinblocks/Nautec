@@ -12,7 +12,7 @@ import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 import org.jetbrains.annotations.NotNull;
 
 public class ConduitTapMenu extends NTAbstractContainerMenu<ConduitTapBlockEntity> {
-    public static final int INVENTORY_Y = 174;
+    public static final int INVENTORY_Y = 157;
     public static final int UPGRADE_X = 133;
     public static final int FILTER_X = 151;
     public static final int UPGRADE_Y = 3;
