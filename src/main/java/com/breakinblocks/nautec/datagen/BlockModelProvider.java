@@ -16,6 +16,7 @@ import com.breakinblocks.nautec.content.conduits.TapArm;
 import com.breakinblocks.nautec.content.conduit.ConduitBeaconBlock;
 import com.breakinblocks.nautec.content.blocks.OxygenDiffuserBlock;
 import com.breakinblocks.nautec.content.blocks.OsmosisFilterBlock;
+import com.breakinblocks.nautec.content.experience.ExperienceDistributorBlock;
 import com.breakinblocks.nautec.content.blocks.ColonyReplicatorBlock;
 import com.breakinblocks.nautec.content.blocks.LaserPurificationSmelterBlock;
 import com.breakinblocks.nautec.content.bubble.BubbleAnchorBlock;
@@ -165,6 +166,7 @@ public class BlockModelProvider extends ModelProvider {
 
         simpleBlock(NTBlocks.MIXER.get(), existingModelFile(NTBlocks.MIXER.get()));
         osmosisFilter(NTBlocks.OSMOSIS_FILTER.get());
+        experienceDistributor(NTBlocks.EXPERIENCE_DISTRIBUTOR.get());
         deepSeaReservoir();
         abyssalEnchanter();
         simpleBlock(NTBlocks.LASER_CRAFTING_MATRIX.get(), existingModelFile(NTBlocks.LASER_CRAFTING_MATRIX.get()));
@@ -231,6 +233,19 @@ public class BlockModelProvider extends ModelProvider {
                         BlockModelGenerators.plainVariant(existingModelFile("combustion_dynamo_lit")),
                         BlockModelGenerators.plainVariant(existingModelFile(dynamo))))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+    }
+
+    private void experienceDistributor(Block distributor) {
+        MultiPartGenerator builder = MultiPartGenerator.multiPart(distributor)
+                .with(BlockModelGenerators.plainVariant(existingModelFile(distributor)))
+                .with(BlockModelGenerators.plainVariant(existingModelFile("experience_distributor_glass")));
+        for (int fill = 1; fill <= ExperienceDistributorBlock.MAX_FILL; fill++) {
+            builder = builder.with(BlockModelGenerators.condition().term(ExperienceDistributorBlock.FILL, fill),
+                            BlockModelGenerators.plainVariant(existingModelFile("experience_distributor_fill_" + fill)))
+                    .with(BlockModelGenerators.condition().term(ExperienceDistributorBlock.FILL, fill),
+                            BlockModelGenerators.plainVariant(existingModelFile("experience_distributor_lit")));
+        }
+        blockModels.blockStateOutput.accept(builder);
     }
 
     private void osmosisFilter(Block filter) {

@@ -471,6 +471,18 @@ public final class NTConfig {
             .comment("Whether a Nautechnical Distributor next to an Applied Energistics 2 ME Interface or a Refined Storage Interface pulls the items and fluids its links ask for out of that storage network")
             .define("distributorStorageNetworks", true);
 
+    private static final ModConfigSpec.IntValue EXPERIENCE_DISTRIBUTOR_RANGE = BUILDER
+            .comment("How far in blocks an Experience Distributor can link to a tank")
+            .defineInRange("experienceDistributorRange", 64, 1, 4096);
+
+    private static final ModConfigSpec.IntValue EXPERIENCE_DISTRIBUTOR_MAX_LINKS = BUILDER
+            .comment("The most tanks one Experience Distributor can link to")
+            .defineInRange("experienceDistributorMaxLinks", 8, 1, 64);
+
+    private static final ModConfigSpec.IntValue EXPERIENCE_DISTRIBUTOR_MB_PER_POINT = BUILDER
+            .comment("How many mb of liquid experience an Experience Distributor trades for one experience point. 20 matches most mods")
+            .defineInRange("experienceDistributorMbPerPoint", 20, 1, 1000);
+
     private static final String[] CONDUIT_TIERS = {"Base", "Eddy", "Surge", "Riptide", "Maelstrom"};
     private static final ModConfigSpec.IntValue[] CONDUIT_ITEM_INTERVALS = conduitValues("conduitItemInterval",
             "Ticks between item moves on a Conduit Tap face with %s upgrade", new int[]{20, 10, 5, 2, 1}, 1, 1200);
@@ -1348,6 +1360,9 @@ public final class NTConfig {
     public static int distributorMaxLinks = 64;
     public static int distributorInterval = 4;
     public static boolean distributorStorageNetworks = true;
+    public static int experienceDistributorRange = 64;
+    public static int experienceDistributorMaxLinks = 8;
+    public static int experienceDistributorMbPerPoint = 20;
     public static int[] conduitItemIntervals = {20, 10, 5, 2, 1};
     public static int[] conduitItemsPerOp = {8, 16, 32, 64, 64};
     public static int[] conduitFluidRates = {250, 1_000, 4_000, 16_000, 64_000};
@@ -1772,6 +1787,9 @@ public final class NTConfig {
         distributorMaxLinks = value(DISTRIBUTOR_MAX_LINKS);
         distributorInterval = value(DISTRIBUTOR_INTERVAL);
         distributorStorageNetworks = value(DISTRIBUTOR_STORAGE_NETWORKS);
+        experienceDistributorRange = value(EXPERIENCE_DISTRIBUTOR_RANGE);
+        experienceDistributorMaxLinks = value(EXPERIENCE_DISTRIBUTOR_MAX_LINKS);
+        experienceDistributorMbPerPoint = value(EXPERIENCE_DISTRIBUTOR_MB_PER_POINT);
         conduitItemIntervals = values(CONDUIT_ITEM_INTERVALS);
         conduitItemsPerOp = values(CONDUIT_ITEMS_PER_OP);
         conduitFluidRates = values(CONDUIT_FLUID_RATES);
