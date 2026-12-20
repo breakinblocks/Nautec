@@ -72,7 +72,7 @@ public class ResonantVaultScreen extends ResonantStorageScreen<ResonantVaultMenu
             graphics.fill(x, y, x + 16, y + 16, PanelStyle.GHOST_FADE);
         }
         Component readout = Component.translatable("nautec.resonant_storage.slots_used", used, capacity);
-        int readoutX = this.leftPos + WIDTH - 8 - this.font.width(readout);
-        graphics.text(this.font, readout, readoutX, this.topPos + PAGE_Y + 3, PanelStyle.LABEL, false);
+        int pagesRight = this.leftPos + 8 + (ResonantStore.MAX_UPGRADES + 1) * (PAGE_WIDTH + 2) + 2;
+        PanelStyle.fittedText(graphics, this.font, readout, pagesRight, this.leftPos + WIDTH - 8, this.topPos + PAGE_Y + 3, PanelStyle.LABEL, false);
     }
 }
