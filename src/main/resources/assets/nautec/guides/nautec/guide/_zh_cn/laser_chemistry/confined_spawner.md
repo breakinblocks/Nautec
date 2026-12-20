@@ -64,7 +64,7 @@ item_ids:
 
 默认情况下，所用的流体是经验藻——一种发着绿光的流体。如果整合包里有其他模组添加了液态经验，可以在`config/nautec-common.toml`中的`confinedSpawnerXpFluids`处列出该流体的ID，刷怪笼会转而产出该流体。经验藻具有`c:experience`流体标签，接受该标签的事物也能接受它。
 
-可以从任意面抽出经验（流体的[面配置](nautec:getting_started/utilities.md)与物品的相独立），也可用空铁桶右击刷怪笼。管道只能抽出。界面左侧的第三个条栏会显示填充程度。破坏刷怪笼会保留经验。
+可以从任意面抽出经验（流体的[面配置](nautec:getting_started/utilities.md)与物品的相独立），也可用空铁桶右击刷怪笼。若要将经验转换为等级，可将[经验分配器](experience_distributor.md)链接至刷怪笼。管道只能抽出。界面左侧的第三个条栏会显示填充程度。破坏刷怪笼会保留经验。
 
 ## <Color id="gold">界面</Color>
 
