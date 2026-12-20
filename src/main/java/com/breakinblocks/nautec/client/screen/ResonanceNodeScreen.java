@@ -31,6 +31,11 @@ public class ResonanceNodeScreen extends ResonanceNetworkScreen<ResonanceNodeMen
     }
 
     @Override
+    protected int titleRoom() {
+        return IMAGE_WIDTH - 136 - 8 - 4;
+    }
+
+    @Override
     protected void addHeaderWidgets(int x, int y) {
         int left = x + IMAGE_WIDTH - 136;
         addRenderableWidget(new PanelButton(left, y + 4, 12, 14, () -> Component.literal("-"), () -> NEUTRAL, () -> NEUTRAL_HOVER,
@@ -108,13 +113,17 @@ public class ResonanceNodeScreen extends ResonanceNetworkScreen<ResonanceNodeMen
     @Override
     protected void extractReadout(GuiGraphicsExtractor graphics, int tx, int ty, ResonanceSyncPayload.@Nullable NetworkView view) {
         boolean online = this.menu.getStatus() == ResonanceNodeBlockEntity.STATUS_ONLINE;
-        graphics.text(this.font, Component.translatable(statusKey()), tx + 9, ty - 10, online ? READOUT : READOUT_DIM, false);
+        int room = upgradeX(readoutX(), readoutWidth()) - 4 - tx;
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable(statusKey()), tx + 9, ty - 10, IMAGE_WIDTH - 13 - tx - 9,
+                online ? READOUT : READOUT_DIM);
         String purity = String.format(Locale.ROOT, "%.2f", this.menu.getPurity());
-        graphics.text(this.font, Component.translatable(this.menu.isOutput() ? "nautec.resonance_node.sending" : "nautec.resonance_node.taking",
-                number(this.menu.getFlow()), purity), tx, ty + 2, READOUT, false);
+        PanelStyle.scrollingText(graphics, this.font,
+                Component.translatable(this.menu.isOutput() ? "nautec.resonance_node.sending" : "nautec.resonance_node.taking",
+                        number(this.menu.getFlow()), purity), tx, ty + 2, room, READOUT);
         int tier = this.menu.getTier();
-        graphics.text(this.font, Component.translatable("nautec.satellite.stored", compact(this.menu.getAp()), compact(ResonanceNodeBlockEntity.apBuffer(tier)),
-                compact(this.menu.getFe()), compact(ResonanceNodeBlockEntity.feBuffer(tier))), tx, ty + 13, READOUT_DIM, false);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.satellite.stored", compact(this.menu.getAp()),
+                compact(ResonanceNodeBlockEntity.apBuffer(tier)), compact(this.menu.getFe()), compact(ResonanceNodeBlockEntity.feBuffer(tier))),
+                tx, ty + 13, room, READOUT_DIM);
     }
 
     @Override

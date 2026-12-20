@@ -40,14 +40,14 @@ public class OsmosisFilterScreen extends NTMachineScreen<OsmosisFilterBlockEntit
         OsmosisFilterMenu filter = filter();
         boolean full = this.menu.getBlockEntity().getWaterAmount() >= filter.getFillLimit();
         Component rate = Component.translatable("nautec.osmosis_filter.rate", String.format("%,d", filter.getRate()));
-        graphics.text(this.font, rate, READOUT_X + (READOUT_WIDTH - this.font.width(rate)) / 2, READOUT_Y + 4,
-                full ? PanelStyle.READOUT_DIM : PanelStyle.READOUT, false);
+        PanelStyle.fittedText(graphics, this.font, rate, READOUT_X + 3, READOUT_X + READOUT_WIDTH - 3, READOUT_Y + 4,
+                full ? PanelStyle.READOUT_DIM : PanelStyle.READOUT, true);
         Component power = Component.translatable("nautec.osmosis_filter.power", String.format("%,d", filter.getPower()));
-        graphics.text(this.font, power, READOUT_X + (READOUT_WIDTH - this.font.width(power)) / 2, POWER_Y + 4,
-                filter.getPower() > 0 ? PanelStyle.READOUT : PanelStyle.READOUT_DIM, false);
+        PanelStyle.fittedText(graphics, this.font, power, READOUT_X + 3, READOUT_X + READOUT_WIDTH - 3, POWER_Y + 4,
+                filter.getPower() > 0 ? PanelStyle.READOUT : PanelStyle.READOUT_DIM, true);
         Component status = Component.translatable(full ? "nautec.osmosis_filter.full" : "nautec.osmosis_filter.filtering");
-        graphics.text(this.font, status, READOUT_X + (READOUT_WIDTH - this.font.width(status)) / 2, POWER_Y + 24,
-                full ? PanelStyle.DANGER : PanelStyle.SEND_COLOR, false);
+        PanelStyle.fittedText(graphics, this.font, status, READOUT_X, READOUT_X + READOUT_WIDTH, POWER_Y + 24,
+                full ? PanelStyle.DANGER : PanelStyle.SEND_COLOR, true);
     }
 
     @Override

@@ -71,7 +71,6 @@ public class AugmentationViewerScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        graphics.text(this.font, this.title, leftPos + 8, topPos + 8, PanelStyle.LABEL, false);
 
         List<AugmentSlot> slots = slots();
         int installed = 0;
@@ -88,7 +87,7 @@ public class AugmentationViewerScreen extends Screen {
                 graphics.fill(x, y, x + LIST_WIDTH - 4, y + ROW, ROW_HOVER);
             }
             Component slotName = Utils.registryTranslation(NTRegistries.AUGMENT_SLOT, slot);
-            graphics.text(this.font, slotName, x + 3, y + 4, PanelStyle.READOUT_DIM, false);
+            PanelStyle.scrollingText(graphics, this.font, slotName, x + 3, y + 4, 52, PanelStyle.READOUT_DIM);
             int nameX = x + 58;
             int nameWidth = LIST_WIDTH - 4 - 58 - 4;
             Component name = augment == null
@@ -111,7 +110,7 @@ public class AugmentationViewerScreen extends Screen {
         }
 
         Component count = Component.translatable("nautec.augment_viewer.count", installed, slots.size());
-        graphics.text(this.font, count, leftPos + WIDTH - 8 - this.font.width(count), topPos + 8, PanelStyle.LABEL, false);
+        PanelStyle.pairedText(graphics, this.font, this.title, count, leftPos + 8, leftPos + WIDTH - 8, topPos + 8, PanelStyle.LABEL, PanelStyle.LABEL);
 
         if (hoverSlot != null) {
             List<Component> lines = new ArrayList<>();

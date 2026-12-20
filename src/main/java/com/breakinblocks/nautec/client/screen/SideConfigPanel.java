@@ -144,7 +144,7 @@ public final class SideConfigPanel {
 
         box(g, x, y, area.getWidth(), height());
         icon(g, x, y);
-        g.text(font, Component.translatable("nautec.side_config.short"), x + 20, y + 6, TEXT, false);
+        PanelStyle.scrollingText(g, font, Component.translatable("nautec.side_config.short"), x + 20, y + 6, area.getWidth() - 24, TEXT);
 
         if (bothKinds()) {
             for (SideKind option : SideKind.values()) {

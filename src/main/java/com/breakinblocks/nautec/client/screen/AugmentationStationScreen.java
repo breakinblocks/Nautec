@@ -310,12 +310,10 @@ public class AugmentationStationScreen extends Screen {
         int y = this.top;
         int code = this.status.status();
 
-        graphics.text(this.font, this.title, x + 8, y + 8, PanelStyle.LABEL, false);
-        graphics.text(this.font, Component.translatable(statusKey(code)), x + 21, y + STATUS_Y + 3, PanelStyle.READOUT, false);
-        List<FormattedCharSequence> hint = this.font.split(Component.translatable(statusKey(code) + ".short"), WIDTH - 30);
-        if (!hint.isEmpty()) {
-            graphics.text(this.font, hint.getFirst(), x + 13, y + STATUS_Y + 13, PanelStyle.READOUT_DIM, false);
-        }
+        PanelStyle.scrollingText(graphics, this.font, this.title, x + 8, y + 8, WIDTH - 16, PanelStyle.LABEL);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable(statusKey(code)), x + 21, y + STATUS_Y + 3, WIDTH - 34, PanelStyle.READOUT);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable(statusKey(code) + ".short"), x + 13, y + STATUS_Y + 13, WIDTH - 26,
+                PanelStyle.READOUT_DIM);
 
         extractAugment(graphics, x + RIGHT_X, y + BODY_Y);
         extractExtensions(graphics, x + RIGHT_X, y + EXTENSIONS_Y);
@@ -324,10 +322,10 @@ public class AugmentationStationScreen extends Screen {
             Component progress = Component.translatable(code == AugmentationStationBlockEntity.STATUS_REMOVING
                             ? "nautec.augmentation_station.progress.remove" : "nautec.augmentation_station.progress",
                     String.format(Locale.ROOT, "%.1f", Math.max(0, AugmentationStationBlockEntity.OPERATION_TICKS - this.status.progress()) / 20f));
-            graphics.text(this.font, progress, x + (WIDTH - this.font.width(progress)) / 2, y + FOOTER_Y + 3, 0xFFFFFFFF, true);
+            PanelStyle.fittedText(graphics, this.font, progress, x + 8, x + WIDTH - 8, y + FOOTER_Y + 3, 0xFFFFFFFF, true, true);
         } else if (slots().isEmpty()) {
-            graphics.text(this.font, Component.translatable("nautec.augmentation_station.slots.none"), x + 9, y + FOOTER_Y + 3,
-                    PanelStyle.LABEL, false);
+            PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.augmentation_station.slots.none"), x + 9, y + FOOTER_Y + 3,
+                    WIDTH - 25 - APPLY_WIDTH, PanelStyle.LABEL);
         }
 
         tooltips(graphics, mouseX, mouseY);
@@ -340,10 +338,11 @@ public class AugmentationStationScreen extends Screen {
             graphics.item(preview, bx + 5, by + 5);
         }
         if (this.builtFor == null) {
-            graphics.text(this.font, Component.translatable("nautec.augmentation_station.augment.none"), bx + 27, by + 5, PanelStyle.READOUT_DIM, false);
+            PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.augmentation_station.augment.none"), bx + 27, by + 5,
+                    RIGHT_WIDTH - 32, PanelStyle.READOUT_DIM);
             return;
         }
-        graphics.text(this.font, typeName(this.builtFor), bx + 27, by + 5, PanelStyle.READOUT, false);
+        PanelStyle.scrollingText(graphics, this.font, typeName(this.builtFor), bx + 27, by + 5, RIGHT_WIDTH - 32, PanelStyle.READOUT);
         List<FormattedCharSequence> lines = this.font.split(Component.literal(this.status.description()), RIGHT_WIDTH - 32);
         for (int i = 0; i < Math.min(2, lines.size()); i++) {
             graphics.text(this.font, lines.get(i), bx + 27, by + 16 + i * 10, PanelStyle.READOUT_DIM, false);
@@ -356,7 +355,7 @@ public class AugmentationStationScreen extends Screen {
             AugmentationStationSyncPayload.Extension extension = extensions.get(i);
             int cx = bx + i * COLUMN;
             Component side = Component.translatable("nautec.augmentation_station.side." + extension.side().getSerializedName());
-            graphics.text(this.font, side, cx + (COLUMN - this.font.width(side)) / 2, by + 3, PanelStyle.READOUT_DIM, false);
+            PanelStyle.fittedText(graphics, this.font, side, cx + 1, cx + COLUMN - 1, by + 3, PanelStyle.READOUT_DIM, true);
             int sx = cx + (COLUMN - 16) / 2;
             int sy = by + 13;
             boolean loaded = !extension.part().isEmpty();
@@ -374,7 +373,7 @@ public class AugmentationStationScreen extends Screen {
                     : Component.translatable("nautec.augmentation_station.power", extension.power());
             int color = !extension.present() || !loaded ? PanelStyle.READOUT_DIM
                     : extension.power() >= NTConfig.augmentationStationPower ? PanelStyle.ONLINE : PanelStyle.OFFLINE;
-            graphics.text(this.font, power, cx + (COLUMN - this.font.width(power)) / 2, by + 34, color, false);
+            PanelStyle.fittedText(graphics, this.font, power, cx + 1, cx + COLUMN - 1, by + 34, color, true);
         }
     }
 

@@ -197,14 +197,17 @@ public class BacterialEnrichmentCatalystScreen extends NTMachineScreen<Bacterial
             Requirement row = rows.get(i);
             int rowY = topPos + REQUIREMENTS_Y + i * ROW_HEIGHT;
             graphics.fill(leftPos + PANEL_X + 5, rowY + 2, leftPos + PANEL_X + 9, rowY + 6, row.met() ? PanelStyle.ONLINE : PanelStyle.OFFLINE);
-            graphics.text(this.font, row.line(), leftPos + PANEL_X + 13, rowY, row.met() ? PanelStyle.READOUT : PanelStyle.OFFLINE, false);
+            PanelStyle.scrollingText(graphics, this.font, row.line(), leftPos + PANEL_X + 13, rowY, PANEL_WIDTH - 17,
+                    row.met() ? PanelStyle.READOUT : PanelStyle.OFFLINE);
         }
 
         List<Readout> readouts = readouts();
         for (int i = 0; i < readouts.size(); i++) {
-            int x = leftPos + (i % 2 == 0 ? PANEL_X + 5 : RIGHT_COLUMN_X);
+            boolean leftColumn = i % 2 == 0;
+            int x = leftPos + (leftColumn ? PANEL_X + 5 : RIGHT_COLUMN_X);
             int y = topPos + READOUT_ROW_Y + (i / 2) * ROW_HEIGHT;
-            graphics.text(this.font, readouts.get(i).line(), x, y, PanelStyle.READOUT, false);
+            int room = leftColumn ? RIGHT_COLUMN_X - PANEL_X - 5 - PanelStyle.TEXT_GAP : PANEL_X + PANEL_WIDTH - RIGHT_COLUMN_X - 4;
+            PanelStyle.scrollingText(graphics, this.font, readouts.get(i).line(), x, y, room, PanelStyle.READOUT);
         }
 
         int barX = leftPos + BAR_X;
@@ -217,15 +220,15 @@ public class BacterialEnrichmentCatalystScreen extends NTMachineScreen<Bacterial
             graphics.fill(barX, barY, barX + filled, barY + 1, BAR_SHINE);
         }
         Component ap = Component.translatable(KEY + "progress", count(menu.getProgress()), count(menu.getCycleAp()));
-        graphics.text(this.font, ap, leftPos + PANEL_X + PANEL_WIDTH / 2 - this.font.width(ap) / 2, topPos + AP_Y, PanelStyle.READOUT_DIM, false);
+        PanelStyle.fittedText(graphics, this.font, ap, leftPos + PANEL_X + 4, leftPos + PANEL_X + PANEL_WIDTH - 4, topPos + AP_Y, PanelStyle.READOUT_DIM, true);
 
         PanelStyle.screen(graphics, leftPos + TARGET_X, topPos + TARGET_Y, TARGET_WIDTH, TARGET_HEIGHT);
         Component label = Component.translatable(KEY + "target");
-        graphics.text(this.font, label, leftPos + TARGET_X + TARGET_WIDTH / 2 - this.font.width(label) / 2, topPos + TARGET_Y + 4,
-                PanelStyle.READOUT_DIM, false);
+        PanelStyle.fittedText(graphics, this.font, label, leftPos + TARGET_X + 3, leftPos + TARGET_X + TARGET_WIDTH - 3, topPos + TARGET_Y + 4,
+                PanelStyle.READOUT_DIM, true);
         Component value = Component.literal(purity(menu.getTargetPurity()));
-        graphics.text(this.font, value, leftPos + TARGET_X + TARGET_WIDTH / 2 - this.font.width(value) / 2, topPos + TARGET_Y + 14,
-                PanelStyle.READOUT, false);
+        PanelStyle.fittedText(graphics, this.font, value, leftPos + TARGET_X + 3, leftPos + TARGET_X + TARGET_WIDTH - 3, topPos + TARGET_Y + 14,
+                PanelStyle.READOUT, true);
     }
 
     @Override

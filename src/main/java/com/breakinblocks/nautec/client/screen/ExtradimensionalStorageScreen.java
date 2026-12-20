@@ -173,17 +173,17 @@ public class ExtradimensionalStorageScreen extends ResonanceNetworkScreen<Extrad
         int ry = readoutY();
         int right = rx + readoutWidth() - 4;
         boolean online = this.menu.getStatus() == ExtradimensionalStorageBlockEntity.STATUS_ONLINE;
-        graphics.text(this.font, Component.translatable(ResonanceNodeBlockEntity.statusKey(this.menu.getStatus())), rx + 13, ry + 4,
-                online ? READOUT : READOUT_DIM, false);
-        graphics.text(this.font, Component.translatable("nautec.extradimensional_storage.tier", this.menu.getTier()), rx + 4, ry + 15, READOUT, false);
-        String percent = String.format(Locale.ROOT, "%.1f%%", fraction() * 100);
-        graphics.text(this.font, percent, right - this.font.width(percent), ry + 15, READOUT_DIM, false);
-        graphics.text(this.font, Component.translatable("nautec.extradimensional_storage.amount", compact(this.menu.getStored()),
-                compact(this.menu.getCapacity())), rx + 4, ry + 26, READOUT, false);
-        graphics.text(this.font, Component.translatable("nautec.extradimensional_storage.flow.in", compact(this.menu.getFlowIn())),
-                rx + 4, ry + 48, READOUT_DIM, false);
-        graphics.text(this.font, Component.translatable("nautec.extradimensional_storage.flow.out", compact(this.menu.getFlowOut())),
-                rx + 4, ry + 59, READOUT_DIM, false);
+        int room = right - rx - 4;
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable(ResonanceNodeBlockEntity.statusKey(this.menu.getStatus())), rx + 13, ry + 4,
+                room - 9, online ? READOUT : READOUT_DIM);
+        PanelStyle.pairedText(graphics, this.font, Component.translatable("nautec.extradimensional_storage.tier", this.menu.getTier()),
+                Component.literal(String.format(Locale.ROOT, "%.1f%%", fraction() * 100)), rx + 4, right, ry + 15, READOUT, READOUT_DIM);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.extradimensional_storage.amount", compact(this.menu.getStored()),
+                compact(this.menu.getCapacity())), rx + 4, ry + 26, room, READOUT);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.extradimensional_storage.flow.in", compact(this.menu.getFlowIn())),
+                rx + 4, ry + 48, room, READOUT_DIM);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.extradimensional_storage.flow.out", compact(this.menu.getFlowOut())),
+                rx + 4, ry + 59, room, READOUT_DIM);
     }
 
     @Override

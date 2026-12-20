@@ -132,26 +132,29 @@ public class FusionControllerScreen extends AbstractContainerScreen<FusionContro
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, LABEL, false);
-        Component status = statusText();
-        graphics.text(this.font, status, this.imageWidth - 8 - this.font.width(status), this.titleLabelY, statusColor(), false);
+        PanelStyle.pairedText(graphics, this.font, this.title, statusText(), this.titleLabelX, this.imageWidth - 8, this.titleLabelY, LABEL, statusColor());
 
         int x = READOUT_X + 5;
+        int room = READOUT_WIDTH - 10;
         int y = READOUT_Y + 4;
-        graphics.text(this.font, Component.translatable("nautec.fusion.output", number(this.menu.getOutput())), x, y, READOUT, false);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.fusion.output", number(this.menu.getOutput())), x, y, room, READOUT);
         y = GAUGE_Y + 8;
-        graphics.text(this.font, Component.translatable("nautec.fusion.injected", number(this.menu.getInjected()), decimal(this.menu.getPurity())), x, y, READOUT_DIM, false);
+        PanelStyle.scrollingText(graphics, this.font,
+                Component.translatable("nautec.fusion.injected", number(this.menu.getInjected()), decimal(this.menu.getPurity())), x, y, room, READOUT_DIM);
         y += LINE;
-        graphics.text(this.font, Component.translatable("nautec.fusion.ceiling", number(this.menu.getCeiling())), x, y, READOUT_DIM, false);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.fusion.ceiling", number(this.menu.getCeiling())), x, y, room, READOUT_DIM);
         y += LINE;
         int width = Math.max(0, this.menu.getRadius() * 2 - 1);
-        graphics.text(this.font, Component.translatable("nautec.fusion.chamber", width, width), x, y, READOUT_DIM, false);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.fusion.chamber", width, width), x, y, room, READOUT_DIM);
         y += LINE;
-        graphics.text(this.font, Component.translatable("nautec.fusion.parts", this.menu.getInjectors(), FusionStructure.MAX_INJECTORS, this.menu.getCoils()), x, y, READOUT_DIM, false);
+        PanelStyle.scrollingText(graphics, this.font,
+                Component.translatable("nautec.fusion.parts", this.menu.getInjectors(), FusionStructure.MAX_INJECTORS, this.menu.getCoils()), x, y, room,
+                READOUT_DIM);
         y += LINE;
-        graphics.text(this.font, Component.translatable("nautec.fusion.burn", decimal(burnRate())), x, y, READOUT_DIM, false);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.fusion.burn", decimal(burnRate())), x, y, room, READOUT_DIM);
         y += LINE;
-        graphics.text(this.font, Component.translatable("nautec.fusion.satellites", this.menu.getSatellites(), FusionStructure.MAX_SATELLITES), x, y, READOUT_DIM, false);
+        PanelStyle.scrollingText(graphics, this.font,
+                Component.translatable("nautec.fusion.satellites", this.menu.getSatellites(), FusionStructure.MAX_SATELLITES), x, y, room, READOUT_DIM);
 
         List<FormattedCharSequence> footer = this.font.split(footerText(), this.imageWidth - 16);
         int fy = FOOTER_Y;
