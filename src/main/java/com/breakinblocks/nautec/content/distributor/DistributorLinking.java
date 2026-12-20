@@ -15,6 +15,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.jetbrains.annotations.Nullable;
@@ -79,7 +80,20 @@ public final class DistributorLinking {
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         Player eventPlayer = event.getEntity();
-        if (event.getHand() != InteractionHand.MAIN_HAND || !eventPlayer.isSecondaryUseActive() || !eventPlayer.getMainHandItem().isEmpty()) {
+        if (event.getHand() != InteractionHand.MAIN_HAND) {
+            return;
+        }
+        if (!eventPlayer.getMainHandItem().is(Tags.Items.TOOLS_WRENCH)) {
+            return;
+        }
+        if (event.getLevel().getBlockEntity(event.getPos()) instanceof LinkHost) {
+            if (event.getLevel().isClientSide()) {
+                toggleClient(eventPlayer, event.getPos());
+            } else if (eventPlayer instanceof ServerPlayer serverPlayer) {
+                toggle(serverPlayer, event.getPos());
+            }
+            event.setCanceled(true);
+            event.setCancellationResult(InteractionResult.SUCCESS);
             return;
         }
         if (event.getLevel().isClientSide()) {
