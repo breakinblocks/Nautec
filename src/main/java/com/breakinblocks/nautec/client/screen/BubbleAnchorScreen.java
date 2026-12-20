@@ -69,12 +69,15 @@ public class BubbleAnchorScreen extends NTMachineScreen<BubbleAnchorBlockEntity>
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractLabels(graphics, mouseX, mouseY);
+    protected Component titleStatus() {
+        return Component.translatable(BubbleAnchorBlock.statusKey(anchor().getStatus()));
+    }
+
+    @Override
+    protected int labelStatusColor() {
         int status = anchor().getStatus();
         boolean running = status == BubbleAnchorBlockEntity.STATUS_FUEL || status == BubbleAnchorBlockEntity.STATUS_LASER;
-        Component text = Component.translatable(BubbleAnchorBlock.statusKey(status));
-        graphics.text(this.font, text, this.imageWidth - 8 - this.font.width(text), this.titleLabelY, running ? PanelStyle.SEND_COLOR : PanelStyle.DANGER, false);
+        return running ? PanelStyle.SEND_COLOR : PanelStyle.DANGER;
     }
 
     @Override
