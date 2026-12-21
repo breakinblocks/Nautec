@@ -43,14 +43,14 @@ public class SatelliteArrayScreen extends ResonanceNetworkScreen<SatelliteArrayM
     @Override
     protected void extractReadout(GuiGraphicsExtractor graphics, int tx, int ty, ResonanceSyncPayload.@Nullable NetworkView view) {
         boolean online = this.menu.getStatus() == SatelliteArrayBlockEntity.STATUS_ONLINE;
-        graphics.text(this.font, Component.translatable(statusKey()), tx + 9, ty - 10, online ? READOUT : READOUT_DIM, false);
-        Component kind = Component.translatable("nautec.satellite.kind.uplink");
-        graphics.text(this.font, kind, IMAGE_WIDTH - 13 - this.font.width(kind), ty - 10, READOUT_DIM, false);
+        int room = IMAGE_WIDTH - 13 - tx;
+        PanelStyle.pairedText(graphics, this.font, Component.translatable(statusKey()), Component.translatable("nautec.satellite.kind.uplink"),
+                tx + 9, IMAGE_WIDTH - 13, ty - 10, online ? READOUT : READOUT_DIM, READOUT_DIM);
         String purity = String.format(Locale.ROOT, "%.2f", this.menu.getPurity());
-        graphics.text(this.font, Component.translatable("nautec.satellite.sending",
-                number(this.menu.getPower()), purity), tx, ty + 2, READOUT, false);
-        graphics.text(this.font, Component.translatable("nautec.satellite.stored", compact(this.menu.getAp()), compact(NTConfig.satelliteApBuffer),
-                compact(this.menu.getFe()), compact(NTConfig.satelliteFeBuffer)), tx, ty + 13, READOUT_DIM, false);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.satellite.sending",
+                number(this.menu.getPower()), purity), tx, ty + 2, room, READOUT);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.satellite.stored", compact(this.menu.getAp()),
+                compact(NTConfig.satelliteApBuffer), compact(this.menu.getFe()), compact(NTConfig.satelliteFeBuffer)), tx, ty + 13, room, READOUT_DIM);
     }
 
     @Override

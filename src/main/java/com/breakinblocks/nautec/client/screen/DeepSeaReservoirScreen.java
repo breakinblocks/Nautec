@@ -144,28 +144,28 @@ public class DeepSeaReservoirScreen extends AbstractContainerScreen<DeepSeaReser
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, PanelStyle.LABEL, false);
+        PanelStyle.scrollingText(graphics, this.font, this.title, this.titleLabelX, this.titleLabelY, WIDTH - this.titleLabelX - 8, PanelStyle.LABEL);
         graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, PanelStyle.LABEL, false);
         DeepSeaReservoirBlockEntity reservoir = reservoir();
         ReservoirFluid contents = reservoir.contents();
         long capacity = reservoir.capacity();
         int x = READOUT_X + 5;
         int y = READOUT_Y + 5;
-        graphics.text(this.font, Component.translatable("nautec.deep_sea_reservoir.screen.tier", ReservoirText.numeral(reservoir.tier())),
-                x, y, PanelStyle.READOUT, false);
+        int room = READOUT_WIDTH - 10;
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.deep_sea_reservoir.screen.tier", ReservoirText.numeral(reservoir.tier())),
+                x, y, room, PanelStyle.READOUT);
         Component name = contents.isEmpty() ? Component.translatable("nautec.deep_sea_reservoir.screen.empty") : contents.resource().getHoverName();
-        graphics.text(this.font, this.font.plainSubstrByWidth(name.getString(), READOUT_WIDTH - 10), x, y + 12,
-                contents.isEmpty() ? PanelStyle.READOUT_DIM : PanelStyle.READOUT, false);
+        PanelStyle.scrollingText(graphics, this.font, name, x, y + 12, room, contents.isEmpty() ? PanelStyle.READOUT_DIM : PanelStyle.READOUT);
         Component amount = Component.translatable("nautec.deep_sea_reservoir.screen.amount", ReservoirText.buckets(contents.amount()),
                 ReservoirText.buckets(capacity));
-        if (this.font.width(amount) > READOUT_WIDTH - 10) {
+        if (this.font.width(amount) > room) {
             amount = Component.translatable("nautec.deep_sea_reservoir.screen.amount_short", ReservoirText.buckets(contents.amount()),
                     ReservoirText.buckets(capacity));
         }
-        graphics.text(this.font, amount, x, y + 24, PanelStyle.READOUT, false);
+        PanelStyle.scrollingText(graphics, this.font, amount, x, y + 24, room, PanelStyle.READOUT);
         double percent = capacity <= 0 ? 0 : 100.0 * contents.amount() / capacity;
-        graphics.text(this.font, Component.translatable("nautec.deep_sea_reservoir.screen.percent",
-                String.format(Locale.ROOT, percent > 0 && percent < 0.1 ? "%.3f" : "%.1f", percent)), x, y + 36, PanelStyle.READOUT_DIM, false);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.deep_sea_reservoir.screen.percent",
+                String.format(Locale.ROOT, percent > 0 && percent < 0.1 ? "%.3f" : "%.1f", percent)), x, y + 36, room, PanelStyle.READOUT_DIM);
     }
 
     @Override
