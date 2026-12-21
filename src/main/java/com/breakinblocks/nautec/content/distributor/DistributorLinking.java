@@ -44,7 +44,6 @@ public final class DistributorLinking {
             return false;
         }
         PENDING.put(player.getUUID(), new Pending(target, player.level().getGameTime() + TIMEOUT));
-        player.displayClientMessage(Component.translatable("nautec.distributor.link.started", NTConfig.distributorRange).withStyle(ChatFormatting.AQUA), true);
         return true;
     }
 
@@ -58,7 +57,7 @@ public final class DistributorLinking {
         }
     }
 
-    private static @Nullable GlobalPos clientPending(Player player) {
+    public static @Nullable GlobalPos clientPending(Player player) {
         Pending pending = CLIENT_PENDING.get(player.getUUID());
         if (pending == null || pending.expires() < player.level().getGameTime()
                 || !pending.distributor().dimension().equals(player.level().dimension())) {
