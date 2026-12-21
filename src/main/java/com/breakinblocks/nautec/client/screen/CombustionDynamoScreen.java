@@ -19,6 +19,8 @@ public class CombustionDynamoScreen extends NTMachineScreen<CombustionDynamoBloc
     private static final int READOUT_Y = 18;
     private static final int READOUT_WIDTH = 50;
     private static final int BAR_X = 158;
+    private static final int STATUS_LEFT = CombustionDynamoMenu.ADDITIVE_X + 19;
+    private static final int STATUS_RIGHT = BAR_X - 3;
     private static final int BAR_Y = 18;
     private static final int BAR_WIDTH = 10;
     private static final int BAR_HEIGHT = 52;
@@ -72,18 +74,17 @@ public class CombustionDynamoScreen extends NTMachineScreen<CombustionDynamoBloc
         super.renderLabels(graphics, mouseX, mouseY);
         CombustionDynamoMenu dynamo = dynamo();
         Component value = Component.translatable("nautec.combustion_dynamo.rate", dynamo.getRate());
-        graphics.drawString(this.font, value, READOUT_X + (READOUT_WIDTH - this.font.width(value)) / 2, READOUT_Y + 4,
-                dynamo.getRate() > 0 ? PanelStyle.READOUT : PanelStyle.READOUT_DIM, false);
+        PanelStyle.fittedText(graphics, this.font, value, READOUT_X + 3, READOUT_X + READOUT_WIDTH - 3, READOUT_Y + 4,
+                dynamo.getRate() > 0 ? PanelStyle.READOUT : PanelStyle.READOUT_DIM, true);
 
         CombustionDynamoBlockEntity.Status status = dynamo.getStatus();
         boolean running = status == CombustionDynamoBlockEntity.Status.RUNNING;
         Component line = Component.translatable(status.translationKey());
-        graphics.drawString(this.font, line, READOUT_X + (READOUT_WIDTH - this.font.width(line)) / 2, READOUT_Y + 22,
-                running ? PanelStyle.SEND_COLOR : PanelStyle.DANGER, false);
+        PanelStyle.fittedText(graphics, this.font, line, STATUS_LEFT, STATUS_RIGHT, READOUT_Y + 22,
+                running ? PanelStyle.SEND_COLOR : PanelStyle.DANGER, true);
         if (running && dynamo.getAdditiveLeft() > 0) {
             Component boost = Component.translatable("nautec.combustion_dynamo.boosted");
-            graphics.drawString(this.font, boost, READOUT_X + (READOUT_WIDTH - this.font.width(boost)) / 2, READOUT_Y + 33,
-                    PanelStyle.LABEL, false);
+            PanelStyle.fittedText(graphics, this.font, boost, STATUS_LEFT, STATUS_RIGHT, READOUT_Y + 33, PanelStyle.LABEL, true);
         }
     }
 

@@ -1323,8 +1323,8 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.combustion_dynamo.status.running", "Burning");
         add("nautec.jade.combustion_dynamo.oil", "Fuel: %s / %s mB");
         add("nautec.jade.combustion_dynamo.water", "Water: %s / %s mB");
-        add("nautec.combustion_dynamo.status.no_oil", "Needs fuel");
-        add("nautec.combustion_dynamo.status.no_water", "Needs water");
+        add("nautec.combustion_dynamo.status.no_oil", "No fuel");
+        add("nautec.combustion_dynamo.status.no_water", "No water");
         add("nautec.combustion_dynamo.status.buffer_full", "Buffer full");
         add("nautec.combustion_dynamo.rate", "%s FE/t");
         add("nautec.combustion_dynamo.rate.desc", "Energy made each tick");
