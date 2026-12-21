@@ -2,7 +2,7 @@
 navigation:
   title: 晶体培植器
   icon: nautec:crystal_cultivator
-  position: 13
+  position: 14
   parent: laser_chemistry/laser_chemistry-index.md
 item_ids:
   - nautec:crystal_cultivator
