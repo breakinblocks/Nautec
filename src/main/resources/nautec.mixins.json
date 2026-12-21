@@ -6,6 +6,7 @@
     "AttachmentHolderMixin",
     "BottleItemMixin",
     "BucketItemMixin",
+    "EnchantmentMenuAccessor",
     "FishingHookAccessor",
     "FishingHookMixin",
     "MultiNoiseBiomeSourceParameterListMixin",

@@ -1,6 +1,7 @@
 package com.breakinblocks.nautec.compat.jei;
 
 import com.breakinblocks.nautec.client.screen.DistributorScreen;
+import com.breakinblocks.nautec.client.screen.ExperienceDistributorScreen;
 import com.breakinblocks.nautec.client.screen.ConduitTapScreen;
 import com.breakinblocks.nautec.api.client.screen.NTAbstractContainerScreen;
 import com.breakinblocks.nautec.api.client.screen.NTMachineScreen;
@@ -434,6 +435,7 @@ public class NTJeiPlugin implements IModPlugin {
         registerGhostInputs(registration, NTMachineScreen.class);
         registerGhostInputs(registration, NTAbstractContainerScreen.class);
         registration.addGuiContainerHandler(ConfinedSpawnerScreen.class, handler);
+        registration.addGuiContainerHandler(ExperienceDistributorScreen.class, new ExperienceDistributorJeiHandler());
         registration.addGenericGuiContainerHandler(AbstractContainerScreen.class, new SideConfigJeiHandler());
         registration.addGenericGuiContainerHandler(AbstractContainerScreen.class, new RecipeAreaJeiHandler());
     }

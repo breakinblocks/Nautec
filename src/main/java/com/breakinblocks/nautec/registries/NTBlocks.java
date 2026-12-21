@@ -31,6 +31,7 @@ import com.breakinblocks.nautec.content.bubble.AirPocketBlock;
 import com.breakinblocks.nautec.content.bubble.HeldWaterBlock;
 import com.breakinblocks.nautec.content.bubble.BubbleAnchorBlock;
 import com.breakinblocks.nautec.content.distributor.DistributorBlock;
+import com.breakinblocks.nautec.content.experience.ExperienceDistributorBlock;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.blocks.AnchorBlock;
 import com.breakinblocks.nautec.content.blocks.AdvancedAquaticCatalystBlock;
@@ -227,6 +228,10 @@ public final class NTBlocks {
             () -> BlockBehaviour.Properties.of().strength(-1.0F, 3_600_000.0F));
     public static final DeferredBlock<DistributorBlock> DISTRIBUTOR = registerBlockAndItem("nautechnical_distributor", DistributorBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
+    public static final DeferredBlock<ExperienceDistributorBlock> EXPERIENCE_DISTRIBUTOR = registerBlockAndItem("experience_distributor",
+            ExperienceDistributorBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion()
+                    .lightLevel(state -> state.getValue(ExperienceDistributorBlock.FILL) > 0 ? 7 : 0));
     public static final DeferredBlock<Block> AQUARINE_COPPER_BLOCK = registerBlockAndItem("aquarine_copper_block", Block::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK.weathering().unaffected()));
     public static final DeferredBlock<CurrentConduitBlock> CURRENT_CONDUIT = registerBlockAndItem("current_conduit", CurrentConduitBlock::new,

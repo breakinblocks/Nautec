@@ -1,0 +1,61 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "nautec:block/experience_distributor_side",
+    "glass": "nautec:block/experience_distributor_glass"
+  },
+  "elements": [
+    {
+      "name": "tank",
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        13,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            3,
+            12,
+            12
+          ],
+          "texture": "#glass"
+        },
+        "south": {
+          "uv": [
+            4,
+            3,
+            12,
+            12
+          ],
+          "texture": "#glass"
+        },
+        "east": {
+          "uv": [
+            4,
+            3,
+            12,
+            12
+          ],
+          "texture": "#glass"
+        },
+        "west": {
+          "uv": [
+            4,
+            3,
+            12,
+            12
+          ],
+          "texture": "#glass"
+        }
+      }
+    }
+  ]
+}

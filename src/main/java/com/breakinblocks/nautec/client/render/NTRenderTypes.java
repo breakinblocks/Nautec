@@ -14,6 +14,9 @@ public final class NTRenderTypes {
     private static final RenderType SONAR_HIGHLIGHT = RenderType.create("nautec_sonar_highlight",
             RenderSetup.builder(NTRenderPipelines.SONAR_HIGHLIGHT).createRenderSetup());
 
+    private static final RenderType LINK_HIGHLIGHT = RenderType.create("nautec_link_highlight",
+            RenderSetup.builder(NTRenderPipelines.LINK_HIGHLIGHT).createRenderSetup());
+
     private static final RenderType SPOTLIGHT_CONE = RenderType.create("nautec_spotlight_cone",
             RenderSetup.builder(NTRenderPipelines.SPOTLIGHT_CONE).sortOnUpload().createRenderSetup());
 
@@ -142,6 +145,10 @@ public final class NTRenderTypes {
 
     public static RenderType sonarHighlight() {
         return SONAR_HIGHLIGHT;
+    }
+
+    public static RenderType linkHighlight() {
+        return LINK_HIGHLIGHT;
     }
 
     public static RenderType spotlightCone() {

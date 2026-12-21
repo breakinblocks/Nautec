@@ -1,0 +1,158 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_glass"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_fill_1"
+      },
+      "when": {
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_lit"
+      },
+      "when": {
+        "fill": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_fill_2"
+      },
+      "when": {
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_lit"
+      },
+      "when": {
+        "fill": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_fill_3"
+      },
+      "when": {
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_lit"
+      },
+      "when": {
+        "fill": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_fill_4"
+      },
+      "when": {
+        "fill": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_lit"
+      },
+      "when": {
+        "fill": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_fill_5"
+      },
+      "when": {
+        "fill": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_lit"
+      },
+      "when": {
+        "fill": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_fill_6"
+      },
+      "when": {
+        "fill": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_lit"
+      },
+      "when": {
+        "fill": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_fill_7"
+      },
+      "when": {
+        "fill": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_lit"
+      },
+      "when": {
+        "fill": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_fill_8"
+      },
+      "when": {
+        "fill": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_lit"
+      },
+      "when": {
+        "fill": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_fill_9"
+      },
+      "when": {
+        "fill": "9"
+      }
+    },
+    {
+      "apply": {
+        "model": "nautec:block/experience_distributor_lit"
+      },
+      "when": {
+        "fill": "9"
+      }
+    }
+  ]
+}

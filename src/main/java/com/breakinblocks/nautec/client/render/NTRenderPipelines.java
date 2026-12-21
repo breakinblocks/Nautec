@@ -41,6 +41,19 @@ public final class NTRenderPipelines {
             .withCull(false)
             .build();
 
+    public static final RenderPipeline LINK_HIGHLIGHT = RenderPipeline.builder()
+            .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+            .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+            .withLocation(Nautec.rl("pipeline/link_highlight"))
+            .withVertexShader("core/position_color")
+            .withFragmentShader("core/position_color")
+            .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+            .withPrimitiveTopology(PrimitiveTopology.QUADS)
+            .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false))
+            .withCull(false)
+            .build();
+
     public static final RenderPipeline SONAR_WAVE = depthPass("sonar_wave", "ScanInfo", new ColorTargetState(BlendFunction.ADDITIVE));
 
     public static final RenderPipeline TIDAL_SHOCKWAVE = depthPass("tidal_shockwave", "ShockwaveInfo", new ColorTargetState(BlendFunction.TRANSLUCENT));

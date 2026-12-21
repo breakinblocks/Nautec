@@ -1,0 +1,71 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "nautec:fluid/experience_algae_still",
+    "fluid": "nautec:fluid/experience_algae_still"
+  },
+  "elements": [
+    {
+      "name": "algae",
+      "from": [
+        4.02,
+        4,
+        4.02
+      ],
+      "to": [
+        11.98,
+        8,
+        11.98
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            12,
+            16
+          ],
+          "texture": "#fluid"
+        },
+        "south": {
+          "uv": [
+            4,
+            12,
+            12,
+            16
+          ],
+          "texture": "#fluid"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            12,
+            16
+          ],
+          "texture": "#fluid"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            12,
+            16
+          ],
+          "texture": "#fluid"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#fluid"
+        }
+      }
+    }
+  ]
+}

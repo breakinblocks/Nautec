@@ -69,6 +69,7 @@ public final class NTGameTestRegistration {
         SideConfigTests.register(r);
         AdvancedAnalyzerTests.register(r);
         DistributorTests.register(r);
+        ExperienceDistributorTests.register(r);
         BubbleAnchorTests.register(r);
         ColonyReplicatorTests.register(r);
         SeafloorFeatureTests.register(r);
@@ -98,8 +99,8 @@ public final class NTGameTestRegistration {
         CrystalCultivatorTests.register(r);
         BacterialEnrichmentCatalystTests.register(r);
         IssueTrackerTests.register(r);
-        if (r.registeredCount() != 881) {
-            throw new IllegalStateException("Expected 881 Nautec suite tests, registered " + r.registeredCount());
+        if (r.registeredCount() != 899) {
+            throw new IllegalStateException("Expected 899 Nautec suite tests, registered " + r.registeredCount());
         }
     }
 }

@@ -64,7 +64,7 @@ Each experience point becomes 20 mB of liquid experience, the conversion most mo
 
 You'll usually get Experience Algae, a glowing green fluid that works with machines that accept the common liquid experience tag. Some packs use another mod's liquid experience instead.
 
-Use a pipe on any face to drain liquid experience, or right-click the spawner with an empty bucket. Fluids follow [Side Configuration](nautec:getting_started/utilities.md) separately from items, and the tank only supports extraction. The third bar on the left tab shows the amount stored. If you break the spawner, the experience stays in the dropped block.
+Use a pipe on any face to drain liquid experience, or right-click the spawner with an empty bucket. To turn it into levels, link an [Experience Distributor](experience_distributor.md) to the spawner. Fluids follow [Side Configuration](nautec:getting_started/utilities.md) separately from items, and the tank only supports extraction. The third bar on the left tab shows the amount stored. If you break the spawner, the experience stays in the dropped block.
 
 ## <Color id="gold">The Screen</Color>
 

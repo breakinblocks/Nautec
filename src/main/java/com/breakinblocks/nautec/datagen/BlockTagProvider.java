@@ -95,6 +95,7 @@ public class BlockTagProvider extends BlockTagsProvider {
                 MUTATOR,
                 GRAFTING_STATION,
                 DISTRIBUTOR,
+                EXPERIENCE_DISTRIBUTOR,
                 BUBBLE_ANCHOR,
                 COLONY_REPLICATOR,
                 HYDROTHERMAL_VENT,

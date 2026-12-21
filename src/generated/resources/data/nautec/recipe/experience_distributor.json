@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": "nautec:aquarine_steel_ingot",
+    "B": "minecraft:glass_bottle",
+    "C": "nautec:aquatic_chip",
+    "E": "#c:ender_pearls",
+    "G": "#c:glass_blocks/colorless"
+  },
+  "pattern": [
+    "AGA",
+    "CEC",
+    "ABA"
+  ],
+  "result": {
+    "id": "nautec:experience_distributor"
+  }
+}

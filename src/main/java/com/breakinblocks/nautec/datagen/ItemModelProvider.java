@@ -107,6 +107,11 @@ public class ItemModelProvider extends ModelProvider {
                 ItemModelUtils.when(3, ItemModelUtils.plainModel(Nautec.rl("block/deep_sea_reservoir_t3"))),
                 ItemModelUtils.when(4, ItemModelUtils.plainModel(Nautec.rl("block/deep_sea_reservoir_t4")))));
         itemModels.itemModelOutput.accept(NTBlocks.ABYSSAL_ENCHANTER.asItem(), ItemModelUtils.plainModel(Nautec.rl("block/abyssal_enchanter")));
+        itemModels.itemModelOutput.accept(NTBlocks.EXPERIENCE_DISTRIBUTOR.asItem(), ItemModelUtils.composite(
+                ItemModelUtils.plainModel(Nautec.rl("block/experience_distributor")),
+                ItemModelUtils.plainModel(Nautec.rl("block/experience_distributor_lit")),
+                ItemModelUtils.plainModel(Nautec.rl("block/experience_distributor_fill_5")),
+                ItemModelUtils.plainModel(Nautec.rl("block/experience_distributor_glass"))));
         basicItem(NTItems.INTRICATE_FILTER.get());
         handAuthoredItem(NTBlocks.CURRENT_CONDUIT.asItem());
         basicItem(NTItems.ADVANCED_ENERGY_CONVERSION_UPGRADE.get());
@@ -295,7 +300,8 @@ public class ItemModelProvider extends ModelProvider {
                     || item == NTBlocks.PRISMARINE_CRYSTAL.asItem()
                     || item == NTBlocks.DECORATIVE_PRISMARINE_CRYSTAL.asItem()
                     || item == NTBlocks.DEEP_SEA_RESERVOIR.asItem()
-                    || item == NTBlocks.ABYSSAL_ENCHANTER.asItem()) {
+                    || item == NTBlocks.ABYSSAL_ENCHANTER.asItem()
+                    || item == NTBlocks.EXPERIENCE_DISTRIBUTOR.asItem()) {
                 continue;
             }
             parentItemBlock(item);

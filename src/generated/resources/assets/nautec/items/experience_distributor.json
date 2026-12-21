@@ -1,0 +1,23 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "nautec:block/experience_distributor"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "nautec:block/experience_distributor_lit"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "nautec:block/experience_distributor_fill_5"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "nautec:block/experience_distributor_glass"
+      }
+    ]
+  }
+}
