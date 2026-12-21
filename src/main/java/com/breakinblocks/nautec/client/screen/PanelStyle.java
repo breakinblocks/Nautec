@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
+import org.jetbrains.annotations.Nullable;
 
 public final class PanelStyle {
     public static final int PANEL = 0xFFC8C7B3;
@@ -19,6 +20,7 @@ public final class PanelStyle {
     public static final int SCREEN_FILL = 0xFF16201F;
     public static final int SCREEN_EDGE = 0xFF2E3A37;
     public static final int LABEL = 0xFF404040;
+    public static final int TEXT_GAP = 6;
     public static final int READOUT = 0xFFB3FCFF;
     public static final int READOUT_DIM = 0xFF6FA6A8;
     public static final int ENERGY_FILL = 0xFFD8443C;
@@ -99,17 +101,52 @@ public final class PanelStyle {
     }
 
     public static void scrollingText(GuiGraphicsExtractor graphics, Font font, Component text, int x, int y, int width, int color) {
+        scrollingText(graphics, font, text, x, y, width, color, false);
+    }
+
+    public static void fittedText(GuiGraphicsExtractor graphics, Font font, Component text, int left, int right, int y, int color, boolean centered) {
+        fittedText(graphics, font, text, left, right, y, color, centered, false);
+    }
+
+    public static void fittedText(GuiGraphicsExtractor graphics, Font font, Component text, int left, int right, int y, int color, boolean centered,
+                                  boolean shadow) {
+        int room = right - left;
+        int textWidth = font.width(text);
+        if (textWidth > room) {
+            scrollingText(graphics, font, text, left, y, room, color, shadow);
+            return;
+        }
+        graphics.text(font, text, centered ? left + (room - textWidth) / 2 : right - textWidth, y, color, shadow);
+    }
+
+    public static int sideRoom(Font font, Component left, Component right, int room) {
+        return Math.max(0, Math.min(font.width(right), Math.max(room / 2, room - font.width(left) - TEXT_GAP)));
+    }
+
+    public static void pairedText(GuiGraphicsExtractor graphics, Font font, Component left, @Nullable Component right, int x, int rightEdge, int y,
+                                  int leftColor, int rightColor) {
+        int room = rightEdge - x;
+        if (right == null) {
+            scrollingText(graphics, font, left, x, y, room, leftColor, false);
+            return;
+        }
+        int rightRoom = sideRoom(font, left, right, room);
+        scrollingText(graphics, font, left, x, y, Math.max(0, room - rightRoom - TEXT_GAP), leftColor, false);
+        fittedText(graphics, font, right, rightEdge - rightRoom, rightEdge, y, rightColor, false, false);
+    }
+
+    public static void scrollingText(GuiGraphicsExtractor graphics, Font font, Component text, int x, int y, int width, int color, boolean shadow) {
         int textWidth = font.width(text);
         if (textWidth <= width) {
-            graphics.text(font, text, x, y, color, false);
+            graphics.text(font, text, x, y, color, shadow);
             return;
         }
         int overflow = textWidth - width;
         double period = Math.max(overflow * 0.5, 3.0);
         double phase = Math.sin(Math.PI / 2 * Math.cos(Math.PI * 2 * (Util.getMillis() / 1000.0) / period)) / 2 + 0.5;
         int offset = (int) Math.round(Mth.lerp(phase, 0.0, overflow));
-        graphics.enableScissor(x, y - 1, x + width, y + font.lineHeight);
-        graphics.text(font, text, x - offset, y, color, false);
+        graphics.enableScissor(x, y - 1, x + width, y + font.lineHeight + (shadow ? 1 : 0));
+        graphics.text(font, text, x - offset, y, color, shadow);
         graphics.disableScissor();
     }
 
