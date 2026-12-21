@@ -121,7 +121,7 @@ public class AugmentationStationExtensionBlockEntity extends LaserBlockEntity im
         ItemStackHandler handler = getItemStackHandler();
         if (isFormed()) {
             BlockPos controllerPos1 = getControllerPos();
-            if (level.getBlockEntity(controllerPos1) instanceof AugmentationStationBlockEntity be) {
+            if (controllerPos1 != null && level.getBlockEntity(controllerPos1) instanceof AugmentationStationBlockEntity be) {
                 if (!handler.getStackInSlot(1).isEmpty()) {
                     be.getAugmentItems().put(worldPosition, handler.getStackInSlot(0));
                 } else if (be.getAugmentItems().containsKey(worldPosition)) {
