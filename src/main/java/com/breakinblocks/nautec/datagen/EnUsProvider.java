@@ -733,8 +733,6 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.conduit.filter.needs_filter", "Put a Filter in the tap");
         add("nautec.conduit.filter.needs_intricate", "An Intricate Filter opens these");
         add("nautec.conduit.face.hint", "Click to select, right-click to switch the connection off or on");
-        add("nautec.conduit.filter.input_items", "Extract Filter");
-        add("nautec.conduit.filter.output_items", "Insert Filter");
         add("nautec.conduit.filter.whitelist.input", "Only listed items and fluids are extracted. Empty takes everything");
         add("nautec.conduit.filter.blacklist.input", "Listed items and fluids are never taken out of the block");
         add("nautec.conduit.filter.whitelist.output", "Only listed items and fluids are inserted. Empty accepts everything");
