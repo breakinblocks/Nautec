@@ -15,7 +15,7 @@ import java.util.List;
 public class AugmentationStationExtensionScreen extends NTAbstractContainerScreen<AugmentationStationExtensionBlockEntity> {
     private static final int READOUT_X = 8;
     private static final int READOUT_Y = 22;
-    private static final int READOUT_WIDTH = 62;
+    private static final int READOUT_WIDTH = 68;
     private static final int READOUT_HEIGHT = 46;
 
     public AugmentationStationExtensionScreen(NTAbstractContainerMenu<AugmentationStationExtensionBlockEntity> menu, Inventory playerInventory, Component title) {
@@ -49,18 +49,22 @@ public class AugmentationStationExtensionScreen extends NTAbstractContainerScree
         super.renderLabels(graphics, mouseX, mouseY);
         Slot arm = armSlot();
         Slot part = partSlot();
-        graphics.drawString(this.font, Component.translatable("nautec.augmentation_station_extension.arm"), arm.x + 22, arm.y + 4, PanelStyle.LABEL, false);
-        graphics.drawString(this.font, Component.translatable("nautec.augmentation_station_extension.part"), part.x + 22, part.y + 4, PanelStyle.LABEL, false);
+        int labelRoom = this.imageWidth - 8 - (arm.x + 22);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.augmentation_station_extension.arm"), arm.x + 22, arm.y + 4,
+                labelRoom, PanelStyle.LABEL);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.augmentation_station_extension.part"), part.x + 22, part.y + 4,
+                labelRoom, PanelStyle.LABEL);
 
         boolean loaded = part.hasItem();
         String state = !loaded ? "idle" : !arm.hasItem() ? "no_arm" : powered() ? "ready" : "low_power";
-        graphics.drawString(this.font, Component.translatable("nautec.augmentation_station_extension.status." + state),
-                READOUT_X + 13, READOUT_Y + 3, loaded ? PanelStyle.READOUT : PanelStyle.READOUT_DIM, false);
-        graphics.drawString(this.font, Component.translatable("nautec.augmentation_station_extension.beam"), READOUT_X + 4, READOUT_Y + 18,
-                PanelStyle.READOUT_DIM, false);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.augmentation_station_extension.status." + state),
+                READOUT_X + 13, READOUT_Y + 3, READOUT_WIDTH - 16, loaded ? PanelStyle.READOUT : PanelStyle.READOUT_DIM);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.augmentation_station_extension.beam"), READOUT_X + 4,
+                READOUT_Y + 18, READOUT_WIDTH - 8, PanelStyle.READOUT_DIM);
         int power = this.menu.blockEntity.getPower();
         int color = !loaded ? PanelStyle.READOUT_DIM : powered() ? PanelStyle.ONLINE : PanelStyle.OFFLINE;
-        graphics.drawString(this.font, Component.translatable("nautec.augmentation_station.power", power), READOUT_X + 4, READOUT_Y + 30, color, false);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.augmentation_station.power", power), READOUT_X + 4,
+                READOUT_Y + 30, READOUT_WIDTH - 8, color);
     }
 
     @Override

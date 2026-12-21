@@ -53,6 +53,8 @@ public abstract class ResonanceNetworkScreen<M extends NTAbstractContainerMenu<?
     private static final int MEMBER_HEIGHT = 16;
     private static final int TRUSTED_ROWS = 4;
     private static final int ROW = 11;
+    private static final int TRUSTED_LABEL_ROOM = IMAGE_WIDTH - 92 - 8 - 4;
+    private static final int TRUSTED_NAME_ROOM = IMAGE_WIDTH - 22 - 12 - 4;
 
     private @Nullable ResonanceSyncPayload shown;
     private @Nullable EditBox nameBox;
@@ -80,6 +82,10 @@ public abstract class ResonanceNetworkScreen<M extends NTAbstractContainerMenu<?
 
     protected int networkY() {
         return 22;
+    }
+
+    protected int titleRoom() {
+        return IMAGE_WIDTH - 16;
     }
 
     protected int readoutX() {
@@ -325,37 +331,32 @@ public abstract class ResonanceNetworkScreen<M extends NTAbstractContainerMenu<?
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(this.font, this.title, 8, 8, LABEL, false);
+        PanelStyle.scrollingText(graphics, this.font, this.title, 8, 8, titleRoom(), LABEL);
         int ny = networkY();
-        graphics.drawString(this.font, Component.translatable("nautec.resonance.network"), 8, ny, LABEL, false);
-
         ResonanceSyncPayload.NetworkView view = current();
+        PanelStyle.pairedText(graphics, this.font, Component.translatable("nautec.resonance.network"),
+                view == null ? null : Component.translatable("nautec.resonance.owner", view.ownerName()), 8, IMAGE_WIDTH - 24, ny, LABEL, LABEL);
         Component name = view == null ? Component.translatable("nautec.resonance.none") : Component.literal(view.name());
-        int nameWidth = this.font.width(name);
-        graphics.drawString(this.font, name, (IMAGE_WIDTH - nameWidth) / 2, ny + 13, view == null ? READOUT_DIM : READOUT, false);
-        if (view != null) {
-            Component owner = Component.translatable("nautec.resonance.owner", view.ownerName());
-            graphics.drawString(this.font, owner, IMAGE_WIDTH - 24 - this.font.width(owner), ny, LABEL, false);
-        }
+        PanelStyle.fittedText(graphics, this.font, name, 27, IMAGE_WIDTH - 27, ny + 13, view == null ? READOUT_DIM : READOUT, true);
 
         extractReadout(graphics, readoutX() + 5, readoutY() + 14, view);
 
         int my = manageY();
         if (view != null && view.manage()) {
-            graphics.drawString(this.font, Component.translatable("nautec.resonance.trusted"), 8, my + 3, LABEL, false);
+            PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.resonance.trusted"), 8, my + 3, TRUSTED_LABEL_ROOM, LABEL);
             List<ResonanceSyncPayload.Member> trusted = view.trusted();
             if (trusted.isEmpty()) {
                 graphics.drawString(this.font, Component.translatable("nautec.resonance.trusted.none"), 12, my + 19, READOUT_DIM, false);
             }
             for (int i = 0; i < Math.min(TRUSTED_ROWS, trusted.size()); i++) {
-                graphics.drawString(this.font, trusted.get(i).name(), 12, my + 19 + i * ROW, READOUT, false);
+                PanelStyle.scrollingText(graphics, this.font, Component.literal(trusted.get(i).name()), 12, my + 19 + i * ROW, TRUSTED_NAME_ROOM, READOUT);
             }
             if (trusted.size() > TRUSTED_ROWS) {
                 Component more = Component.translatable("nautec.resonance.trusted.more", trusted.size() - TRUSTED_ROWS);
                 graphics.drawString(this.font, more, IMAGE_WIDTH - 30 - this.font.width(more), my + 19 + (TRUSTED_ROWS - 1) * ROW, READOUT_DIM, false);
             }
         } else if (view != null) {
-            graphics.drawString(this.font, Component.translatable("nautec.resonance.member"), 8, my + 3, READOUT_DIM, false);
+            PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.resonance.member"), 8, my + 3, IMAGE_WIDTH - 16, READOUT_DIM);
         }
     }
 

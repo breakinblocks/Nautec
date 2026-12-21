@@ -154,7 +154,7 @@ public class BeamFacesScreen extends Screen {
         int x = panelX();
         int y = panelY();
         PanelStyle.panel(graphics, x, y, PANEL_W, panelH());
-        graphics.drawString(this.font, state.getBlock().getName(), x + PAD, y + 8, PanelStyle.LABEL, false);
+        PanelStyle.scrollingText(graphics, this.font, state.getBlock().getName(), x + PAD, y + 8, PANEL_W - PAD * 2, PanelStyle.LABEL);
 
         int hover = hovered(mouseX, mouseY);
         for (int i = 0; i < faces.length; i++) {
@@ -173,12 +173,12 @@ public class BeamFacesScreen extends Screen {
             if (junction != null && mode == BeamFaces.Mode.OUTPUT) {
                 int limit = junction.getOutputLimit(faces[i]);
                 Component limitLabel = limitLabel(limit);
-                graphics.drawString(this.font, position, bx + (BOX_W - this.font.width(position)) / 2, by + 3, 0xFFFFFFFF, true);
-                graphics.drawString(this.font, modeLabel, bx + (BOX_W - this.font.width(modeLabel)) / 2, by + 13, 0xFFE0E0E0, true);
-                graphics.drawString(this.font, limitLabel, bx + (BOX_W - this.font.width(limitLabel)) / 2, by + 23, limit > 0 ? 0xFFFFFFFF : 0xFFB8B8B8, true);
+                PanelStyle.fittedText(graphics, this.font, position, bx + 2, bx + BOX_W - 2, by + 3, 0xFFFFFFFF, true, true);
+                PanelStyle.fittedText(graphics, this.font, modeLabel, bx + 2, bx + BOX_W - 2, by + 13, 0xFFE0E0E0, true, true);
+                PanelStyle.fittedText(graphics, this.font, limitLabel, bx + 2, bx + BOX_W - 2, by + 23, limit > 0 ? 0xFFFFFFFF : 0xFFB8B8B8, true, true);
             } else {
-                graphics.drawString(this.font, position, bx + (BOX_W - this.font.width(position)) / 2, by + 7, 0xFFFFFFFF, true);
-                graphics.drawString(this.font, modeLabel, bx + (BOX_W - this.font.width(modeLabel)) / 2, by + 19, 0xFFE0E0E0, true);
+                PanelStyle.fittedText(graphics, this.font, position, bx + 2, bx + BOX_W - 2, by + 7, 0xFFFFFFFF, true, true);
+                PanelStyle.fittedText(graphics, this.font, modeLabel, bx + 2, bx + BOX_W - 2, by + 19, 0xFFE0E0E0, true, true);
             }
         }
 

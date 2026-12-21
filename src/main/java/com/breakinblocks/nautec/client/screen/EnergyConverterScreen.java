@@ -99,15 +99,15 @@ public class EnergyConverterScreen extends NTMachineScreen<EnergyConverterBlockE
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         super.renderLabels(graphics, mouseX, mouseY);
         EnergyConverterMenu converter = converter();
-        graphics.drawString(this.font, Component.translatable("nautec.energy_converter.rate"), 8, 17, PanelStyle.LABEL, false);
+        Component cost = Component.translatable("nautec.energy_converter.cost", String.format("%,d", (long) converter.getRate() * converter.getFePerAp()));
+        PanelStyle.pairedText(graphics, this.font, Component.translatable("nautec.energy_converter.rate"), cost, 8, this.imageWidth - 8, 17,
+                PanelStyle.LABEL, PanelStyle.LABEL);
 
         Component value = Component.translatable("nautec.energy_converter.rate.value", converter.getRate());
-        graphics.drawString(this.font, value, VALUE_X + (VALUE_WIDTH - this.font.width(value)) / 2, RATE_Y + 4, PanelStyle.READOUT, false);
+        PanelStyle.fittedText(graphics, this.font, value, VALUE_X + 3, VALUE_X + VALUE_WIDTH - 3, RATE_Y + 4, PanelStyle.READOUT, true);
 
-        Component cost = Component.translatable("nautec.energy_converter.cost", String.format("%,d", (long) converter.getRate() * converter.getFePerAp()));
-        graphics.drawString(this.font, cost, this.imageWidth - 8 - this.font.width(cost), 17, PanelStyle.LABEL, false);
-
-        graphics.drawString(this.font, Component.translatable("nautec.energy_converter.max", converter.getMaxRate()), BAR_X, BAR_Y + 9, PanelStyle.LABEL, false);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.energy_converter.max", converter.getMaxRate()), BAR_X, BAR_Y + 9,
+                BAR_WIDTH, PanelStyle.LABEL);
 
         Component status;
         boolean running = false;
@@ -121,7 +121,7 @@ public class EnergyConverterScreen extends NTMachineScreen<EnergyConverterBlockE
             status = Component.translatable("nautec.energy_converter.sending", converter.getSending());
             running = true;
         }
-        graphics.drawString(this.font, status, BAR_X, BAR_Y + 19, running ? PanelStyle.SEND_COLOR : PanelStyle.DANGER, false);
+        PanelStyle.scrollingText(graphics, this.font, status, BAR_X, BAR_Y + 19, BAR_WIDTH, running ? PanelStyle.SEND_COLOR : PanelStyle.DANGER);
     }
 
     @Override

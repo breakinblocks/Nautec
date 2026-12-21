@@ -184,8 +184,7 @@ public class DistributorScreen extends AbstractContainerScreen<DistributorMenu> 
             ItemStack icon = new ItemStack(state.getBlock().asItem());
             graphics.renderItem(icon, lx + 1, y + 1);
             Component name = state.isAir() ? Component.translatable("nautec.distributor.missing") : state.getBlock().getName();
-            String text = this.font.plainSubstrByWidth(name.getString(), width - 32);
-            graphics.drawString(this.font, text, lx + 19, y + 5, state.isAir() ? WARNING : READOUT, false);
+            PanelStyle.scrollingText(graphics, this.font, name, lx + 19, y + 5, width - 32, state.isAir() ? WARNING : READOUT);
             boolean overUnlink = mouseX >= lx + width - 11 && mouseX < lx + width - 2 && mouseY >= y + 4 && mouseY < y + 14;
             graphics.drawString(this.font, "x", lx + width - 9, y + 5, overUnlink ? WARNING : READOUT_DIM, false);
             if (overUnlink) {
@@ -209,7 +208,7 @@ public class DistributorScreen extends AbstractContainerScreen<DistributorMenu> 
             graphics.fill(bx, thumbY, bx + BAR_WIDTH, thumbY + thumbHeight, active ? READOUT : READOUT_DIM);
         }
         if (links.isEmpty()) {
-            graphics.drawString(this.font, Component.translatable("nautec.distributor.empty"), lx + 4, ly + 4, READOUT, false);
+            PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.distributor.empty"), lx + 4, ly + 4, LIST_WIDTH - 8, READOUT);
             int hintY = ly + 17;
             for (FormattedCharSequence line : this.font.split(Component.translatable("nautec.distributor.empty.hint"), LIST_WIDTH - 8)) {
                 graphics.drawString(this.font, line, lx + 4, hintY, READOUT_DIM, false);
@@ -285,12 +284,14 @@ public class DistributorScreen extends AbstractContainerScreen<DistributorMenu> 
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, LABEL, false);
+        PanelStyle.scrollingText(graphics, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - this.titleLabelX - 8, LABEL);
         int count = links().size();
         if (count > 0) {
-            graphics.drawString(this.font, Component.translatable("nautec.distributor.count", count), LIST_X, LIST_Y + LIST_HEIGHT + 4, LABEL, false);
+            PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.distributor.count", count), LIST_X, LIST_Y + LIST_HEIGHT + 4,
+                    LIST_WIDTH, LABEL);
         }
-        graphics.drawString(this.font, Component.translatable("nautec.distributor.fluids"), GRID_X, FLUID_Y - 10, LABEL, false);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.distributor.fluids"), GRID_X, FLUID_Y - 10,
+                this.imageWidth - 8 - GRID_X, LABEL);
         graphics.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, LABEL, false);
     }
 

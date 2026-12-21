@@ -115,9 +115,9 @@ public class GatewayScreen extends Screen {
         int x = panelX();
         int y = panelY();
         PanelStyle.panel(guiGraphics, x, y, PANEL_W, panelH());
-        guiGraphics.drawString(this.font, this.title, x + 8, y + 8, PanelStyle.LABEL, false);
+        PanelStyle.scrollingText(guiGraphics, this.font, this.title, x + 8, y + 8, PANEL_W - 16, PanelStyle.LABEL);
         PanelStyle.screen(guiGraphics, x + GAP * 2, y + 20, PANEL_W - GAP * 4, 16);
-        guiGraphics.drawCenteredString(this.font, this.selected.describe(), x + PANEL_W / 2, y + 24, PanelStyle.READOUT);
+        PanelStyle.fittedText(guiGraphics, this.font, this.selected.describe(), x + GAP * 2 + 3, x + PANEL_W - GAP * 2 - 3, y + 24, PanelStyle.READOUT, true);
         this.hovered = null;
 
         List<DyeColor> palette = GatewayAddress.PALETTE;
