@@ -57,6 +57,21 @@ public class NetworkEvents {
                 SetConverterRatePayload::handle
         );
         registrar.playToServer(
+                ExperienceDistributorActionPayload.TYPE,
+                ExperienceDistributorActionPayload.STREAM_CODEC,
+                ExperienceDistributorActionPayload::handle
+        );
+        registrar.playToServer(
+                ExperiencePoolRequestPayload.TYPE,
+                ExperiencePoolRequestPayload.STREAM_CODEC,
+                ExperiencePoolRequestPayload::handle
+        );
+        registrar.playToClient(
+                ExperiencePoolSyncPayload.TYPE,
+                ExperiencePoolSyncPayload.STREAM_CODEC,
+                ExperiencePoolSyncPayload::handle
+        );
+        registrar.playToServer(
                 DistributorEditPayload.TYPE,
                 DistributorEditPayload.STREAM_CODEC,
                 DistributorEditPayload::handle

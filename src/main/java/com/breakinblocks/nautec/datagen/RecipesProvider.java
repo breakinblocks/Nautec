@@ -936,6 +936,18 @@ public class RecipesProvider extends RecipeProvider {
                 .unlockedBy("has_item", has(NTItems.AQUATIC_CHIP))
                 .save(pRecipeOutput, key("nautechnical_distributor"));
 
+        shaped(RecipeCategory.DECORATIONS, NTBlocks.EXPERIENCE_DISTRIBUTOR.asItem())
+                .pattern("AGA")
+                .pattern("CEC")
+                .pattern("ABA")
+                .define('A', NTItems.AQUARINE_STEEL_INGOT)
+                .define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('C', NTItems.AQUATIC_CHIP)
+                .define('E', Tags.Items.ENDER_PEARLS)
+                .define('B', Items.GLASS_BOTTLE)
+                .unlockedBy("has_item", has(NTItems.AQUATIC_CHIP))
+                .save(pRecipeOutput, key("experience_distributor"));
+
         shaped(RecipeCategory.DECORATIONS, NTBlocks.ADVANCED_BACTERIAL_ANALYZER.asItem())
                 .pattern("ACA")
                 .pattern("LBL")

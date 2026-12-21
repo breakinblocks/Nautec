@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.content.distributor;
 
-import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.Nautec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -85,9 +84,9 @@ public final class DistributorLinking {
             return;
         }
         if (event.getLevel().isClientSide()) {
-            GlobalPos source = clientPending(eventPlayer);
-            if (source != null && !source.pos().equals(event.getPos())) {
-                CLIENT_PENDING.put(eventPlayer.getUUID(), new Pending(source, eventPlayer.level().getGameTime() + TIMEOUT));
+            GlobalPos host = clientPending(eventPlayer);
+            if (host != null && !host.pos().equals(event.getPos())) {
+                CLIENT_PENDING.put(eventPlayer.getUUID(), new Pending(host, eventPlayer.level().getGameTime() + TIMEOUT));
                 event.setCanceled(true);
                 event.setCancellationResult(InteractionResult.SUCCESS);
             }
@@ -107,13 +106,13 @@ public final class DistributorLinking {
             player.displayClientMessage(Component.translatable("nautec.distributor.link.other_dimension").withStyle(ChatFormatting.RED), true);
             return;
         }
-        if (!(level.getBlockEntity(source.pos()) instanceof DistributorBlockEntity distributor)) {
+        if (!(level.getBlockEntity(source.pos()) instanceof LinkHost distributor)) {
             PENDING.remove(player.getUUID());
             player.displayClientMessage(Component.translatable("nautec.distributor.link.missing").withStyle(ChatFormatting.RED), true);
             return;
         }
         Component name = level.getBlockState(event.getPos()).getBlock().getName();
-        DistributorBlockEntity.LinkResult result = distributor.toggle(event.getPos(), event.getFace() == null ? Direction.UP : event.getFace());
+        LinkHost.LinkResult result = distributor.toggle(event.getPos(), event.getFace() == null ? Direction.UP : event.getFace());
         switch (result) {
             case LINKED -> {
                 player.displayClientMessage(Component.translatable("nautec.distributor.link.linked", name).withStyle(ChatFormatting.AQUA), true);
@@ -123,9 +122,11 @@ public final class DistributorLinking {
                 player.displayClientMessage(Component.translatable("nautec.distributor.link.unlinked", name).withStyle(ChatFormatting.GRAY), true);
                 level.playSound(null, event.getPos(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.BLOCKS, 0.8F, 0.8F);
             }
-            case TOO_FAR -> player.displayClientMessage(Component.translatable("nautec.distributor.link.too_far", NTConfig.distributorRange)
+            case TOO_FAR -> player.displayClientMessage(Component.translatable("nautec.distributor.link.too_far", distributor.linkRange())
                     .withStyle(ChatFormatting.RED), true);
-            case FULL -> player.displayClientMessage(Component.translatable("nautec.distributor.link.full", NTConfig.distributorMaxLinks)
+            case FULL -> player.displayClientMessage(Component.translatable("nautec.distributor.link.full", distributor.linkLimit())
+                    .withStyle(ChatFormatting.RED), true);
+            case INVALID -> player.displayClientMessage(Component.translatable("nautec.distributor.link.invalid", name)
                     .withStyle(ChatFormatting.RED), true);
             case SELF -> {
             }

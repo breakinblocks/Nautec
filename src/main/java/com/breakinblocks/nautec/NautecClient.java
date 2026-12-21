@@ -21,6 +21,7 @@ import com.breakinblocks.nautec.client.screen.EnergyConverterScreen;
 import com.breakinblocks.nautec.client.screen.PressureForgeScreen;
 import com.breakinblocks.nautec.client.screen.LaserPurificationSmelterScreen;
 import com.breakinblocks.nautec.client.screen.DistributorScreen;
+import com.breakinblocks.nautec.client.screen.ExperienceDistributorScreen;
 import com.breakinblocks.nautec.api.client.renderer.blockentities.LaserBlockEntityRenderer;
 import com.breakinblocks.nautec.api.client.renderer.items.AnchorItemRenderer;
 import com.breakinblocks.nautec.api.client.renderer.items.PrismarineCrystalItemRenderer;
@@ -447,6 +448,7 @@ public final class NautecClient {
         event.register(NTMenuTypes.GRAFTING_STATION.get(), GraftingStationScreen::new);
         event.register(NTMenuTypes.ADVANCED_BACTERIAL_ANALYZER.get(), AdvancedBacterialAnalyzerScreen::new);
         event.register(NTMenuTypes.DISTRIBUTOR.get(), DistributorScreen::new);
+        event.register(NTMenuTypes.EXPERIENCE_DISTRIBUTOR.get(), ExperienceDistributorScreen::new);
         event.register(NTMenuTypes.CONDUIT_TAP.get(), ConduitTapScreen::new);
         event.register(NTMenuTypes.RESONANT_VAULT.get(), ResonantVaultScreen::new);
         event.register(NTMenuTypes.RESONANT_CISTERN.get(), ResonantCisternScreen::new);

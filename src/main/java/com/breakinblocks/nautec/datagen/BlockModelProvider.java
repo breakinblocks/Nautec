@@ -15,6 +15,7 @@ import com.breakinblocks.nautec.content.conduits.TapArm;
 import com.breakinblocks.nautec.content.conduit.ConduitBeaconBlock;
 import com.breakinblocks.nautec.content.blocks.OxygenDiffuserBlock;
 import com.breakinblocks.nautec.content.blocks.OsmosisFilterBlock;
+import com.breakinblocks.nautec.content.experience.ExperienceDistributorBlock;
 import com.breakinblocks.nautec.content.blocks.ColonyReplicatorBlock;
 import com.breakinblocks.nautec.content.blocks.LaserPurificationSmelterBlock;
 import com.breakinblocks.nautec.content.bubble.BubbleAnchorBlock;
@@ -130,6 +131,7 @@ public class BlockModelProvider extends BlockStateProvider {
 
         simpleBlock(NTBlocks.MIXER.get(), existingModelFile(NTBlocks.MIXER.get()));
         osmosisFilter(NTBlocks.OSMOSIS_FILTER.get());
+        experienceDistributor(NTBlocks.EXPERIENCE_DISTRIBUTOR.get());
         deepSeaReservoir();
         abyssalEnchanter();
         simpleBlock(NTBlocks.LASER_CRAFTING_MATRIX.get(), existingModelFile(NTBlocks.LASER_CRAFTING_MATRIX.get()));
@@ -198,6 +200,21 @@ public class BlockModelProvider extends BlockStateProvider {
 
         Block dynamo = NTBlocks.COMBUSTION_DYNAMO.get();
         booleanHorizontalDispatch(dynamo, CombustionDynamoBlock.LIT, existingModelFile("combustion_dynamo_lit"), existingModelFile(dynamo));
+    }
+
+    private void experienceDistributor(Block distributor) {
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(distributor);
+        builder.part().modelFile(existingModelFile(distributor)).addModel().end();
+        builder.part().modelFile(existingModelFile("experience_distributor_glass")).addModel().end();
+        ModelFile lit = existingModelFile("experience_distributor_lit");
+        for (int fill = 1; fill <= ExperienceDistributorBlock.MAX_FILL; fill++) {
+            builder.part().modelFile(existingModelFile("experience_distributor_fill_" + fill)).addModel()
+                    .condition(ExperienceDistributorBlock.FILL, fill)
+                    .end();
+            builder.part().modelFile(lit).addModel()
+                    .condition(ExperienceDistributorBlock.FILL, fill)
+                    .end();
+        }
     }
 
     private void osmosisFilter(Block filter) {

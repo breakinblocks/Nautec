@@ -8,6 +8,7 @@ import com.breakinblocks.nautec.api.bacteria.BacteriaSelector;
 import com.breakinblocks.nautec.api.client.screen.SideConfigHost;
 import com.breakinblocks.nautec.api.items.IBacteriaItem;
 import com.breakinblocks.nautec.client.screen.ConfinedSpawnerScreen;
+import com.breakinblocks.nautec.client.screen.ExperienceDistributorScreen;
 import com.breakinblocks.nautec.compat.emi.recipes.AquaticCatalystEmiRecipe;
 import com.breakinblocks.nautec.compat.emi.recipes.AugmentationEmiRecipe;
 import com.breakinblocks.nautec.compat.emi.recipes.BacteriaGraftingEmiRecipe;
@@ -372,6 +373,11 @@ public class NTEmiPlugin implements EmiPlugin {
         if (screen instanceof SideConfigHost host) {
             Rect2i area = host.sideConfigArea();
             if (area != null) {
+                consumer.accept(bounds(area));
+            }
+        }
+        if (screen instanceof ExperienceDistributorScreen distributor) {
+            for (Rect2i area : distributor.extraAreas()) {
                 consumer.accept(bounds(area));
             }
         }

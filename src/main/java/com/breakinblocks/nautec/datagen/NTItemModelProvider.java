@@ -24,6 +24,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
 import net.neoforged.neoforge.client.model.generators.loaders.DynamicFluidContainerModelBuilder;
 import net.neoforged.neoforge.client.model.generators.loaders.SeparateTransformsModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -240,6 +241,7 @@ public class NTItemModelProvider extends ItemModelProvider {
         blockTextureItem(NTBlocks.LARGE_PRISMARINE_BUD.get());
         blockTextureItem(NTBlocks.PRISMARINE_CLUSTER.get());
         basicItem(NTBlocks.PRESSURE_HATCH.asItem());
+        experienceDistributor();
 
         blockItems();
     }
@@ -439,6 +441,20 @@ public class NTItemModelProvider extends ItemModelProvider {
                 .override()
                 .predicate(HAS_BACTERIA, 1.0F)
                 .model(bacteria)
+                .end();
+    }
+
+    private void experienceDistributor() {
+        Item item = NTBlocks.EXPERIENCE_DISTRIBUTOR.asItem();
+        handled.add(item);
+        withExistingParent(key(item).toString(), mcLoc("block/block"))
+                .texture("particle", Nautec.rl("block/experience_distributor_side"))
+                .customLoader(CompositeModelBuilder::begin)
+                .child("base", nested().parent(new ModelFile.UncheckedModelFile(Nautec.rl("block/experience_distributor"))))
+                .child("lit", nested().parent(new ModelFile.UncheckedModelFile(Nautec.rl("block/experience_distributor_lit"))))
+                .child("fill", nested().parent(new ModelFile.UncheckedModelFile(Nautec.rl("block/experience_distributor_fill_5"))))
+                .child("glass", nested().parent(new ModelFile.UncheckedModelFile(Nautec.rl("block/experience_distributor_glass"))))
+                .itemRenderOrder("base", "lit", "fill", "glass")
                 .end();
     }
 

@@ -34,6 +34,16 @@ public final class NTRenderTypes {
                     .setCullState(RenderStateShard.NO_CULL)
                     .createCompositeState(false));
 
+    private static final RenderType LINK_HIGHLIGHT = RenderType.create("nautec_link_highlight",
+            DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 1536, false, true,
+            RenderType.CompositeState.builder()
+                    .setShaderState(RenderStateShard.POSITION_COLOR_SHADER)
+                    .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
+                    .setDepthTestState(RenderStateShard.NO_DEPTH_TEST)
+                    .setWriteMaskState(RenderStateShard.COLOR_WRITE)
+                    .setCullState(RenderStateShard.NO_CULL)
+                    .createCompositeState(false));
+
     private static final RenderType SPOTLIGHT_CONE = RenderType.create("nautec_spotlight_cone",
             DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 1536, false, true,
             RenderType.CompositeState.builder()
@@ -199,6 +209,10 @@ public final class NTRenderTypes {
 
     public static RenderType sonarHighlight() {
         return SONAR_HIGHLIGHT;
+    }
+
+    public static RenderType linkHighlight() {
+        return LINK_HIGHLIGHT;
     }
 
     public static RenderType spotlightCone() {

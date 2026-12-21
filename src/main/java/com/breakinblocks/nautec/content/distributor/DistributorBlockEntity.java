@@ -48,15 +48,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-public class DistributorBlockEntity extends ContainerBlockEntity implements MenuProvider {
-    public enum LinkResult {
-        LINKED,
-        UNLINKED,
-        TOO_FAR,
-        FULL,
-        SELF
-    }
-
+public class DistributorBlockEntity extends ContainerBlockEntity implements MenuProvider, LinkHost {
     private record Endpoint(DistributorLink link, @Nullable ContainerBlockEntity machine, @Nullable ResourceHandler<ItemResource> items,
                             @Nullable ResourceHandler<FluidResource> fluids, List<ItemStack> keptItems, Set<Fluid> keptFluids) {
         boolean keeps(ItemResource resource) {
@@ -127,6 +119,26 @@ public class DistributorBlockEntity extends ContainerBlockEntity implements Menu
         return index >= 0 && index < links.size() ? links.get(index) : null;
     }
 
+    @Override
+    public int linkRange() {
+        return NTConfig.distributorRange;
+    }
+
+    @Override
+    public int linkLimit() {
+        return NTConfig.distributorMaxLinks;
+    }
+
+    @Override
+    public List<BlockPos> linkedPositions() {
+        List<BlockPos> positions = new ArrayList<>(links.size());
+        for (DistributorLink link : links) {
+            positions.add(link.pos());
+        }
+        return positions;
+    }
+
+    @Override
     public LinkResult toggle(BlockPos pos, Direction face) {
         if (pos.equals(worldPosition)) {
             return LinkResult.SELF;

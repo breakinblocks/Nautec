@@ -14,6 +14,7 @@ import com.breakinblocks.nautec.content.menus.ColonyReplicatorMenu;
 import com.breakinblocks.nautec.content.menus.BubbleAnchorMenu;
 import com.breakinblocks.nautec.content.menus.EnergyConverterMenu;
 import com.breakinblocks.nautec.content.menus.DistributorMenu;
+import com.breakinblocks.nautec.content.menus.ExperienceDistributorMenu;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.menus.AugmentMenu;
 import com.breakinblocks.nautec.content.menus.AugmentationStationExtensionMenu;
@@ -68,6 +69,8 @@ public final class NTMenuTypes {
     public static final Supplier<MenuType<PressureForgeMenu>> PRESSURE_FORGE = registerMenuType(PressureForgeMenu::new, "pressure_forge");
     public static final Supplier<MenuType<LaserPurificationSmelterMenu>> LASER_PURIFICATION_SMELTER = registerMenuType(LaserPurificationSmelterMenu::new, "laser_purification_smelter");
     public static final Supplier<MenuType<DistributorMenu>> DISTRIBUTOR = registerMenuType(DistributorMenu::new, "nautechnical_distributor");
+    public static final Supplier<MenuType<ExperienceDistributorMenu>> EXPERIENCE_DISTRIBUTOR = registerMenuType(ExperienceDistributorMenu::new,
+            "experience_distributor");
     public static final Supplier<MenuType<AdvancedBacterialAnalyzerMenu>> ADVANCED_BACTERIAL_ANALYZER = registerMenuType(AdvancedBacterialAnalyzerMenu::new, "advanced_bacterial_analyzer");
     public static final Supplier<MenuType<GraftingStationMenu>> GRAFTING_STATION = registerMenuType(GraftingStationMenu::new, "grafting_station");
     public static final Supplier<MenuType<SubmarineModuleMenu>> SUBMARINE_MODULES = registerMenuType(SubmarineModuleMenu::new, "submarine_modules");

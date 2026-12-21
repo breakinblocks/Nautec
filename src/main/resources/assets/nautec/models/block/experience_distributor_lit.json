@@ -1,0 +1,95 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "nautec:block/experience_distributor_side",
+    "side_emissive": "nautec:block/experience_distributor_side_emissive",
+    "top_emissive": "nautec:block/experience_distributor_top_emissive"
+  },
+  "elements": [
+    {
+      "name": "plinth_glow",
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        4,
+        14
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            12,
+            14,
+            14
+          ],
+          "texture": "#side_emissive"
+        },
+        "south": {
+          "uv": [
+            2,
+            12,
+            14,
+            14
+          ],
+          "texture": "#side_emissive"
+        },
+        "east": {
+          "uv": [
+            2,
+            12,
+            14,
+            14
+          ],
+          "texture": "#side_emissive"
+        },
+        "west": {
+          "uv": [
+            2,
+            12,
+            14,
+            14
+          ],
+          "texture": "#side_emissive"
+        }
+      }
+    },
+    {
+      "name": "tip_glow",
+      "from": [
+        6,
+        15,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#top_emissive",
+          "cullface": "up"
+        }
+      }
+    }
+  ]
+}

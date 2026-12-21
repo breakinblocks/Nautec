@@ -18,6 +18,7 @@ import com.breakinblocks.nautec.content.blockentities.ColonyReplicatorBlockEntit
 import com.breakinblocks.nautec.content.bubble.AirPocketBlockEntity;
 import com.breakinblocks.nautec.content.bubble.BubbleAnchorBlockEntity;
 import com.breakinblocks.nautec.content.distributor.DistributorBlockEntity;
+import com.breakinblocks.nautec.content.experience.ExperienceDistributorBlockEntity;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.blockentities.AnchorBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.AdvancedAquaticCatalystBlockEntity;
@@ -189,6 +190,9 @@ public final class NTBlockEntityTypes {
     public static final Supplier<BlockEntityType<DistributorBlockEntity>> DISTRIBUTOR = BLOCK_ENTITIES.register("nautechnical_distributor",
             () -> BlockEntityType.Builder.of(DistributorBlockEntity::new,
                     NTBlocks.DISTRIBUTOR.get()).build(null));
+    public static final Supplier<BlockEntityType<ExperienceDistributorBlockEntity>> EXPERIENCE_DISTRIBUTOR = BLOCK_ENTITIES.register("experience_distributor",
+            () -> BlockEntityType.Builder.of(ExperienceDistributorBlockEntity::new,
+                    NTBlocks.EXPERIENCE_DISTRIBUTOR.get()).build(null));
     public static final Supplier<BlockEntityType<ConduitTapBlockEntity>> CONDUIT_TAP = BLOCK_ENTITIES.register("conduit_tap",
             () -> BlockEntityType.Builder.of(ConduitTapBlockEntity::new,
                     NTBlocks.CONDUIT_TAP.get()).build(null));

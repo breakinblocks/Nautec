@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:block/block",
+  "children": {
+    "base": {
+      "parent": "nautec:block/experience_distributor"
+    },
+    "fill": {
+      "parent": "nautec:block/experience_distributor_fill_5"
+    },
+    "glass": {
+      "parent": "nautec:block/experience_distributor_glass"
+    },
+    "lit": {
+      "parent": "nautec:block/experience_distributor_lit"
+    }
+  },
+  "item_render_order": [
+    "base",
+    "lit",
+    "fill",
+    "glass"
+  ],
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "nautec:block/experience_distributor_side"
+  }
+}

@@ -8,6 +8,7 @@
     "BucketItemMixin",
     "ChunkMapMixin",
     "DensityFunctionHolderMixin",
+    "EnchantmentMenuAccessor",
     "FishingHookAccessor",
     "FishingHookMixin",
     "MultiNoiseBiomeSourceParameterListMixin",
