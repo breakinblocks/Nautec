@@ -6,8 +6,11 @@ import com.breakinblocks.nautec.content.entities.SubmarineEntity;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import org.lwjgl.glfw.GLFW;
+
+import java.util.List;
 
 public class SubmarineHudPositionScreen extends Screen {
     private double hudX = NTClientConfig.hudX();
@@ -15,11 +18,16 @@ public class SubmarineHudPositionScreen extends Screen {
     private boolean dragging;
     private double grabOffsetX;
     private double grabOffsetY;
+    private List<FormattedCharSequence> dragLines = List.of();
+    private List<FormattedCharSequence> keyLines = List.of();
 
     private static final double DEFAULT_X = 0.02;
     private static final double DEFAULT_Y = 0.75;
     private static final int INFO_W = 220;
-    private static final int INFO_H = 46;
+    private static final int INFO_Y = 18;
+    private static final int LINE_H = 10;
+    private static final int BUTTON_W = 54;
+    private static final int BUTTON_H = 14;
 
     public SubmarineHudPositionScreen() {
         super(Component.translatable("nautec.submarine.hud_position.title"));
@@ -28,26 +36,46 @@ public class SubmarineHudPositionScreen extends Screen {
     @Override
     protected void init() {
         super.init();
-        int x = (this.width - INFO_W) / 2;
-        addRenderableWidget(new NTPanelButton(this.font, x + INFO_W - 62, 18 + INFO_H - 20, 54, 14,
+        int infoW = infoW();
+        int x = (this.width - infoW) / 2;
+        this.dragLines = this.font.split(Component.translatable("nautec.submarine.hud_position.drag"), infoW - 16);
+        this.keyLines = this.font.split(Component.translatable("nautec.submarine.hud_position.keys"), infoW - 16);
+        int buttonY = INFO_Y + infoH() - BUTTON_H - 6;
+        addRenderableWidget(new NTPanelButton(this.font, x + infoW - 8 - BUTTON_W, buttonY, BUTTON_W, BUTTON_H,
                 () -> Component.translatable("nautec.submarine.hud_position.reset"), () -> PanelStyle.NEUTRAL, () -> PanelStyle.NEUTRAL_HOVER, () -> {
             this.hudX = DEFAULT_X;
             this.hudY = DEFAULT_Y;
         }));
-        addRenderableWidget(new NTPanelButton(this.font, x + INFO_W - 120, 18 + INFO_H - 20, 54, 14,
+        addRenderableWidget(new NTPanelButton(this.font, x + infoW - 12 - BUTTON_W * 2, buttonY, BUTTON_W, BUTTON_H,
                 () -> Component.translatable("nautec.submarine.hud_position.done"), () -> PanelStyle.SEND_COLOR, () -> PanelStyle.SEND_HOVER,
                 this::onClose));
+    }
+
+    private int infoW() {
+        return Math.min(INFO_W, this.width - 8);
+    }
+
+    private int infoH() {
+        return 6 + LINE_H + 2 + (this.dragLines.size() + this.keyLines.size()) * LINE_H + 4 + BUTTON_H + 6;
     }
 
     @Override
     public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.renderBackground(guiGraphics, mouseX, mouseY, partialTick);
         guiGraphics.fill(0, 0, this.width, this.height, 0x90000000);
-        int infoX = (this.width - INFO_W) / 2;
-        PanelStyle.panel(guiGraphics, infoX, 18, INFO_W, INFO_H);
-        guiGraphics.drawString(this.font, this.title, infoX + 8, 24, PanelStyle.LABEL, false);
-        guiGraphics.drawString(this.font, Component.translatable("nautec.submarine.hud_position.drag"), infoX + 8, 36, PanelStyle.LABEL, false);
-        guiGraphics.drawString(this.font, Component.translatable("nautec.submarine.hud_position.keys"), infoX + 8, 48, PanelStyle.READOUT_DIM, false);
+        int infoW = infoW();
+        int infoX = (this.width - infoW) / 2;
+        PanelStyle.panel(guiGraphics, infoX, INFO_Y, infoW, infoH());
+        PanelStyle.scrollingText(guiGraphics, this.font, this.title, infoX + 8, INFO_Y + 6, infoW - 16, PanelStyle.LABEL);
+        int lineY = INFO_Y + 6 + LINE_H + 2;
+        for (FormattedCharSequence line : this.dragLines) {
+            guiGraphics.drawString(this.font, line, infoX + 8, lineY, PanelStyle.LABEL, false);
+            lineY += LINE_H;
+        }
+        for (FormattedCharSequence line : this.keyLines) {
+            guiGraphics.drawString(this.font, line, infoX + 8, lineY, PanelStyle.READOUT_DIM, false);
+            lineY += LINE_H;
+        }
     }
 
     @Override

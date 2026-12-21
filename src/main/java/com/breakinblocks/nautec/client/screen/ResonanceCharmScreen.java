@@ -8,14 +8,17 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.text.NumberFormat;
+import java.util.List;
 
 public class ResonanceCharmScreen extends Screen {
     private static final int WIDTH = 196;
     private static final int HEIGHT = 128;
+    private static final int HINT_LINES = 5;
     private static final int OUTLINE = PanelStyle.OUTLINE;
     private static final int PANEL = PanelStyle.PANEL;
     private static final int PANEL_LIGHT = PanelStyle.PANEL_LIGHT;
@@ -80,28 +83,36 @@ public class ResonanceCharmScreen extends Screen {
         super.render(graphics, mouseX, mouseY, partialTick);
         int x = left();
         int y = top();
-        graphics.drawString(this.font, this.title, x + 8, y + 7, LABEL, false);
+        PanelStyle.scrollingText(graphics, this.font, this.title, x + 8, y + 7, WIDTH - 16, LABEL);
         int tx = x + 13;
         int ty = y + 25;
+        int room = WIDTH - 26;
         if (!info.bound()) {
-            graphics.drawString(this.font, Component.translatable("nautec.resonance_charm.screen.unbound"), tx, ty, WARNING, false);
-            graphics.drawString(this.font, Component.translatable(hand == OpenCharmScreenPayload.AUGMENT
-                    ? "nautec.resonance_augment.screen.unbound.hint" : "nautec.resonance_charm.screen.unbound.hint"), tx, ty + 12, READOUT_DIM, false);
+            PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.resonance_charm.screen.unbound"), tx, ty, room, WARNING);
+            List<FormattedCharSequence> hint = this.font.split(Component.translatable(hand == OpenCharmScreenPayload.AUGMENT
+                    ? "nautec.resonance_augment.screen.unbound.hint" : "nautec.resonance_charm.screen.unbound.hint"), room);
+            for (int i = 0; i < Math.min(HINT_LINES, hint.size()); i++) {
+                graphics.drawString(this.font, hint.get(i), tx, ty + 12 + i * 10, READOUT_DIM, false);
+            }
         } else {
-            graphics.drawString(this.font, Component.translatable("nautec.resonance_charm.screen.network", info.network()), tx, ty, READOUT, false);
-            graphics.drawString(this.font, Component.translatable("nautec.resonance_charm.screen.owner", info.owner()), tx, ty + 11, READOUT_DIM, false);
+            PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.resonance_charm.screen.network", info.network()), tx, ty,
+                    room, READOUT);
+            PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.resonance_charm.screen.owner", info.owner()), tx, ty + 11,
+                    room, READOUT_DIM);
             if (!info.access()) {
-                graphics.drawString(this.font, Component.translatable("nautec.resonance_charm.screen.no_access"), tx, ty + 22, WARNING, false);
+                PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.resonance_charm.screen.no_access"), tx, ty + 22,
+                        room, WARNING);
             } else {
-                graphics.drawString(this.font, Component.translatable("nautec.resonance_charm.screen.links", info.uplinks(), info.nodes()),
-                        tx, ty + 22, READOUT_DIM, false);
-                graphics.drawString(this.font, Component.translatable("nautec.resonance_charm.screen.stored", format.format(info.stored())),
-                        tx, ty + 33, READOUT_DIM, false);
-                graphics.drawString(this.font, Component.translatable("nautec.resonance_charm.screen.rate", format.format(NTConfig.charmTransferRate)),
-                        tx, ty + 44, READOUT_DIM, false);
+                PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.resonance_charm.screen.links", info.uplinks(), info.nodes()),
+                        tx, ty + 22, room, READOUT_DIM);
+                PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.resonance_charm.screen.stored", format.format(info.stored())),
+                        tx, ty + 33, room, READOUT_DIM);
+                PanelStyle.scrollingText(graphics, this.font,
+                        Component.translatable("nautec.resonance_charm.screen.rate", format.format(NTConfig.charmTransferRate)), tx, ty + 44, room,
+                        READOUT_DIM);
             }
         }
-        graphics.drawString(this.font, Component.translatable("nautec.resonance_charm.screen.priority"), x + 8, y + 105, LABEL, false);
+        PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.resonance_charm.screen.priority"), x + 8, y + 105, 84, LABEL);
         String value = Integer.toString(priority);
         graphics.drawString(this.font, value, x + 142 - this.font.width(value) / 2, y + 105, READOUT, false);
         if (mouseX >= x + 8 && mouseX < x + 166 && mouseY >= y + 100 && mouseY < y + 118) {
