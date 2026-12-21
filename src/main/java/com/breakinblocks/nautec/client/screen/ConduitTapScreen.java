@@ -63,9 +63,9 @@ public class ConduitTapScreen extends AbstractContainerScreen<ConduitTapMenu> {
     private static final int READOUT_Y = 76;
     private static final int READOUT_HEIGHT = 36;
     private static final int ITEM_GRID_X = 8;
-    private static final int ITEM_GRID_Y = 108;
+    private static final int ITEM_GRID_Y = 100;
     private static final int FLUID_GRID_X = 67;
-    private static final int FLUID_GRID_Y = 64;
+    private static final int FLUID_GRID_Y = 62;
     private static final int FLUID_COLUMNS = 5;
     private static final int NEIGHBOUR_REFRESH_TICKS = 10;
     private static final int SELECTED = 0xFF2F5C8C;
@@ -110,7 +110,7 @@ public class ConduitTapScreen extends AbstractContainerScreen<ConduitTapMenu> {
     public ConduitTapScreen(ConduitTapMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
         this.imageWidth = 176;
-        this.imageHeight = 256;
+        this.imageHeight = 239;
         this.inventoryLabelY = this.imageHeight - 94;
         this.titleLabelY = 6;
         this.inventoryLabelY = ConduitTapMenu.INVENTORY_Y - 11;
@@ -548,7 +548,7 @@ public class ConduitTapScreen extends AbstractContainerScreen<ConduitTapMenu> {
         int readoutX = this.leftPos + RIGHT_X + 3;
         int readoutY = this.topPos + READOUT_Y + 3;
         for (int line = 0; line < readout.size(); line++) {
-            graphics.drawString(this.font, readout.get(line), readoutX, readoutY + line * 11, PanelStyle.READOUT, false);
+            PanelStyle.scrollingText(graphics, this.font, readout.get(line), readoutX, readoutY + line * 11, RIGHT_WIDTH - 6, PanelStyle.READOUT);
         }
     }
 
@@ -556,8 +556,8 @@ public class ConduitTapScreen extends AbstractContainerScreen<ConduitTapMenu> {
         TapFilter filter = filter();
         if (page == Page.OUTPUT && !editorOpen()) {
             Component priority = Component.translatable("nautec.conduit.priority", face().priority());
-            graphics.drawString(this.font, priority, this.leftPos + RIGHT_X + (RIGHT_WIDTH - this.font.width(priority)) / 2, rowY(1) + 2,
-                    PanelStyle.LABEL, false);
+            PanelStyle.fittedText(graphics, this.font, priority, this.leftPos + RIGHT_X + 16, this.leftPos + RIGHT_X + RIGHT_WIDTH - 16, rowY(1) + 2,
+                    PanelStyle.LABEL, true);
             if (mouseX >= this.leftPos + RIGHT_X + 14 && mouseX < this.leftPos + RIGHT_X + RIGHT_WIDTH - 14
                     && mouseY >= rowY(1) && mouseY < rowY(1) + ROW_HEIGHT) {
                 tooltip.add(Component.translatable("nautec.conduit.priority.desc").withStyle(ChatFormatting.GRAY));
@@ -570,8 +570,8 @@ public class ConduitTapScreen extends AbstractContainerScreen<ConduitTapMenu> {
             int top = this.topPos + ITEM_GRID_Y + firstRow * 18;
             int bottom = this.topPos + ITEM_GRID_Y + 3 * 18 - 2;
             Component note = Component.translatable(unlocked ? "nautec.conduit.filter.needs_intricate" : "nautec.conduit.filter.needs_filter");
-            int noteX = this.leftPos + ITEM_GRID_X + (9 * 18 - this.font.width(note)) / 2;
-            graphics.drawString(this.font, note, noteX, top + (bottom - top - 8) / 2, LOCKED_TEXT, true);
+            PanelStyle.fittedText(graphics, this.font, note, this.leftPos + ITEM_GRID_X + 2, this.leftPos + ITEM_GRID_X + 9 * 18 - 4,
+                    top + (bottom - top - 8) / 2, LOCKED_TEXT, true, true);
         }
         for (int slot = 0; slot < TapFilter.ITEM_SLOTS; slot++) {
             Rect2i area = itemSlotArea(slot);
@@ -640,13 +640,13 @@ public class ConduitTapScreen extends AbstractContainerScreen<ConduitTapMenu> {
     private void renderEditor(GuiGraphics graphics, TapFilter filter, int mouseX, int mouseY, List<Component> tooltip) {
         int x = this.leftPos + RIGHT_X;
         Component header = Component.translatable("nautec.conduit.floor.title");
-        graphics.drawString(this.font, header, x + (RIGHT_WIDTH - this.font.width(header)) / 2, editRowY(0) + 2, PanelStyle.READOUT, false);
+        PanelStyle.fittedText(graphics, this.font, header, x + 3, x + RIGHT_WIDTH - 3, editRowY(0) + 2, PanelStyle.READOUT, true);
         int labelX = x + STEP_WIDTH;
         int labelWidth = RIGHT_WIDTH - 2 * STEP_WIDTH;
         for (int stat = 0; stat < TapFilter.STATS; stat++) {
             int y = editRowY(stat + 1);
             Component label = Component.translatable(STAT_SHORT[stat], formatFloor(stat, filter.floor(editing, stat)));
-            graphics.drawString(this.font, label, labelX + (labelWidth - this.font.width(label)) / 2, y + 2, PanelStyle.READOUT, false);
+            PanelStyle.fittedText(graphics, this.font, label, labelX + 2, labelX + labelWidth - 2, y + 2, PanelStyle.READOUT, true);
             if (PanelStyle.inside(mouseX, mouseY, labelX, y, labelWidth, ROW_HEIGHT)) {
                 tooltip.add(Component.translatable(STAT_NAMES[stat]));
                 tooltip.add(Component.translatable("nautec.conduit.floor.hint").withStyle(ChatFormatting.GRAY));
@@ -669,18 +669,18 @@ public class ConduitTapScreen extends AbstractContainerScreen<ConduitTapMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, PanelStyle.LABEL, false);
-        if (page != Page.SETUP) {
-            Component label = Component.translatable(page == Page.INPUT ? "nautec.conduit.filter.input_items" : "nautec.conduit.filter.output_items");
-            graphics.drawString(this.font, label, ITEM_GRID_X, ITEM_GRID_Y - 10, PanelStyle.LABEL, false);
-        } else {
+        int room = this.imageWidth - 8 - ITEM_GRID_X;
+        PanelStyle.scrollingText(graphics, this.font, this.title, this.titleLabelX, this.titleLabelY, this.imageWidth - this.titleLabelX - 8, PanelStyle.LABEL);
+        if (page == Page.SETUP) {
             graphics.fill(ITEM_GRID_X, LEGEND_Y + 1, ITEM_GRID_X + 6, LEGEND_Y + 7, INPUT_MARK);
-            graphics.drawString(this.font, Component.translatable("nautec.conduit.legend.input"), ITEM_GRID_X + 10, LEGEND_Y, PanelStyle.LABEL, false);
+            PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.conduit.legend.input"), ITEM_GRID_X + 10, LEGEND_Y, room - 10,
+                    PanelStyle.LABEL);
             graphics.fill(ITEM_GRID_X, LEGEND_Y + 13, ITEM_GRID_X + 6, LEGEND_Y + 19, OUTPUT_MARK);
-            graphics.drawString(this.font, Component.translatable("nautec.conduit.legend.output"), ITEM_GRID_X + 10, LEGEND_Y + 12, PanelStyle.LABEL, false);
-            graphics.drawString(this.font, Component.translatable("nautec.conduit.legend.hint"), ITEM_GRID_X, LEGEND_Y + 26, PanelStyle.LABEL, false);
+            PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.conduit.legend.output"), ITEM_GRID_X + 10, LEGEND_Y + 12,
+                    room - 10, PanelStyle.LABEL);
+            PanelStyle.scrollingText(graphics, this.font, Component.translatable("nautec.conduit.legend.hint"), ITEM_GRID_X, LEGEND_Y + 26, room + 5,
+                    PanelStyle.LABEL);
         }
-        graphics.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, PanelStyle.LABEL, false);
     }
 
     @Override
