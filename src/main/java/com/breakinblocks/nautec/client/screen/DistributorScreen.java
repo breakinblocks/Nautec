@@ -51,7 +51,7 @@ public class DistributorScreen extends AbstractContainerScreen<DistributorMenu> 
     private static final int BAR_WIDTH = 4;
     private static final int GRID_X = 112;
     private static final int GRID_Y = 19;
-    private static final int FLUID_Y = 82;
+    private static final int FLUID_Y = 91;
 
     private final FluidTankRenderer fluidRenderer = new FluidTankRenderer(1, false, 16, 16);
     private int selected;
