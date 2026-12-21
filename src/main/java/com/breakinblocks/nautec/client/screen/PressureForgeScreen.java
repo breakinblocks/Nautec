@@ -90,7 +90,8 @@ public class PressureForgeScreen extends NTMachineScreen<PressureForgeBlockEntit
         return rows;
     }
 
-    private Component status() {
+    @Override
+    protected Component titleStatus() {
         PressureForgeMenu forge = forge();
         return switch (forge.getStatus()) {
             case PressureForgeBlockEntity.STATUS_RUNNING -> {
@@ -104,7 +105,8 @@ public class PressureForgeScreen extends NTMachineScreen<PressureForgeBlockEntit
         };
     }
 
-    private int statusColor() {
+    @Override
+    protected int labelStatusColor() {
         return switch (forge().getStatus()) {
             case PressureForgeBlockEntity.STATUS_RUNNING -> PanelStyle.SEND_COLOR;
             case PressureForgeBlockEntity.STATUS_WAITING -> 0xFF8C6A1E;
@@ -139,15 +141,9 @@ public class PressureForgeScreen extends NTMachineScreen<PressureForgeBlockEntit
             int rowY = topPos + READOUT_Y + 5 + i * ROW_HEIGHT;
             int color = row.neutral() ? PanelStyle.READOUT_DIM : row.met() ? PanelStyle.ONLINE : PanelStyle.OFFLINE;
             graphics.fill(leftPos + READOUT_X + 5, rowY + 2, leftPos + READOUT_X + 9, rowY + 6, color);
-            graphics.drawString(this.font, row.line(), leftPos + READOUT_X + 13, rowY, row.neutral() || row.met() ? PanelStyle.READOUT : PanelStyle.OFFLINE, false);
+            PanelStyle.scrollingText(graphics, this.font, row.line(), leftPos + READOUT_X + 13, rowY, READOUT_WIDTH - 17,
+                    row.neutral() || row.met() ? PanelStyle.READOUT : PanelStyle.OFFLINE);
         }
-    }
-
-    @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        super.renderLabels(graphics, mouseX, mouseY);
-        Component status = status();
-        graphics.drawString(this.font, status, this.imageWidth - 8 - this.font.width(status), this.titleLabelY, statusColor(), false);
     }
 
     @Override
@@ -156,7 +152,7 @@ public class PressureForgeScreen extends NTMachineScreen<PressureForgeBlockEntit
         PressureForgeMenu forge = forge();
         if (isHovering(ARROW_X, ARROW_Y, 24, 16, mouseX, mouseY)) {
             List<Component> lines = new ArrayList<>();
-            lines.add(status());
+            lines.add(titleStatus());
             if (forge.getDuration() > 0) {
                 lines.add(Component.translatable("nautec.pressure_forge.progress", forge.getProgress(), forge.getDuration()).withStyle(ChatFormatting.GRAY));
             }

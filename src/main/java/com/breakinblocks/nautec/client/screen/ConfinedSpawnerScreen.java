@@ -255,7 +255,7 @@ public class ConfinedSpawnerScreen extends AbstractContainerScreen<ConfinedSpawn
             return;
         }
         Component header = Component.translatable("nautec.confined_spawner.filter");
-        graphics.drawString(this.font, header, panelX() + (PANEL_WIDTH - this.font.width(header)) / 2, this.topPos + 6, LABEL, false);
+        PanelStyle.fittedText(graphics, this.font, header, panelX() + 4, panelX() + PANEL_WIDTH - 4, this.topPos + 6, LABEL, true);
         SpawnerFilter filter = this.menu.getBlockEntity().getFilter();
         for (int slot = 0; slot < SpawnerFilter.SIZE; slot++) {
             SpawnerFilterEntry entry = filter.get(slot);
@@ -279,12 +279,12 @@ public class ConfinedSpawnerScreen extends AbstractContainerScreen<ConfinedSpawn
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        super.renderLabels(graphics, mouseX, mouseY);
         ConfinedSpawnerBlockEntity.Status status = this.menu.getStatus();
         Component text = Component.translatable(status.translationKey());
         int color = status == ConfinedSpawnerBlockEntity.Status.RUNNING ? RUNNING_TEXT : STOPPED_TEXT;
-        int right = statusRight() - this.leftPos;
-        graphics.drawString(this.font, text, right - this.font.width(text), this.titleLabelY, color, false);
+        PanelStyle.pairedText(graphics, this.font, this.title, text, this.titleLabelX, statusRight() - this.leftPos, this.titleLabelY,
+                PanelStyle.LABEL, color);
+        graphics.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, PanelStyle.LABEL, false);
     }
 
     @Override

@@ -61,6 +61,26 @@ public abstract class NTMachineScreen<T extends ContainerBlockEntity> extends Ab
         return List.of();
     }
 
+    protected @Nullable Component titleStatus() {
+        return null;
+    }
+
+    protected @Nullable Component inventoryStatus() {
+        return null;
+    }
+
+    protected int labelStatusColor() {
+        return PanelStyle.LABEL;
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        PanelStyle.pairedText(graphics, this.font, this.title, titleStatus(), this.titleLabelX, this.imageWidth - 8, this.titleLabelY,
+                PanelStyle.LABEL, labelStatusColor());
+        PanelStyle.pairedText(graphics, this.font, this.playerInventoryTitle, inventoryStatus(), this.inventoryLabelX, this.imageWidth - 8,
+                this.inventoryLabelY, PanelStyle.LABEL, labelStatusColor());
+    }
+
     @Override
     public ItemStack recipeCatalyst() {
         return new ItemStack(this.menu.blockEntity.getBlockState().getBlock());

@@ -45,6 +45,14 @@ public abstract class NTAbstractContainerScreen<T extends ContainerBlockEntity> 
         }
     }
 
+    @Override
+    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        PanelStyle.pairedText(graphics, this.font, this.title, null, this.titleLabelX, this.imageWidth - 8, this.titleLabelY,
+                PanelStyle.LABEL, PanelStyle.LABEL);
+        PanelStyle.pairedText(graphics, this.font, this.playerInventoryTitle, null, this.inventoryLabelX, this.imageWidth - 8,
+                this.inventoryLabelY, PanelStyle.LABEL, PanelStyle.LABEL);
+    }
+
     protected void extractSlotHint(GuiGraphics guiGraphics, @Nullable Slot slot, ResourceLocation icon) {
         if (slot != null && !slot.hasItem()) {
             PanelStyle.icon(guiGraphics, icon, leftPos + slot.x, topPos + slot.y, 16, 16);

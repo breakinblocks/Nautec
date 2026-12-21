@@ -104,11 +104,13 @@ public class LaserPurificationSmelterScreen extends NTMachineScreen<LaserPurific
         return rows;
     }
 
-    private Component status() {
+    @Override
+    protected Component inventoryStatus() {
         return Component.translatable(LaserPurificationSmelterBlock.statusKey(smelter().getStatus()));
     }
 
-    private int statusColor() {
+    @Override
+    protected int labelStatusColor() {
         return switch (smelter().getStatus()) {
             case LaserPurificationSmelterBlockEntity.STATUS_SMELTING -> PanelStyle.SEND_COLOR;
             case LaserPurificationSmelterBlockEntity.STATUS_WAITING -> 0xFF8C6A1E;
@@ -173,15 +175,9 @@ public class LaserPurificationSmelterScreen extends NTMachineScreen<LaserPurific
             int rowY = topPos + READOUT_Y + 3 + i * ROW_HEIGHT;
             int color = row.neutral() ? PanelStyle.READOUT_DIM : row.met() ? PanelStyle.ONLINE : PanelStyle.OFFLINE;
             graphics.fill(leftPos + READOUT_X + 5, rowY + 2, leftPos + READOUT_X + 9, rowY + 6, color);
-            graphics.drawString(this.font, row.line(), leftPos + READOUT_X + 13, rowY, row.neutral() || row.met() ? PanelStyle.READOUT : PanelStyle.OFFLINE, false);
+            PanelStyle.scrollingText(graphics, this.font, row.line(), leftPos + READOUT_X + 13, rowY, READOUT_WIDTH - 17,
+                    row.neutral() || row.met() ? PanelStyle.READOUT : PanelStyle.OFFLINE);
         }
-    }
-
-    @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        super.renderLabels(graphics, mouseX, mouseY);
-        Component status = status();
-        graphics.drawString(this.font, status, this.imageWidth - 8 - this.font.width(status), this.inventoryLabelY, statusColor(), false);
     }
 
     private @Nullable List<Component> lockTooltip(int lane) {
@@ -204,7 +200,7 @@ public class LaserPurificationSmelterScreen extends NTMachineScreen<LaserPurific
         LaserPurificationSmelterMenu smelter = smelter();
         if (isHovering(ARROW_X, ARROW_Y, 24, 16, mouseX, mouseY)) {
             List<Component> lines = new ArrayList<>();
-            lines.add(status());
+            lines.add(inventoryStatus());
             if (smelter.getStatus() == LaserPurificationSmelterBlockEntity.STATUS_SMELTING || smelter.getProgress() > 0) {
                 lines.add(Component.translatable("nautec.laser_purification_smelter.progress", smelter.getProgress(), smelter.getInterval())
                         .withStyle(ChatFormatting.GRAY));

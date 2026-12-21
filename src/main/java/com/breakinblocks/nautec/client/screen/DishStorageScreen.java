@@ -41,11 +41,8 @@ public class DishStorageScreen extends NTMachineScreen<DishStorageBlockEntity> {
     }
 
     @Override
-    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-        super.renderLabels(guiGraphics, mouseX, mouseY);
-        Component count = Component.translatable("nautec.dish_storage.count", this.menu.blockEntity.storedCount(),
-                this.menu.blockEntity.getCapacity());
-        guiGraphics.drawString(this.font, count, this.imageWidth - 14 - this.font.width(count), this.titleLabelY, PanelStyle.LABEL, false);
+    protected Component inventoryStatus() {
+        return Component.translatable("nautec.dish_storage.count", this.menu.blockEntity.storedCount(), this.menu.blockEntity.getCapacity());
     }
 
     private void scrollTo(int offset) {
