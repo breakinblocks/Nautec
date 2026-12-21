@@ -21,11 +21,13 @@ Link the Distributor to machines in the same dimension, up to 256 blocks away. E
 
 ## <Color id="gold">Linking</Color>
 
-1. Sneak and right-click the Distributor with an empty hand.
-2. Sneak and right-click each block you want to link, also with an empty hand. The face you click is the face the Distributor uses, just like the side a pipe connects to.
-3. Sneak and right-click the Distributor again when you're done.
+Linking is done with a wrench. The [Aquarine Steel Wrench](utilities.md) works in any of its modes, and so does any other mod's wrench.
 
-To remove a link, sneak and right-click the linked block again or remove it from the Distributor's screen. Linking mode ends after a minute without a new link. A Distributor can keep up to 64 links.
+1. Right-click the Distributor with the wrench.
+2. Right-click each block you want to link. The face you click is the face the Distributor uses, just like the side a pipe connects to.
+3. Right-click the Distributor again when you're done.
+
+To remove a link, right-click the linked block with the wrench again during linking, or remove it from the Distributor's screen. While linking is on, the wrench links blocks instead of turning them. Linking mode ends after a minute without a new link. A Distributor can keep up to 64 links.
 
 For machines from other mods the face matters so pick the face that outputs the results, such as the bottom of a furnace. NauTec machines follow their [Side Configuration](utilities.md), so only their outputs are ever collected.
 
