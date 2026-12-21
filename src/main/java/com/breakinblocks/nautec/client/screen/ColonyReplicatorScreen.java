@@ -77,12 +77,13 @@ public class ColonyReplicatorScreen extends NTMachineScreen<ColonyReplicatorBloc
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        super.extractLabels(graphics, mouseX, mouseY);
-        int status = replicator().getStatus();
-        Component text = Component.translatable(ColonyReplicatorBlock.statusKey(status) + ".short");
-        graphics.text(this.font, text, this.imageWidth - 8 - this.font.width(text), this.inventoryLabelY,
-                status == ColonyReplicatorBlockEntity.STATUS_RUNNING ? PanelStyle.SEND_COLOR : PanelStyle.DANGER, false);
+    protected Component inventoryStatus() {
+        return Component.translatable(ColonyReplicatorBlock.statusKey(replicator().getStatus()) + ".short");
+    }
+
+    @Override
+    protected int labelStatusColor() {
+        return replicator().getStatus() == ColonyReplicatorBlockEntity.STATUS_RUNNING ? PanelStyle.SEND_COLOR : PanelStyle.DANGER;
     }
 
     private boolean statusHovered(int mouseX, int mouseY) {
