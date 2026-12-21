@@ -26,7 +26,7 @@ public abstract class ResonantStorageScreen<M extends ResonantStorageMenu<?>> ex
     protected static final int WIDTH = 176;
     protected static final int HEIGHT = 214;
     protected static final int TAB_Y = 17;
-    protected static final int TAB_WIDTH = 52;
+    protected static final int TAB_WIDTH = 46;
     protected static final int TAB_HEIGHT = 13;
     protected static final int CONTENT_Y = 34;
     private static final int SWATCH = 10;
@@ -176,10 +176,11 @@ public abstract class ResonantStorageScreen<M extends ResonantStorageMenu<?>> ex
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, PanelStyle.LABEL, false);
+        PanelStyle.scrollingText(graphics, this.font, this.title, this.titleLabelX, this.titleLabelY,
+                ResonantStorageMenu.UPGRADE_X - 4 - this.titleLabelX, PanelStyle.LABEL);
         if (tab == Tab.CHANNEL) {
             Component owner = ResonantStorageItem.describe(storage().channel().access(), storage().ownerName());
-            graphics.text(this.font, owner, 8, CONTENT_Y + 17, PanelStyle.LABEL, false);
+            PanelStyle.scrollingText(graphics, this.font, owner, 8, CONTENT_Y + 17, WIDTH - 16, PanelStyle.LABEL);
         } else if (tab == Tab.SIDES) {
             int y = CONTENT_Y + 3 * FACE_PITCH + 5;
             for (FormattedCharSequence line : this.font.split(Component.translatable("nautec.resonant_storage.sides_hint"), WIDTH - 24)) {
