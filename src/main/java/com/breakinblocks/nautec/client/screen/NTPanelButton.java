@@ -59,8 +59,15 @@ public class NTPanelButton extends AbstractButton {
         int fill = !this.active ? PanelStyle.SLOT_EDGE : isHoveredOrFocused() ? hover.get() : color.get();
         graphics.fill(x + 1, y + 1, x + getWidth() - 1, y + getHeight() - 1, fill);
         Component message = getMessage();
-        graphics.drawString(this.font, message, x + (getWidth() - this.font.width(message)) / 2, y + (getHeight() - 8) / 2,
-                this.active ? 0xFFFFFFFF : 0xFF808080, true);
+        int textColor = this.active ? 0xFFFFFFFF : 0xFF808080;
+        int textY = y + (getHeight() - 8) / 2;
+        int room = getWidth() - 2;
+        int textWidth = this.font.width(message);
+        if (textWidth > room) {
+            PanelStyle.scrollingText(graphics, this.font, message, x + 1, textY, room, textColor, true);
+        } else {
+            graphics.drawString(this.font, message, x + (getWidth() - textWidth) / 2, textY, textColor, true);
+        }
     }
 
     @Override
