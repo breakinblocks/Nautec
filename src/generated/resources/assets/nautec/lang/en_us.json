@@ -1248,7 +1248,7 @@
   "nautec.dish_storage.count": "%s / %s",
   "nautec.distributor.count": "Linked: %s",
   "nautec.distributor.empty": "No links yet.",
-  "nautec.distributor.empty.hint": "Sneak-right-click this Distributor, then sneak-right-click a machine to link it.",
+  "nautec.distributor.empty.hint": "Right-click this Distributor with a wrench, then right-click a machine to link it.",
   "nautec.distributor.face.down": "bottom",
   "nautec.distributor.face.east": "east",
   "nautec.distributor.face.north": "north",

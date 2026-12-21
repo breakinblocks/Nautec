@@ -212,15 +212,18 @@ public final class DistributorTests {
                 helper.assertTrue(MultiblockHelper.form(NTMultiblocks.BIO_REACTOR.get(), helper.absolutePos(reactor), level), "the bio reactor forms");
                 ServerPlayer player = TestPlayers.connected(level, "ReactorLinker");
                 player.getAbilities().instabuild = false;
-                player.setShiftKeyDown(true);
-                DistributorLinking.toggle(player, helper.absolutePos(distributorPos));
+                ItemStack wrench = new ItemStack(NTItems.AQUARINE_WRENCH.get());
+                player.setItemInHand(InteractionHand.MAIN_HAND, wrench);
+                BlockPos host = helper.absolutePos(distributorPos);
+                player.gameMode.useItemOn(player, level, wrench, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(host), Direction.UP, host, false));
+                helper.assertTrue(DistributorLinking.pending(player) != null, "a wrench on the Distributor starts linking");
                 List<BlockPos> targets = List.of(helper.absolutePos(reactor.east()), helper.absolutePos(reactor), helper.absolutePos(reactor.below().north()));
                 for (BlockPos target : targets) {
                     BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(target), Direction.UP, target, false);
-                    player.gameMode.useItemOn(player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
+                    player.gameMode.useItemOn(player, level, wrench, InteractionHand.MAIN_HAND, hit);
                 }
                 DistributorBlockEntity distributor = helper.getBlockEntity(distributorPos, DistributorBlockEntity.class);
-                helper.assertValueEqual(distributor.getLinks().size(), targets.size(), "every sneak-clicked bio reactor block is linked");
+                helper.assertValueEqual(distributor.getLinks().size(), targets.size(), "every wrench-clicked bio reactor block is linked");
                 for (int i = 0; i < targets.size(); i++) {
                     helper.assertValueEqual(distributor.getLinks().get(i).pos(), targets.get(i), "link " + i + " position");
                 }
