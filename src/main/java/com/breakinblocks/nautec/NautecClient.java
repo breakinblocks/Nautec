@@ -34,6 +34,7 @@ import com.breakinblocks.nautec.client.render.RifleArmPose;
 import com.breakinblocks.nautec.client.render.WaveJetClientExtensions;
 import com.breakinblocks.nautec.client.teleport.TeleportFadeRenderer;
 import com.breakinblocks.nautec.client.hud.DivingSuitOverlay;
+import com.breakinblocks.nautec.client.hud.LinkHintOverlay;
 import com.breakinblocks.nautec.client.hud.SubmarineAbilityBarOverlay;
 import com.breakinblocks.nautec.client.hud.SubmarineHudOverlay;
 import com.breakinblocks.nautec.client.hud.PrismMonocleOverlay;
@@ -255,6 +256,7 @@ public final class NautecClient {
     private void registerGuiOverlays(RegisterGuiLayersEvent event) {
         event.registerAboveAll(Nautec.rl("scanner_info_overlay"), PrismMonocleOverlay.HUD);
         event.registerAboveAll(Nautec.rl("diving_suit_overlay"), DivingSuitOverlay::render);
+        event.registerAboveAll(Nautec.rl("link_hint_overlay"), LinkHintOverlay::render);
         event.registerAboveAll(Nautec.rl("submarine_power_overlay"), SubmarineHudOverlay::render);
         event.registerAboveAll(Nautec.rl("submarine_ability_bar"), SubmarineAbilityBarOverlay::render);
         event.registerAboveAll(Nautec.rl("submarine_teleport_fade"), TeleportFadeRenderer::render);
