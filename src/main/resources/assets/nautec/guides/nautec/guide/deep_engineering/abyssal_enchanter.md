@@ -40,7 +40,20 @@ If more than one enchantment uses the same reagent, the **»** button switches b
 
 The Enchanter can go up to five levels past an enchantment's normal max, so Sharpness can reach X. Raise the level past the max with the arrows and the level shows in gold.
 
-Each level past the normal max costs four times as much total AP and liquid experience as the previous level. Compared with Sharpness V, you'll need 4 times as much for Sharpness VI, 16 times for VII, and 1,024 times for X. The minimum beam strength keeps rising on its usual curve, but the reagent cost stays at the normal maximum.
+Total AP and liquid experience rise with the level as usual, and each level past the normal max multiplies both by four on top of that. In practice each extra level costs about five to seven times as much as the one before. Sharpness X takes over 8,000 times as much as Sharpness V.
+
+| Sharpness | Experience points | Total AP |
+|---|---|---|
+| V | 1,089 | 250,000 |
+| VI | 7,588 | 1,728,000 |
+| VII | 49,952 | 10,976,000 |
+| VIII | 289,472 | 65,536,000 |
+| IX | 1,681,152 | 373,248,000 |
+| X | 8,878,080 | 2,048,000,000 |
+
+The minimum beam strength keeps rising on its usual curve, but the reagent cost stays at the normal maximum.
+
+For the top levels, run several [Confined Spawners](nautec:laser_chemistry/confined_spawner.md) on strong beams and collect their experience in a large tank.
 
 Only items can be overenchanted. With a book in the top slot the level stops at the normal max, so put the sword, pickaxe, or armor piece itself in the Enchanter.
 

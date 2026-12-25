@@ -78,6 +78,19 @@ public final class ConfinedSpawnerTests {
         BacteriaMachineTests.placeShieldedSource(helper, SOURCE, Direction.NORTH);
     }
 
+    private static int progressOver(GameTestHelper helper, ConfinedSpawnerBlockEntity confined, int beam, int ticks) {
+        BlockPos origin = helper.absolutePos(SPAWNER).north();
+        confined.setBufferedPower(NTConfig.confinedSpawnerPowerBuffer);
+        confined.receivePower(beam, Direction.NORTH, origin);
+        confined.commonTick();
+        int start = confined.getProgress();
+        for (int i = 0; i < ticks; i++) {
+            confined.receivePower(beam, Direction.NORTH, origin);
+            confined.commonTick();
+        }
+        return confined.getProgress() - start;
+    }
+
     private static int count(ConfinedSpawnerBlockEntity spawner, Item item) {
         int total = 0;
         for (int slot = 0; slot < ConfinedSpawnerBlockEntity.SLOTS; slot++) {
@@ -287,6 +300,58 @@ public final class ConfinedSpawnerTests {
                 helper.assertValueEqual(0, confined.getProgress(), "no progress without power");
                 helper.succeed();
             });
+        });
+
+        r.add("confined_spawner/stronger_beam_shortens_the_cycle_up_to_the_cap", 20, helper -> {
+            boolean enabled = NTConfig.beamOverclock;
+            double globalCap = NTConfig.beamOverclockMaxSpeed;
+            double cap = NTConfig.confinedSpawnerMaxSpeed;
+            int required = NTConfig.confinedSpawnerPowerPerTick;
+            try {
+                NTConfig.beamOverclock = true;
+                NTConfig.beamOverclockMaxSpeed = 0;
+                NTConfig.confinedSpawnerMaxSpeed = 10;
+                ConfinedSpawnerBlockEntity confined = confinedChickens(helper, 4, 5000);
+                helper.assertValueEqual(progressOver(helper, confined, required, 5), 5, "the required beam runs at normal speed");
+                helper.assertValueEqual(progressOver(helper, confined, required / 5, 5), 5, "a weak beam runs at normal speed from the buffer");
+                helper.assertValueEqual(progressOver(helper, confined, required * 4, 5), 10, "four times the beam runs twice as fast");
+                helper.assertValueEqual(progressOver(helper, confined, required * 100, 5), 50, "a hundred times the beam runs ten times as fast");
+                helper.assertValueEqual(progressOver(helper, confined, required * 400, 5), 50, "the default cap holds at ten times");
+                NTConfig.confinedSpawnerMaxSpeed = 3;
+                helper.assertValueEqual(progressOver(helper, confined, required * 100, 5), 15, "a lower cap holds");
+                NTConfig.confinedSpawnerMaxSpeed = 0;
+                helper.assertValueEqual(progressOver(helper, confined, required * 400, 5), 100, "zero removes the cap");
+                NTConfig.beamOverclock = false;
+                helper.assertValueEqual(progressOver(helper, confined, required * 400, 5), 5, "the global switch turns it off");
+            } finally {
+                NTConfig.beamOverclock = enabled;
+                NTConfig.beamOverclockMaxSpeed = globalCap;
+                NTConfig.confinedSpawnerMaxSpeed = cap;
+            }
+            helper.succeed();
+        });
+
+        r.add("confined_spawner/stronger_beam_makes_more_drops", 20, helper -> {
+            boolean enabled = NTConfig.beamOverclock;
+            double globalCap = NTConfig.beamOverclockMaxSpeed;
+            double cap = NTConfig.confinedSpawnerMaxSpeed;
+            try {
+                NTConfig.beamOverclock = true;
+                NTConfig.beamOverclockMaxSpeed = 0;
+                NTConfig.confinedSpawnerMaxSpeed = 10;
+                ConfinedSpawnerBlockEntity slow = confinedChickens(helper, 4, 200);
+                progressOver(helper, slow, NTConfig.confinedSpawnerPowerPerTick, 100);
+                helper.assertValueEqual(count(slow, Items.CHICKEN), 0, "a normal beam does not finish a 200 tick cycle in 100 ticks");
+                ConfinedSpawnerBlockEntity fast = confinedChickens(helper, 4, 200);
+                progressOver(helper, fast, NTConfig.confinedSpawnerPowerPerTick * 100, 100);
+                helper.assertValueEqual(count(fast, Items.CHICKEN), 20, "ten times the speed finishes five cycles of four chickens");
+                helper.assertTrue(fast.getFluidTank().getFluidAmount() > 0, "the extra cycles make experience too");
+            } finally {
+                NTConfig.beamOverclock = enabled;
+                NTConfig.beamOverclockMaxSpeed = globalCap;
+                NTConfig.confinedSpawnerMaxSpeed = cap;
+            }
+            helper.succeed();
         });
 
         r.add("confined_spawner/blacklist_skips_matching_drops", 200, helper -> {

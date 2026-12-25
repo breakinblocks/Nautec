@@ -16,7 +16,7 @@ Each laser-powered machine needs a minimum number of AP per tick to start. Above
 
 **Speed = the square root of (beam ÷ what the machine needs).**
 
-Four times the required power gives twice the speed. At nine times the power, you get three times the speed. There's no upper limit by default, but each speed increase takes more power than the last.
+Four times the required power gives twice the speed. At nine times the power, you get three times the speed. Only the Confined Spawner has an upper limit by default, but each speed increase takes more power than the last.
 
 | Beam, as a multiple of what the machine needs | Speed |
 |---|---|
@@ -51,6 +51,7 @@ Extra AP won't make up for low purity. The Advanced Bacterial Analyzer, Colony R
 | [Industrial Bio Reactor](nautec:aquatic_biology/industrial_bio_reactor.md) | 100 AP, plus 50 per colony, times its upgrades | production |
 | [Augmentation Station](nautec:laser_augmentation/augmentation_station.md) | 25 AP into each extension in use | installing an augment, at the pace of the weakest extension |
 | [Submarine Dock](nautec:submarine/submarine_dock.md) | 20 AP | how fast it charges a docked submarine |
+| [Confined Spawner](nautec:laser_chemistry/confined_spawner.md) | 50 AP; less runs it in bursts | spawn cycles, up to ×10 |
 | [Deep Sea Drain](nautec:laser_chemistry/drain.md) | more than 20 AP | Salt Water pumped each second, in direct proportion to the beam |
 | [Osmosis Filter](nautec:laser_chemistry/osmosis_filter.md) | none | water output doubles every 40 AP |
 
@@ -72,4 +73,4 @@ To get a stronger beam, merge several sources with a [Laser Junction](nautec:las
 
 ## <Color id="gold">For Pack Makers</Color>
 
-`beamOverclock` in `config/nautec-common.toml` turns the speed-up off, so every machine runs at normal speed above its minimum. `beamOverclockMaxSpeed` caps the speed multiplier; 0 means no cap. The Deep Sea Drain's pumping has its own settings, described on its page.
+`beamOverclock` in `config/nautec-common.toml` turns the speed-up off, so every machine runs at normal speed above its minimum. `beamOverclockMaxSpeed` caps the speed multiplier; 0 means no cap. `confinedSpawnerMaxSpeed` is a separate cap for the Confined Spawner, 10 by default. The Deep Sea Drain's pumping has its own settings, described on its page.

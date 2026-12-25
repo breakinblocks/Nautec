@@ -1153,7 +1153,7 @@
   "nautec.confined_spawner.blacklist": "Blacklist",
   "nautec.confined_spawner.blacklist.desc": "Drops that match a filter are never made",
   "nautec.confined_spawner.cycle": "Next spawn: %s%%",
-  "nautec.confined_spawner.cycle.desc": "Each cycle takes as long as the spawner's spawn delay",
+  "nautec.confined_spawner.cycle.desc": "Each cycle takes the spawner's spawn delay. A stronger beam shortens it",
   "nautec.confined_spawner.filter": "Filter",
   "nautec.confined_spawner.filter.clear": "Click with an empty hand to clear",
   "nautec.confined_spawner.filter.cycle": "Right-click to cycle through its tags",

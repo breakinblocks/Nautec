@@ -99,8 +99,8 @@ public final class NTGameTestRegistration {
         CrystalCultivatorTests.register(r);
         BacterialEnrichmentCatalystTests.register(r);
         IssueTrackerTests.register(r);
-        if (r.registeredCount() != 899) {
-            throw new IllegalStateException("Expected 899 Nautec suite tests, registered " + r.registeredCount());
+        if (r.registeredCount() != 901) {
+            throw new IllegalStateException("Expected 901 Nautec suite tests, registered " + r.registeredCount());
         }
     }
 }
