@@ -46,13 +46,29 @@ Other possible drops are an <ItemLink id="ancient_valve"/>, a <ItemLink id="burn
 
 ## <Color id="gold">Power</Color>
 
-Aim a laser beam into any face. The spawner holds up to 500 AP and spends 50 AP each tick while it runs, so a beam of 50 AP or more keeps it running nonstop. A weaker beam still works, in bursts, as the buffer refills. See [Laser Power](nautec:getting_started/laser_power.md) for ways to supply it.
+Aim a laser beam into any face. The spawner holds up to 500 AP and spends 50 AP each tick while it runs, so a beam of 50 AP or more keeps it running nonstop. A weaker beam still works at normal speed, in bursts, as the buffer refills. See [Laser Power](nautec:getting_started/laser_power.md) for ways to supply it.
 
 It runs whenever it has power and a free storage slot, with no player needed nearby and no light or space rules. The runes brighten and the mob inside spins faster while it's working.
 
+### <Color id="aqua">Running It Faster</Color>
+
+A beam stronger than 50 AP shortens each cycle, so you get drops and experience more often. Speed scales with the square root of (incoming AP ÷ 50), up to ×10 by default.
+
+| Beam | Speed | Average cycle on an unmodified spawner |
+|---|---|---|
+| 50 AP | ×1 | 25 seconds |
+| 200 AP | ×2 | 12.5 seconds |
+| 450 AP | ×3 | 8.3 seconds |
+| 1,250 AP | ×5 | 5 seconds |
+| 5,000 AP | ×10 | 2.5 seconds |
+
+Each cycle still makes the same number of mobs' worth of drops. The boost multiplies with a shorter spawn delay from Apothic Spawners. It follows the beam coming in, not the stored AP. Hover over the cycle bar to see the current speed. [Stronger Beams](nautec:getting_started/stronger_beams.md) covers the other machines that do this.
+
+Pack makers can change the limit with `confinedSpawnerMaxSpeed` in `config/nautec-common.toml`. Set it to 0 for no limit.
+
 ## <Color id="gold">Drops</Color>
 
-After the usual spawn delay, the spawner rolls loot once for each mob in its spawn count. Each roll counts as a player kill, including drops that require one. Its storage holds as much as a double chest.
+At the end of each cycle, the spawner rolls loot once for each mob in its spawn count. Each roll counts as a player kill, including drops that require one. Its storage holds as much as a double chest.
 
 When every slot is taken, the spawner pauses and keeps its buffer full until a slot opens up. Any part of a roll that doesn't fit is lost.
 
@@ -60,7 +76,7 @@ Hoppers and pipes pull drops out, from any face by default ([Side Configuration]
 
 ## <Color id="gold">Experience</Color>
 
-Each experience point becomes 20 mB of liquid experience, the conversion most mods use. The tank holds 16,000 mB. When it's full, the spawner keeps producing drops and loses any new experience.
+Each experience point becomes 20 mB of liquid experience, the conversion most mods use. The tank holds 16,000 mB. When it's full, the spawner keeps producing drops and loses any new experience. A fast spawner can fill the tank in under a minute, so pipe it into a larger tank such as a [Deep Sea Reservoir](nautec:deep_engineering/deep_sea_reservoir.md).
 
 You'll usually get Experience Algae, a glowing green fluid that works with machines that accept the common liquid experience tag. Some packs use another mod's liquid experience instead.
 

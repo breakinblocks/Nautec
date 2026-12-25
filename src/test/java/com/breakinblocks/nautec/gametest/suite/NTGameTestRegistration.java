@@ -102,8 +102,8 @@ public final class NTGameTestRegistration {
         BacterialEnrichmentCatalystTests.register(r);
         IssueTrackerTests.register(r);
         TransferAdapterTests.register(r);
-        if (r.registeredCount() != 901) {
-            throw new IllegalStateException("Expected 901 Nautec suite tests, registered " + r.registeredCount());
+        if (r.registeredCount() != 903) {
+            throw new IllegalStateException("Expected 903 Nautec suite tests, registered " + r.registeredCount());
         }
         return r.functions();
     }

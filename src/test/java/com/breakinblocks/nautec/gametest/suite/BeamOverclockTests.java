@@ -72,6 +72,7 @@ public final class BeamOverclockTests {
                     Map.entry(NTBlockEntityTypes.INCUBATOR.get(), () -> NTConfig.incubatorPowerUsage),
                     Map.entry(NTBlockEntityTypes.BACTERIAL_ANALYZER.get(), () -> NTConfig.bacteriaAnalyzerPowerUsage),
                     Map.entry(NTBlockEntityTypes.ADVANCED_BACTERIAL_ANALYZER.get(), () -> NTConfig.advancedAnalyzerPowerUsage),
+                    Map.entry(NTBlockEntityTypes.CONFINED_SPAWNER.get(), () -> NTConfig.confinedSpawnerPowerPerTick),
                     Map.entry(NTBlockEntityTypes.PRESSURE_FORGE.get(), () -> NTConfig.pressureForgePowerUsage),
                     Map.entry(NTBlockEntityTypes.COLONY_REPLICATOR.get(), () -> NTConfig.replicatorPowerUsage),
                     Map.entry(NTBlockEntityTypes.GRAFTING_STATION.get(), () -> NTConfig.graftingStationPowerUsage),

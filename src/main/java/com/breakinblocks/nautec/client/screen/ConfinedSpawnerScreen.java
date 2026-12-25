@@ -25,6 +25,7 @@ import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 public class ConfinedSpawnerScreen extends AbstractContainerScreen<ConfinedSpawnerMenu> {
@@ -314,6 +315,10 @@ public class ConfinedSpawnerScreen extends AbstractContainerScreen<ConfinedSpawn
         }
         if (inside(mouseX, mouseY, tabX() + CYCLE_BAR_X - 1, barTop - 1, CYCLE_BAR_WIDTH + 2, BAR_HEIGHT + 2)) {
             lines.add(Component.translatable("nautec.confined_spawner.cycle", Math.round(this.menu.getCycleProgress() * 100)));
+            float speed = this.menu.blockEntity.beamSpeed();
+            if (speed > 1F) {
+                lines.add(Component.translatable("nautec.machine.beam_speed", String.format(Locale.ROOT, "%.2f", speed)).withStyle(ChatFormatting.AQUA));
+            }
             lines.add(Component.translatable("nautec.confined_spawner.cycle.desc").withStyle(ChatFormatting.GRAY));
             return lines;
         }

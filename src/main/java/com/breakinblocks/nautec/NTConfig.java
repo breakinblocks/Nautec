@@ -353,6 +353,10 @@ public final class NTConfig {
             .comment("The most AP a Confined Spawner can hold in its buffer")
             .defineInRange("confinedSpawnerPowerBuffer", 500, 1, 30000);
 
+    private static final ModConfigSpec.DoubleValue CONFINED_SPAWNER_MAX_SPEED = BUILDER
+            .comment("The highest speed multiplier a stronger beam can give a Confined Spawner. Speed is the square root of (beam / confinedSpawnerPowerPerTick), so the default of 10 is reached at 100 times that power. 0 means no limit. beamOverclock and beamOverclockMaxSpeed apply as well, and a spawner never finishes more than one cycle per tick")
+            .defineInRange("confinedSpawnerMaxSpeed", 10.0, 0.0, 1_000_000.0);
+
     private static final ModConfigSpec.IntValue CONFINED_SPAWNER_XP_CAPACITY = BUILDER
             .comment("The liquid experience a Confined Spawner's tank holds, in mb. Experience made while it is full is lost")
             .defineInRange("confinedSpawnerXpCapacity", 16_000, 0, Integer.MAX_VALUE);
@@ -1350,6 +1354,7 @@ public final class NTConfig {
     public static double crystalGrowthPurity = 2.0;
     public static int confinedSpawnerPowerPerTick = 50;
     public static int confinedSpawnerPowerBuffer = 500;
+    public static double confinedSpawnerMaxSpeed = 10.0;
     public static int confinedSpawnerXpCapacity = 16_000;
     public static int confinedSpawnerXpRatio = 20;
     public static List<String> confinedSpawnerXpFluids = List.of("nautec:experience_algae");
@@ -1791,6 +1796,7 @@ public final class NTConfig {
         crystalGrowthPurity = value(CRYSTAL_GROWTH_PURITY);
         confinedSpawnerPowerPerTick = value(CONFINED_SPAWNER_POWER_PER_TICK);
         confinedSpawnerPowerBuffer = value(CONFINED_SPAWNER_POWER_BUFFER);
+        confinedSpawnerMaxSpeed = value(CONFINED_SPAWNER_MAX_SPEED);
         confinedSpawnerXpCapacity = value(CONFINED_SPAWNER_XP_CAPACITY);
         confinedSpawnerXpRatio = value(CONFINED_SPAWNER_XP_RATIO);
         confinedSpawnerXpFluids = List.copyOf(value(CONFINED_SPAWNER_XP_FLUIDS));

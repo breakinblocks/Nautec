@@ -22,6 +22,7 @@ import com.breakinblocks.nautec.content.spawner.SpawnerFilterEntry;
 import com.breakinblocks.nautec.content.spawner.SpawnerLootSimulator;
 import com.breakinblocks.nautec.content.spawner.SpawnerSettings;
 import com.breakinblocks.nautec.registries.NTBlockEntityTypes;
+import com.breakinblocks.nautec.utils.BeamOverclock;
 import it.unimi.dsi.fastutil.Pair;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectSet;
@@ -85,6 +86,7 @@ public class ConfinedSpawnerBlockEntity extends LaserBlockEntity implements Menu
     private final SpawnerLootSimulator simulator = new SpawnerLootSimulator();
     private final ObjectArrayList<ItemStack> cycleDrops = new ObjectArrayList<>();
     private int cycleExperience;
+    private final BeamOverclock overclock = new BeamOverclock();
 
     private int bufferedPower;
     private int progress;
@@ -171,6 +173,21 @@ public class ConfinedSpawnerBlockEntity extends LaserBlockEntity implements Menu
     }
 
     @Override
+    public int getRequiredPower() {
+        return NTConfig.confinedSpawnerPowerPerTick;
+    }
+
+    @Override
+    public float beamSpeed() {
+        if (getPower() <= 0) {
+            return 0F;
+        }
+        float speed = Math.max(1F, super.beamSpeed());
+        double max = NTConfig.confinedSpawnerMaxSpeed;
+        return max > 0 ? Math.max(1F, Math.min(speed, (float) max)) : speed;
+    }
+
+    @Override
     public Set<Direction> getLaserInputs() {
         return ObjectSet.of(Direction.values());
     }
@@ -198,6 +215,7 @@ public class ConfinedSpawnerBlockEntity extends LaserBlockEntity implements Menu
         this.displayEntity = null;
         this.displayEntityFailed = false;
         this.simulator.clear();
+        this.overclock.reset();
         this.progress = 0;
         this.cycleLength = 0;
         setChanged();
@@ -287,9 +305,11 @@ public class ConfinedSpawnerBlockEntity extends LaserBlockEntity implements Menu
             if (cycleLength <= 0) {
                 cycleLength = settings.nextDelay(random);
             }
-            if (++progress >= cycleLength) {
-                progress = 0;
+            progress += overclock.advance(Math.max(1F, beamSpeed()));
+            if (progress >= cycleLength) {
+                int extra = progress - cycleLength;
                 cycleLength = settings.nextDelay(random);
+                progress = Math.min(extra, cycleLength - 1);
                 runCycle(serverLevel, random);
             }
         } else if (ticksSinceRun < ACTIVE_WINDOW) {

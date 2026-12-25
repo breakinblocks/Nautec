@@ -1142,7 +1142,7 @@
   "nautec.confined_spawner.blacklist": "黑名单",
   "nautec.confined_spawner.blacklist.desc": "不产生匹配过滤器的掉落物",
   "nautec.confined_spawner.cycle": "下一次刷取：%s%%",
-  "nautec.confined_spawner.cycle.desc": "每个周期的耗时与刷怪笼的刷取延迟一致",
+  "nautec.confined_spawner.cycle.desc": "每个周期的耗时为刷怪笼的刷取延迟，更强的光束可缩短耗时",
   "nautec.confined_spawner.filter": "筛选器",
   "nautec.confined_spawner.filter.clear": "空光标点击以清除",
   "nautec.confined_spawner.filter.cycle": "右击以循环切换标签",

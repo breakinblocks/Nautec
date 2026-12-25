@@ -1177,7 +1177,7 @@ public class EnUsProvider extends LanguageProvider {
         add("nautec.confined_spawner.status.no_mob.desc", "The confined spawner has no mob set");
         add("nautec.confined_spawner.status.filtered.desc", "The whitelist is empty, so nothing can be made");
         add("nautec.confined_spawner.power_source", "Receives laser power through any face");
-        add("nautec.confined_spawner.cycle.desc", "Each cycle takes as long as the spawner's spawn delay");
+        add("nautec.confined_spawner.cycle.desc", "Each cycle takes the spawner's spawn delay. A stronger beam shortens it");
         add("nautec.confined_spawner.filter.right_click", "Right-click with an item to filter by its tags");
         add("nautec.confined_spawner.power", "AP: %s / %s");
         add("nautec.emitter.status", "%s/%s machines linked, %s FE/t, %s FE stored. Owner: %s");
