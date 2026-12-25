@@ -32,7 +32,8 @@ public class BlockTagProvider extends BlockTagsProvider {
         tag(NTTags.Blocks.CULTIVATOR_CLUSTERS)
                 .add(RegistryKeys.block(Blocks.AMETHYST_CLUSTER), RegistryKeys.block(NTBlocks.PRISMARINE_CLUSTER.get()))
                 .addOptionalTag(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "clusters")))
-                .addOptional(optionalBlock("ae2:quartz_cluster"));
+                .addOptional(optionalBlock("ae2:quartz_cluster"))
+                .addOptional(optionalBlock("extendedae:entro_cluster"));
         tag(NTTags.Blocks.CULTIVATOR_SOURCES)
                 .add(RegistryKeys.block(Blocks.BUDDING_AMETHYST), RegistryKeys.block(NTBlocks.BUDDING_PRISMARINE.get()))
                 .addOptionalTag(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "budding_blocks")))

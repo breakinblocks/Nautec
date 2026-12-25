@@ -790,7 +790,7 @@
   "nautec.confined_spawner.blacklist": "Lista de bloqueio",
   "nautec.confined_spawner.blacklist.desc": "Itens deixados que correspondem a um filtro nunca são produzidos",
   "nautec.confined_spawner.cycle": "Próxima geração: %s%%",
-  "nautec.confined_spawner.cycle.desc": "Cada ciclo dura o mesmo tempo que o intervalo de geração do gerador",
+  "nautec.confined_spawner.cycle.desc": "Cada ciclo dura o intervalo de geração do gerador. Um feixe mais forte o encurta",
   "nautec.confined_spawner.filter": "Filtro",
   "nautec.confined_spawner.filter.clear": "Clique com a mão vazia para limpar",
   "nautec.confined_spawner.filter.cycle": "Clique com o botão direito para alternar entre suas etiquetas",

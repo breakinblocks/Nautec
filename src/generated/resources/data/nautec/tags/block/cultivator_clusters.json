@@ -9,6 +9,10 @@
     {
       "id": "ae2:quartz_cluster",
       "required": false
+    },
+    {
+      "id": "extendedae:entro_cluster",
+      "required": false
     }
   ]
 }

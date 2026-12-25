@@ -16,7 +16,7 @@ navigation:
 
 **速度乘数 = (光束功率 ÷ 所需功率)的平方根。**
 
-四倍功率可让机器两倍速运转。九倍功率对应三倍速。乘数没有上限，但随着乘数不断增加相同量，所需的功率会越来越多。
+四倍功率可让机器两倍速运转。九倍功率对应三倍速。默认只有约束刷怪笼的乘数有上限，但随着乘数不断增加相同量，所需的功率会越来越多。
 
 | 光束，以所需功率倍数计 | 速度       |
 | ---------------------- | ---------- |
@@ -51,6 +51,7 @@ navigation:
 | [工业生物反应机](nautec:aquatic_biology/industrial_bio_reactor.md) | 100 AP，每个菌落追加50，再乘以升级乘数  | 产出量                                                        |
 | [强化站](nautec:laser_augmentation/augmentation_station.md)        | 每个用到的扩展单元25 AP                 | 最慢扩展单元植入强化件的速度                                  |
 | [潜水器停靠坞](nautec:submarine/submarine_dock.md)                 | 20 AP                                   | 为停靠潜水器充能的速度                                        |
+| [约束刷怪笼](nautec:laser_chemistry/confined_spawner.md)           | 50 AP，不足时脉冲式运转                 | 刷取周期，最高×10                                             |
 | [深海排水口](nautec:laser_chemistry/drain.md)                      | 大于20 AP                               | 每秒盐水泵送量，与光束功率成正比                              |
 | [渗透滤水机](nautec:laser_chemistry/osmosis_filter.md)             | 无                                      | 每40 AP令水产量翻倍                                           |
 
@@ -72,4 +73,4 @@ Jade能显示所有这些机器的速度，同时给出它收到的光束和它�
 
 ## <Color id="gold">给整合包作者</Color>
 
-`config/nautec-common.toml`中的`beamOverclock`可关闭加速；关闭后即便功率超过阈值，机器的运转速度也不会加快。`beamOverclockMaxSpeed`可用于设置速度乘数上限，0代表没有上限。深海排水口有独立的设置，详见其页面。
+`config/nautec-common.toml`中的`beamOverclock`可关闭加速；关闭后即便功率超过阈值，机器的运转速度也不会加快。`beamOverclockMaxSpeed`可用于设置速度乘数上限，0代表没有上限。`confinedSpawnerMaxSpeed`是约束刷怪笼单独的上限，默认为10。深海排水口有独立的设置，详见其页面。
