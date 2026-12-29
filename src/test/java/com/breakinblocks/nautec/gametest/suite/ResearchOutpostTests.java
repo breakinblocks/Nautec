@@ -59,6 +59,10 @@ public final class ResearchOutpostTests {
             helper.assertTrue(level.getBlockState(piece.world(15, 2, 8)).is(Blocks.WATER), rotation + ": the lab corridor is open");
             helper.assertTrue(level.getBlockState(piece.world(22, 2, 15)).is(Blocks.WATER), rotation + ": the storage corridor is open");
             helper.assertTrue(level.getBlockState(piece.world(8, 2, 15)).is(Blocks.WATER), rotation + ": the power corridor is open");
+            for (BlockPos source : new BlockPos[]{piece.world(13, 1, 3), piece.world(27, 1, 17), piece.world(3, 1, 13)}) {
+                helper.assertTrue(level.getBlockState(source).is(NTBlocks.BUDDING_PRISMARINE.get()), rotation + ": missing Budding Prismarine at " + source);
+                helper.assertTrue(level.getBlockState(source.above()).is(Blocks.WATER), rotation + ": no room for growth above " + source);
+            }
             helper.assertFalse(level.getBlockState(piece.world(15, -1, 15)).isAir(), rotation + ": a foundation holds it up");
         } finally {
             clear(level, piece.getBoundingBox());
@@ -69,6 +73,8 @@ public final class ResearchOutpostTests {
         r.add("worldgen/research_outpost_builds_every_room", 40, helper -> {
             check(helper, Rotation.NONE);
             check(helper, Rotation.CLOCKWISE_90);
+            check(helper, Rotation.CLOCKWISE_180);
+            check(helper, Rotation.COUNTERCLOCKWISE_90);
             helper.succeed();
         });
 
