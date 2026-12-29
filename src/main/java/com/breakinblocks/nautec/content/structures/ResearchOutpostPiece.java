@@ -303,6 +303,11 @@ public class ResearchOutpostPiece extends StructurePiece {
             set(15, 1, 1, Blocks.CAULDRON.defaultBlockState());
             container(17, 1, 1, chest(Direction.SOUTH), NTLootTables.RESEARCH_OUTPOST);
 
+            BlockState buddingPrismarine = NTBlocks.BUDDING_PRISMARINE.get().defaultBlockState();
+            set(13, 1, 3, buddingPrismarine);
+            set(27, 1, 17, buddingPrismarine);
+            set(3, 1, 13, buddingPrismarine);
+
             container(29, 1, 13, crate(), NTLootTables.CRATE);
             container(29, 1, 17, crate(), NTLootTables.CRATE);
             if (roll(29, 2, 13, 8, 2) == 0) {

@@ -26,6 +26,7 @@ navigation:
 要带走什么：
 
 * 石拱中央的<ItemLink id="aquatic_catalyst"/>。破坏它，它会掉落为物品，这样可以在尝试合成催化器前就拿到一个。
+* 石拱的一根柱子上嵌着一块<ItemLink id="budding_prismarine"/>，会发出微光。用带有精准采集的镐可将其完整带走，普通挖掘则会掉落碎片。
 * 石拱底部沙砾中埋着的<ItemLink id="rusty_crate"/>。破坏它可连带其中的战利品一起搬走，这之后需用[蚀刻酸](etching.md)清理。
 * 沙砾中混着些许可疑的沙砾。刷扫可获得金粒、海晶石、海晶石激光中继器、一个<ItemLink id="burnt_coil"/>、或一个<ItemLink id="atlantic_gold_nugget"/>。
 
@@ -66,6 +67,7 @@ navigation:
 
 * 枢纽处讲台上的研究日志。共有四份，均来自站点研究团队，分别记述了热液喷口、发光洞穴、海沟和门径。
 * 装有实验室用品的箱子和木桶：培养皿、玻璃试管、压缩空气瓶、海蓝钢混合物、可回收部件，有时还会有一个潜水器模块、一个<ItemLink id="diving_helmet"/>或一颗海洋之心。
+* 实验室、储藏室和供能室各有一块<ItemLink id="budding_prismarine"/>，共三块。
 * 枢纽和储藏室中生锈的板条箱。
 * 枢纽门道处的<ItemLink id="pressure_hatch"/>。用镐挖下带走，参见[水下基地](underwater_bases.md)。
 

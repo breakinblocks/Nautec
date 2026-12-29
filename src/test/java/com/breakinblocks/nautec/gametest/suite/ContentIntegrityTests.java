@@ -40,6 +40,8 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -180,6 +182,17 @@ public final class ContentIntegrityTests {
                 if (structures.get(key).isEmpty()) {
                     helper.fail("Structure " + name + " did not load. The shared NTJigsawStructure codec must keep the "
                             + "same field names as the three original copies, or existing worlds lose their structures.");
+                }
+                StructureTemplate template = helper.getLevel().getStructureManager().get(Nautec.rl(name))
+                        .orElseThrow(() -> helper.assertionException("Missing structure template " + name));
+                StructurePlaceSettings settings = new StructurePlaceSettings();
+                List<StructureTemplate.StructureBlockInfo> sources = template.filterBlocks(BlockPos.ZERO, settings, NTBlocks.BUDDING_PRISMARINE.get());
+                helper.assertValueEqual(sources.size(), name.equals("ruins_1") ? 1 : 0, "Budding Prismarine count in " + name);
+                for (StructureTemplate.StructureBlockInfo source : sources) {
+                    helper.assertTrue(template.filterBlocks(BlockPos.ZERO, settings, Blocks.WATER).stream()
+                                    .anyMatch(water -> water.pos().distManhattan(source.pos()) == 1
+                                            && BuddingPrismarineBlock.canClusterGrowAtState(water.state())),
+                            "Budding Prismarine in " + name + " needs an exposed face for growth");
                 }
             }
 
