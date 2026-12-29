@@ -27,6 +27,7 @@ What to take:
 
 * The <ItemLink id="aquatic_catalyst"/> seated in the arch. Mine it and it take it as a jumping on point to the mod. Later you will be able to craft them but this will get you started.
 
+* One <ItemLink id="budding_prismarine"/> block in a pillar of the arch. Look for its faint glow. Use Silk Touch to take the block home or mine it normally for shards.
 * A <ItemLink id="rusty_crate"/> buried in the gravel at the foot of the arch. Break it and take it away with its loot inside, then clean it in [Etching Acid](etching.md).
 * Suspicious Gravel mixed into that gravel. Brush it for gold nuggets, prismarine, Prismarine Laser Relays, a <ItemLink id="burnt_coil"/>, or an <ItemLink id="atlantic_gold_nugget"/>.
 
@@ -67,6 +68,7 @@ What to take:
 
 * A Research Log on the lectern in the hub. There are four, each a few pages from the crew about the vents, the glowing caves, the trench, and the gateways.
 * Chests and a barrel with lab supplies: Petri Dishes, Glass Vials, Air Bottles, Aquarine Steel Compound, salvage parts, and now and then a submarine module, a <ItemLink id="diving_helmet"/>, or a Heart of the Sea.
+* Three <ItemLink id="budding_prismarine"/> blocks, one each in the lab, storage room, and power room.
 * Rusty Crates in the hub and the storage room.
 * The <ItemLink id="pressure_hatch"/> in the hub's doorway. Mine it with a pickaxe for your own [Underwater Bases](underwater_bases.md).
 
