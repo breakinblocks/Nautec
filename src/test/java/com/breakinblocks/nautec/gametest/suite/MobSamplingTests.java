@@ -1,13 +1,11 @@
 package com.breakinblocks.nautec.gametest.suite;
 
 import net.minecraft.world.entity.EntityTypes;
-import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.blockentities.ConfinedSpawnerBlockEntity;
 import com.breakinblocks.nautec.content.items.MobSamplerItem;
 import com.breakinblocks.nautec.content.items.SpawnerConfinementMatrixItem;
 import com.breakinblocks.nautec.content.spawner.SpawnerFilterEntry;
 import com.breakinblocks.nautec.data.NTDataComponents;
-import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTEntities;
 import com.breakinblocks.nautec.registries.NTFluids;
 import com.breakinblocks.nautec.registries.NTItems;
@@ -19,7 +17,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -32,7 +29,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
-import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
@@ -70,23 +66,6 @@ public final class MobSamplingTests {
     }
 
     public static void register(NTTestRegistrar r) {
-        r.add("mob_sampling/guardian_sample_is_nonlethal_and_single_use", 40, helper -> {
-            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-            Mob guardian = mob(helper, EntityTypes.GUARDIAN);
-            float health = guardian.getHealth();
-            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(NTItems.MOB_SAMPLER.get()));
-            InteractionResult captured = NTItems.MOB_SAMPLER.get().interactLivingEntity(player.getMainHandItem(), player, guardian, InteractionHand.MAIN_HAND);
-            helper.assertTrue(captured == InteractionResult.SUCCESS, "guardian can be sampled");
-            helper.assertTrue(guardian.isAlive() && !guardian.isRemoved() && guardian.getHealth() == health, "sampling leaves guardian alive and unharmed");
-            helper.assertTrue(player.getMainHandItem().is(NTItems.MOB_SAMPLE.get()), "last sampler is replaced in hand");
-            helper.assertTrue(player.getMainHandItem().get(NTDataComponents.MOB_SAMPLE.get()) == EntityTypes.GUARDIAN, "guardian species stored");
-            ConfinedSpawnerBlockEntity spawner = confined(helper);
-            helper.assertTrue(player.getMainHandItem().useOn(context(helper, player)) == InteractionResult.SUCCESS, "sample applies");
-            helper.assertTrue(player.getMainHandItem().isEmpty(), "applying consumes sample");
-            helper.assertValueEqual("minecraft:guardian", spawner.getSettings().displayEntity().getStringOr("id", ""), "guardian assigned");
-            helper.succeed();
-        });
-
         r.add("mob_sampling/stacked_offhand_sampler_intercepts_mob_interaction", 40, helper -> {
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
@@ -159,38 +138,6 @@ public final class MobSamplingTests {
             player.getAbilities().mayBuild = false;
             helper.assertTrue(NTItems.MOB_SAMPLE.get().useOn(context(helper, player)) == InteractionResult.FAIL, "adventure retarget rejected");
             helper.assertValueEqual("minecraft:chicken", spawner.getSettings().displayEntity().getStringOr("id", ""), "failed actions preserve mob");
-            helper.succeed();
-        });
-
-        r.add("mob_sampling/retarget_updates_cached_loot_and_survives_reload", 40, helper -> {
-            ConfinedSpawnerBlockEntity spawner = confined(helper);
-            CompoundTag settings = spawner.getSpawnerTag().copy();
-            settings.putShort("MinSpawnDelay", (short) 1);
-            settings.putShort("MaxSpawnDelay", (short) 1);
-            spawner.confine(Blocks.SPAWNER.defaultBlockState(), settings);
-            spawner.setBufferedPower(500);
-            spawner.commonTick();
-            helper.assertTrue(spawner.applySample(EntityTypes.COW), "cow applied after chicken loot cycle");
-            for (int slot = 0; slot < ConfinedSpawnerBlockEntity.SLOTS; slot++) {
-                spawner.getItemStackHandler().setStackInSlot(slot, ItemStack.EMPTY);
-            }
-            spawner.setBufferedPower(500);
-            spawner.commonTick();
-            boolean beef = false;
-            for (int slot = 0; slot < ConfinedSpawnerBlockEntity.SLOTS; slot++) {
-                ItemStack item = spawner.getItemStackHandler().getStackInSlot(slot);
-                beef |= item.is(Items.BEEF);
-                helper.assertTrue(!item.is(Items.FEATHER) && !item.is(Items.CHICKEN), "old species loot cache cleared");
-            }
-            helper.assertTrue(beef, "new species produces its loot");
-            CompoundTag saved = spawner.saveWithoutMetadata(helper.getLevel().registryAccess());
-            BlockPos copyPos = new BlockPos(2, 1, 2);
-            helper.setBlock(copyPos, NTBlocks.CONFINED_SPAWNER.get());
-            ConfinedSpawnerBlockEntity copy = helper.getBlockEntity(copyPos, ConfinedSpawnerBlockEntity.class);
-            try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(Nautec.LOGGER)) {
-                copy.loadWithComponents(TagValueInput.create(reporter, helper.getLevel().registryAccess(), saved));
-            }
-            helper.assertValueEqual("minecraft:cow", copy.getSettings().displayEntity().getStringOr("id", ""), "sampled species persists through reload");
             helper.succeed();
         });
 

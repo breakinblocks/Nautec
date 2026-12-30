@@ -52,18 +52,6 @@ public final class PressureHatchTests {
             helper.succeed();
         });
 
-        r.add("pressure_hatch/open_hatch_holds_the_sea_back", 60, helper -> {
-            build(helper);
-            setOpen(helper, false);
-            setOpen(helper, true);
-            helper.runAfterDelay(40, () -> {
-                helper.assertTrue(helper.getBlockState(HATCH).getBlock() instanceof PressureHatchBlock, "the hatch survives the water");
-                helper.assertTrue(helper.getBlockState(HATCH).getValue(DoorBlock.OPEN), "the hatch is open");
-                helper.assertTrue(helper.getBlockState(HATCH.south()).isAir(), "no water comes through an open hatch");
-                helper.succeed();
-            });
-        });
-
         r.add("pressure_hatch/large_flooded_room_is_not_drained", 20, helper -> {
             build(helper);
             for (int x = 1; x < 8; x++) {

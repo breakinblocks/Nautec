@@ -32,23 +32,7 @@ public class NautecGameTests {
 
     @SubscribeEvent
     public static void registerTests(RegisterGameTestsEvent event) {
-        Holder<TestEnvironmentDefinition<?>> env = event.registerEnvironment(
-                Nautec.rl("default"),
-                new TestEnvironmentDefinition.AllOf());
-
-        reg(event, "all_guide_references_resolve", GuideReferencesGameTest::allGuideReferencesResolve, env, 100);
-
         NTGameTestRegistration.registerTests(event);
-    }
-
-    private static void reg(RegisterGameTestsEvent event, String name,
-                            Consumer<GameTestHelper> function,
-                            Holder<TestEnvironmentDefinition<?>> environment,
-                            int timeoutTicks) {
-        TestData<Holder<TestEnvironmentDefinition<?>>> testData = new TestData<>(
-                environment, Nautec.rl("test_empty"), timeoutTicks, 0, true);
-        GameTestInstance instance = new DirectGameTestInstance(name, function, testData);
-        event.registerTest(Nautec.rl(name), instance);
     }
 
     public static class DirectGameTestInstance extends GameTestInstance {

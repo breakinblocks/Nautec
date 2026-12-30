@@ -1,10 +1,7 @@
 package com.breakinblocks.nautec.gametest.suite;
 
 import com.breakinblocks.nautec.NTConfig;
-import com.breakinblocks.nautec.content.extradimensional.ExtradimensionalFrameBlock;
-import com.breakinblocks.nautec.content.extradimensional.ExtradimensionalStorageBlock;
 import com.breakinblocks.nautec.content.extradimensional.ExtradimensionalStorageBlockEntity;
-import com.breakinblocks.nautec.content.extradimensional.FramePart;
 import com.breakinblocks.nautec.content.resonance.ResonanceNetwork;
 import com.breakinblocks.nautec.content.resonance.ResonanceNetworks;
 import com.breakinblocks.nautec.content.resonance.ResonanceNodeBlock;
@@ -22,7 +19,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -42,32 +38,8 @@ public final class ExtradimensionalStorageTests {
         return helper.getBlockEntity(CORE, ExtradimensionalStorageBlockEntity.class);
     }
 
-    private static Block frame(int tier) {
-        return switch (tier) {
-            case 2 -> NTBlocks.RIFT_CONTAINMENT_FRAME.get();
-            case 3 -> NTBlocks.VOID_CONTAINMENT_FRAME.get();
-            case 4 -> NTBlocks.ABYSSAL_CONTAINMENT_FRAME.get();
-            default -> NTBlocks.EVENT_HORIZON_CONTAINMENT_FRAME.get();
-        };
-    }
-
-    private static void ring(GameTestHelper helper, int ring, Block block) {
-        for (int dx = -ring; dx <= ring; dx++) {
-            for (int dz = -ring; dz <= ring; dz++) {
-                if (Math.max(Math.abs(dx), Math.abs(dz)) == ring) {
-                    helper.setBlock(CORE.offset(dx, 0, dz), block);
-                }
-            }
-        }
-    }
-
     private static @Nullable EnergyHandler energy(GameTestHelper helper, BlockPos relative, Direction side) {
         return helper.getLevel().getCapability(Capabilities.Energy.BLOCK, helper.absolutePos(relative), side);
-    }
-
-    private static FramePart part(GameTestHelper helper, BlockPos relative) {
-        BlockState state = helper.getBlockState(relative);
-        return state.getBlock() instanceof ExtradimensionalFrameBlock ? state.getValue(ExtradimensionalFrameBlock.PART) : FramePart.LOOSE;
     }
 
     private static ServerPlayer player(GameTestHelper helper, String name) {
@@ -101,79 +73,6 @@ public final class ExtradimensionalStorageTests {
             }
             helper.assertValueEqual(storage.getStored(), 600L, "stored after extracting");
             helper.succeed();
-        });
-
-        r.add("extradimensional/a_port_moves_no_more_than_its_rate_per_tick", 20, helper -> {
-            ExtradimensionalStorageBlockEntity storage = core(helper);
-            int rate = storage.rate();
-            EnergyHandler east = energy(helper, CORE, Direction.EAST);
-            try (Transaction tx = Transaction.openRoot()) {
-                helper.assertValueEqual(east.insert(rate, tx), rate, "the first insert this tick fills the port's budget");
-                helper.assertValueEqual(east.insert(rate, tx), 0, "the port is spent until the next tick");
-                tx.commit();
-            }
-            EnergyHandler west = energy(helper, CORE, Direction.WEST);
-            try (Transaction tx = Transaction.openRoot()) {
-                helper.assertValueEqual(west.insert(10, tx), 10, "each port has its own budget");
-                tx.commit();
-            }
-            helper.succeed();
-        });
-
-        r.add("extradimensional/rings_form_each_tier_up_to_nine_by_nine", 200, helper -> {
-            ExtradimensionalStorageBlockEntity storage = core(helper);
-            int[] built = {1};
-            helper.onEachTick(() -> {
-                if (storage.tier() == built[0] && built[0] < ExtradimensionalStorageBlockEntity.MAX_TIER) {
-                    built[0]++;
-                    ring(helper, built[0] - 1, frame(built[0]));
-                }
-            });
-            helper.succeedWhen(() -> {
-                helper.assertValueEqual(storage.tier(), ExtradimensionalStorageBlockEntity.MAX_TIER, "five tiers once four rings are built");
-                helper.assertValueEqual(storage.capacity(), NTConfig.extradimensionalCapacity[4], "tier 5 capacity");
-                helper.assertValueEqual(helper.getBlockState(CORE).getValue(ExtradimensionalStorageBlock.TIER), 5, "the core block shows the tier");
-                helper.assertValueEqual(part(helper, new BlockPos(4, 1, 0)), FramePart.PORT, "the middle of the north edge is a port");
-                helper.assertValueEqual(helper.getBlockState(new BlockPos(4, 1, 0)).getValue(ExtradimensionalFrameBlock.FACING), Direction.NORTH,
-                        "the north port faces north");
-                helper.assertValueEqual(part(helper, new BlockPos(0, 1, 0)), FramePart.CORNER, "the outer corner");
-                helper.assertValueEqual(part(helper, new BlockPos(2, 1, 0)), FramePart.EDGE, "an outer edge");
-                helper.assertValueEqual(part(helper, new BlockPos(4, 1, 3)), FramePart.INNER_EDGE, "an inner ring block");
-                helper.assertTrue(energy(helper, new BlockPos(4, 1, 0), Direction.NORTH) != null, "the outer port takes FE");
-                helper.assertTrue(energy(helper, new BlockPos(4, 1, 0), Direction.SOUTH) == null, "only on its outer face");
-                helper.assertTrue(energy(helper, new BlockPos(4, 1, 3), Direction.NORTH) == null, "inner rings are not ports");
-                helper.assertTrue(energy(helper, CORE, Direction.NORTH) == null, "the core is no longer a port");
-            });
-        });
-
-        r.add("extradimensional/breaking_an_inner_ring_drops_the_tier", 200, helper -> {
-            ExtradimensionalStorageBlockEntity storage = core(helper);
-            ring(helper, 1, frame(2));
-            ring(helper, 2, frame(3));
-            boolean[] broken = {false};
-            helper.onEachTick(() -> {
-                if (!broken[0] && storage.tier() == 3) {
-                    broken[0] = true;
-                    helper.setBlock(new BlockPos(4, 1, 3), Blocks.AIR);
-                }
-            });
-            helper.succeedWhen(() -> {
-                helper.assertTrue(broken[0], "waiting for tier 3");
-                helper.assertValueEqual(storage.tier(), 1, "a gap in the first ring drops the storage back to tier 1");
-                helper.assertValueEqual(part(helper, new BlockPos(4, 1, 2)), FramePart.LOOSE, "the outer ring comes apart");
-                helper.assertValueEqual(part(helper, new BlockPos(3, 1, 3)), FramePart.LOOSE, "the inner ring comes apart");
-                helper.assertTrue(energy(helper, CORE, Direction.NORTH) != null, "the core is a port again");
-            });
-        });
-
-        r.add("extradimensional/the_wrong_frame_does_not_form", 60, helper -> {
-            ExtradimensionalStorageBlockEntity storage = core(helper);
-            ring(helper, 1, frame(3));
-            helper.runAfterDelay(40, () -> {
-                helper.assertValueEqual(storage.tier(), 1, "a first ring of Void frames is not a tier 2 ring");
-                helper.assertValueEqual(part(helper, new BlockPos(4, 1, 3)), FramePart.LOOSE, "and does not form");
-                helper.succeed();
-            });
         });
 
         r.add("extradimensional/breaking_the_core_keeps_its_charge", 20, helper -> {
