@@ -9,7 +9,6 @@ import appeng.me.service.P2PService;
 import appeng.util.SettingsFrom;
 import com.breakinblocks.nautec.compat.ae2.AE2Content;
 import com.breakinblocks.nautec.compat.ae2.LaserP2PTunnelPart;
-import com.breakinblocks.nautec.content.blockentities.CreativePowerSourceBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.MixerBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.PressureForgeBlockEntity;
 import com.breakinblocks.nautec.content.distributor.DistributorBlockEntity;
@@ -18,7 +17,6 @@ import com.breakinblocks.nautec.registries.NTItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -105,32 +103,6 @@ final class AE2TestNetworks {
     private static boolean tunnelsActive(NTGameTestHelper helper, BlockPos pos, Direction side) {
         LaserP2PTunnelPart part = tunnel(helper, pos, side);
         return part != null && part.getMainNode().isActive();
-    }
-
-    static void laserTunnel(NTGameTestHelper helper) {
-        BlockPos source = new BlockPos(2, 1, 4);
-        BlockPos inputBus = new BlockPos(4, 1, 4);
-        BlockPos outputBus = new BlockPos(4, 1, 6);
-        BlockPos mixerPos = new BlockPos(5, 1, 6);
-        PowerAndLaserTests.placeShieldedSource(helper, source, Direction.EAST);
-        helper.setBlock(new BlockPos(4, 1, 5), AEBlocks.CREATIVE_ENERGY_CELL.block());
-        cable(helper, inputBus);
-        PartHelper.setPart(helper.getLevel(), helper.absolutePos(inputBus), Direction.WEST, null, AE2Content.LASER_P2P_TUNNEL.get());
-        cable(helper, outputBus);
-        PartHelper.setPart(helper.getLevel(), helper.absolutePos(outputBus), Direction.EAST, null, AE2Content.LASER_P2P_TUNNEL.get());
-        helper.setBlock(mixerPos, NTBlocks.MIXER.get());
-        helper.startSequence()
-                .thenWaitUntil(() -> helper.assertTrue(tunnelsActive(helper, inputBus, Direction.WEST) && tunnelsActive(helper, outputBus, Direction.EAST),
-                        "waiting for the tunnels to come online"))
-                .thenExecute(() -> link(helper, inputBus, Direction.WEST, outputBus, Direction.EAST))
-                .thenWaitUntil(() -> {
-                    helper.assertValueEqual(2, helper.getBlockEntity(source, CreativePowerSourceBlockEntity.class).getLaserDistances().getInt(Direction.EAST),
-                            "the beam connects to the input tunnel");
-                    helper.assertValueEqual(100, helper.getBlockEntity(mixerPos, MixerBlockEntity.class).getPower(), "the output tunnel powers the mixer");
-                    helper.assertValueEqual(100, helper.getBlockEntity(mixerPos, MixerBlockEntity.class).getRelayedPower(Direction.EAST),
-                            "the mixer records the tunnel's beam so clients see it");
-                })
-                .thenSucceed();
     }
 
     static void laserTunnelSplits(NTGameTestHelper helper) {

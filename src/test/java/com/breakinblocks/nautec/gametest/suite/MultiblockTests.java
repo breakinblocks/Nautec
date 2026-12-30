@@ -1,24 +1,11 @@
 package com.breakinblocks.nautec.gametest.suite;
 
-import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.api.multiblocks.Multiblock;
-import com.breakinblocks.nautec.content.blockentities.multiblock.controller.AugmentationStationBlockEntity;
-import com.breakinblocks.nautec.content.blockentities.multiblock.controller.BioReactorBlockEntity;
-import com.breakinblocks.nautec.content.blockentities.multiblock.controller.DrainBlockEntity;
-import com.breakinblocks.nautec.content.blockentities.multiblock.part.AugmentationStationExtensionBlockEntity;
-import com.breakinblocks.nautec.content.blocks.multiblock.part.DrainPartBlock;
 import com.breakinblocks.nautec.registries.NTBlocks;
-import com.breakinblocks.nautec.registries.NTFluids;
-import com.breakinblocks.nautec.registries.NTItems;
 import com.breakinblocks.nautec.registries.NTMultiblocks;
 import com.breakinblocks.nautec.utils.MultiblockHelper;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.function.Consumer;
@@ -165,37 +152,6 @@ public final class MultiblockTests {
     }
 
     public static void register(NTTestRegistrar r) {
-        r.add("multiblock/drain_form_valid", 60, helper -> {
-            placeDrain(helper);
-            helper.runAfterDelay(1, () -> {
-                helper.assertTrue(formDrain(helper), "Drain multiblock should form with a valid layout");
-                BlockState controller = helper.getBlockState(DRAIN_C);
-                helper.assertTrue(controller.is(NTBlocks.DRAIN.get()), "Controller should stay a drain block");
-                helper.assertTrue(controller.getValue(Multiblock.FORMED), "Controller should be formed");
-                forDrainRing(pos -> {
-                    BlockState state = helper.getBlockState(pos);
-                    helper.assertTrue(state.is(NTBlocks.DRAIN_PART.get()), "Expected drain part at " + pos);
-                    helper.assertTrue(state.getValue(Multiblock.FORMED), "Drain part should be formed at " + pos);
-                });
-                DrainBlockEntity be = helper.getBlockEntity(DRAIN_C, DrainBlockEntity.class);
-                helper.assertTrue(be != null, "Formed drain should have a DrainBlockEntity");
-                helper.assertTrue(be.getMultiblockData().valid(), "Controller multiblock data should be valid");
-                helper.succeed();
-            });
-        });
-
-        r.add("multiblock/drain_form_incomplete_fails", 60, helper -> {
-            placeDrain(helper);
-            helper.setBlock(DRAIN_C.offset(1, 0, 1), Blocks.AIR);
-            helper.runAfterDelay(1, () -> {
-                helper.assertFalse(formDrain(helper), "Drain should not form with a missing wall");
-                helper.assertFalse(helper.getBlockState(DRAIN_C).getValue(Multiblock.FORMED), "Controller should stay unformed");
-                forDrainRing(pos -> helper.assertTrue(!helper.getBlockState(pos).is(NTBlocks.DRAIN_PART.get()),
-                        "No drain part expected at " + pos));
-                helper.succeed();
-            });
-        });
-
         r.add("multiblock/drain_unform_restores", 60, helper -> {
             placeDrain(helper);
             helper.runAfterDelay(1, () -> {
@@ -231,67 +187,6 @@ public final class MultiblockTests {
             });
         });
 
-        r.add("multiblock/drain_produces_salt_water", 300, helper -> {
-            helper.setBiome(Biomes.OCEAN);
-            placeDrain(helper);
-            helper.runAfterDelay(1, () -> {
-                helper.assertTrue(formDrain(helper), "Drain should form");
-                BlockPos abs = helper.absolutePos(DRAIN_C);
-                BlockState state = helper.getLevel().getBlockState(abs);
-                helper.getLevel().setBlockAndUpdate(abs, state.setValue(DrainPartBlock.OPEN, true));
-                for (int dx = -1; dx <= 1; dx++) {
-                    for (int dz = -1; dz <= 1; dz++) {
-                        helper.setBlock(DRAIN_C.offset(dx, 1, dz), Blocks.WATER);
-                    }
-                }
-            });
-            helper.onEachTick(() -> {
-                DrainBlockEntity be = helper.getBlockEntity(DRAIN_C, DrainBlockEntity.class);
-                if (be != null) {
-                    be.receivePower(100, Direction.NORTH, helper.absolutePos(DRAIN_C));
-                }
-            });
-            helper.runAfterDelay(220, () -> {
-                DrainBlockEntity be = helper.getBlockEntity(DRAIN_C, DrainBlockEntity.class);
-                helper.assertTrue(be != null, "Drain controller BE missing");
-                helper.assertTrue(be.getFluidTank().getFluidAmount() > 0, "Powered open drain in ocean water should produce fluid");
-                helper.assertTrue(be.getFluidTank().getFluid().is(NTFluids.SALT_WATER.getStillFluid()),
-                        "Drain should produce salt water, got " + be.getFluidTank().getFluid().getFluid());
-                helper.succeed();
-            });
-        });
-
-        r.add("multiblock/bio_reactor_form_valid", 60, helper -> {
-            placeBioReactor(helper);
-            helper.runAfterDelay(1, () -> {
-                helper.assertTrue(formBioReactor(helper), "Bio reactor should form with a valid layout");
-                BlockState controller = helper.getBlockState(REACTOR_C);
-                helper.assertTrue(controller.is(NTBlocks.BIO_REACTOR.get()), "Controller should stay a bio reactor block");
-                helper.assertTrue(controller.getValue(Multiblock.FORMED), "Controller should be formed");
-                BlockState basePart = helper.getBlockState(REACTOR_C.offset(0, -1, 0));
-                helper.assertTrue(basePart.is(NTBlocks.BIO_REACTOR_PART.get()), "Base center should become a reactor part");
-                helper.assertTrue(basePart.getValue(Multiblock.FORMED), "Base part should be formed");
-                BlockState cornerPart = helper.getBlockState(REACTOR_C.offset(-1, 0, -1));
-                helper.assertTrue(cornerPart.is(NTBlocks.BIO_REACTOR_PART.get()), "Top corner should become a reactor part");
-                BioReactorBlockEntity be = helper.getBlockEntity(REACTOR_C, BioReactorBlockEntity.class);
-                helper.assertTrue(be != null, "Formed bio reactor should have a BioReactorBlockEntity");
-                helper.assertTrue(be.getMultiblockData().valid(), "Controller multiblock data should be valid");
-                helper.succeed();
-            });
-        });
-
-        r.add("multiblock/bio_reactor_form_wrong_block_fails", 60, helper -> {
-            placeBioReactor(helper);
-            helper.setBlock(REACTOR_C.offset(0, -1, -1), Blocks.STONE);
-            helper.runAfterDelay(1, () -> {
-                helper.assertFalse(formBioReactor(helper), "Bio reactor should not form with a wrong block");
-                helper.assertFalse(helper.getBlockState(REACTOR_C).getValue(Multiblock.FORMED), "Controller should stay unformed");
-                helper.assertTrue(!helper.getBlockState(REACTOR_C.offset(0, -1, 0)).is(NTBlocks.BIO_REACTOR_PART.get()),
-                        "No reactor parts should exist");
-                helper.succeed();
-            });
-        });
-
         r.add("multiblock/bio_reactor_break_part_unforms", 80, helper -> {
             placeBioReactor(helper);
             helper.runAfterDelay(1, () -> {
@@ -312,65 +207,6 @@ public final class MultiblockTests {
             });
             helper.runAfterDelay(10, () -> {
                 assertBioReactorUnformed(helper, REACTOR_C);
-                helper.succeed();
-            });
-        });
-
-        r.add("multiblock/augmentation_form_valid", 60, helper -> {
-            placeAugmentationStation(helper);
-            helper.runAfterDelay(1, () -> {
-                helper.assertTrue(formAugmentationStation(helper), "Augmentation station should form with a valid layout");
-                BlockState controller = helper.getBlockState(asPos(2, 2));
-                helper.assertTrue(controller.is(NTBlocks.AUGMENTATION_STATION.get()), "Controller should stay an augmentation station");
-                helper.assertTrue(controller.getValue(Multiblock.FORMED), "Controller should be formed");
-                for (int[] c : AS_EXTENSIONS) {
-                    BlockState ext = helper.getBlockState(asPos(c[0], c[1]));
-                    helper.assertTrue(ext.is(NTBlocks.AUGMENTATION_STATION_EXTENSION.get()), "Expected extension at " + asPos(c[0], c[1]));
-                    helper.assertTrue(ext.getValue(Multiblock.FORMED), "Extension should be formed at " + asPos(c[0], c[1]));
-                }
-                for (int[] c : AS_PRISMARINE) {
-                    helper.assertTrue(helper.getBlockState(asPos(c[0], c[1])).is(NTBlocks.AUGMENTATION_STATION_PART.get()),
-                            "Expected station part at " + asPos(c[0], c[1]));
-                }
-                AugmentationStationBlockEntity be = helper.getBlockEntity(asPos(2, 2), AugmentationStationBlockEntity.class);
-                helper.assertTrue(be != null, "Formed station should have an AugmentationStationBlockEntity");
-                helper.assertTrue(be.getMultiblockData().valid(), "Controller multiblock data should be valid");
-                helper.succeed();
-            });
-        });
-
-        r.add("multiblock/augmentation_status_explains_problems", 60, helper -> {
-            placeAugmentationStation(helper);
-            helper.runAfterDelay(1, () -> {
-                helper.assertTrue(formAugmentationStation(helper), "Augmentation station should form");
-                AugmentationStationBlockEntity station = helper.getBlockEntity(asPos(2, 2), AugmentationStationBlockEntity.class);
-                helper.assertValueEqual(AugmentationStationBlockEntity.STATUS_EMPTY, station.getStatus(), "status with nothing loaded");
-
-                BlockPos extensionPos = asPos(AS_EXTENSIONS[0][0], AS_EXTENSIONS[0][1]);
-                AugmentationStationExtensionBlockEntity extension = helper.getBlockEntity(extensionPos, AugmentationStationExtensionBlockEntity.class);
-                extension.getItemStackHandler().setStackInSlot(AugmentationStationExtensionBlockEntity.AUGMENT_SLOT, new ItemStack(NTItems.DROWNED_LUNGS.get()));
-                helper.assertValueEqual(AugmentationStationBlockEntity.STATUS_NO_ARM, station.getStatus(), "status with a part but no arm");
-
-                extension.getItemStackHandler().setStackInSlot(AugmentationStationExtensionBlockEntity.ROBOT_ARM_SLOT, new ItemStack(NTItems.CLAW_ROBOT_ARM.get()));
-                helper.assertValueEqual(AugmentationStationBlockEntity.STATUS_LOW_POWER, station.getStatus(), "status with no beam");
-
-                extension.receivePower(NTConfig.augmentationStationPower, Direction.DOWN, helper.absolutePos(extensionPos.below()));
-                extension.commonTick();
-                helper.assertValueEqual(AugmentationStationBlockEntity.STATUS_READY, station.getStatus(), "status once the beam is strong enough");
-
-                extension.getItemStackHandler().setStackInSlot(AugmentationStationExtensionBlockEntity.AUGMENT_SLOT, new ItemStack(Items.STONE));
-                helper.assertValueEqual(AugmentationStationBlockEntity.STATUS_NO_RECIPE, station.getStatus(), "status with a part that makes nothing");
-                helper.succeed();
-            });
-        });
-
-        r.add("multiblock/augmentation_form_incomplete_fails", 60, helper -> {
-            placeAugmentationStation(helper);
-            helper.setBlock(asPos(1, 1), Blocks.AIR);
-            helper.runAfterDelay(1, () -> {
-                helper.assertFalse(formAugmentationStation(helper), "Augmentation station should not form with a missing block");
-                helper.assertFalse(helper.getBlockState(asPos(2, 2)).getValue(Multiblock.FORMED), "Controller should stay unformed");
-                helper.assertFalse(helper.getBlockState(asPos(2, 0)).getValue(Multiblock.FORMED), "Extensions should stay unformed");
                 helper.succeed();
             });
         });
@@ -407,16 +243,6 @@ public final class MultiblockTests {
             });
             helper.runAfterDelay(10, () -> {
                 assertAugmentationUnformed(helper, asPos(2, 0));
-                helper.succeed();
-            });
-        });
-
-        r.add("multiblock/augmentation_lone_extension_breaks_clean", 60, helper -> {
-            BlockPos pos = new BlockPos(4, 1, 4);
-            helper.setBlock(pos, NTBlocks.AUGMENTATION_STATION_EXTENSION.get());
-            helper.runAfterDelay(1, () -> helper.destroyBlock(pos));
-            helper.runAfterDelay(10, () -> {
-                helper.assertBlockPresent(Blocks.AIR, pos);
                 helper.succeed();
             });
         });

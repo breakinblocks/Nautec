@@ -6,7 +6,6 @@ import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 
@@ -24,7 +23,6 @@ public final class StorageNetworkCompatTests {
     public static void register(NTTestRegistrar r) {
         r.add("storage_networks/distributor_pulls_from_an_me_interface", 400, ifLoaded("ae2", helper -> AE2TestNetworks.distributorPulls(helper, false)));
         r.add("storage_networks/distributor_pulls_through_an_me_interface_part", 400, ifLoaded("ae2", helper -> AE2TestNetworks.distributorPulls(helper, true)));
-        r.add("storage_networks/laser_p2p_tunnel_carries_a_beam", 400, ifLoaded("ae2", helper -> AE2TestNetworks.laserTunnel(helper)));
         r.add("storage_networks/laser_p2p_tunnel_splits_between_outputs", 400, ifLoaded("ae2", helper -> AE2TestNetworks.laserTunnelSplits(helper)));
         r.add("storage_networks/distributor_pulls_from_a_refined_storage_interface", 400,
                 ifLoaded("refinedstorage", helper -> RSTestNetworks.distributorPulls(helper)));

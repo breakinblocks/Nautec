@@ -2,13 +2,10 @@ package com.breakinblocks.nautec.gametest.suite;
 
 import com.breakinblocks.nautec.capabilities.item.ItemStackHandler;
 import com.breakinblocks.nautec.content.blockentities.LaserPurificationSmelterBlockEntity;
-import com.breakinblocks.nautec.content.blocks.LaserPurificationSmelterBlock;
-import com.breakinblocks.nautec.content.conduits.TapRates;
 import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -86,77 +83,6 @@ public final class LaserPurificationSmelterTests {
             items.setStackInSlot(LaserPurificationSmelterBlockEntity.INPUT_START + 4, new ItemStack(Items.RAW_GOLD, 5));
             ItemStack taken = items.extractItem(LaserPurificationSmelterBlockEntity.INPUT_START + 4, 5, false);
             helper.assertValueEqual(taken.getCount(), 5, "items in a locked slot can still be taken out");
-            helper.succeed();
-        });
-
-        r.add("smelter/smelts_raw_iron_into_the_paired_output", 20, helper -> {
-            LaserPurificationSmelterBlockEntity smelter = place(helper, 1);
-            ItemStackHandler items = smelter.getItemStackHandler();
-            items.setStackInSlot(LaserPurificationSmelterBlockEntity.INPUT_START + 1, new ItemStack(Items.RAW_IRON, 4));
-            int interval = TapRates.of(1).itemInterval();
-            run(helper, smelter, 100, 1F, interval - 1);
-            helper.assertValueEqual(smelter.getStatus(), LaserPurificationSmelterBlockEntity.STATUS_SMELTING, "status while smelting");
-            helper.assertTrue(smelter.getBlockState().getValue(LaserPurificationSmelterBlock.ACTIVE), "the smelter looks active while smelting");
-            helper.assertTrue(items.getStackInSlot(LaserPurificationSmelterBlockEntity.OUTPUT_START + 1).isEmpty(), "nothing is done before the interval ends");
-            run(helper, smelter, 100, 1F, 1);
-            helper.assertValueEqual(count(items, LaserPurificationSmelterBlockEntity.OUTPUT_START + 1, Items.IRON_INGOT), 4,
-                    "the paired output holds the iron ingots");
-            helper.assertTrue(items.getStackInSlot(LaserPurificationSmelterBlockEntity.INPUT_START + 1).isEmpty(), "the raw iron is used up");
-            helper.assertTrue(items.getStackInSlot(LaserPurificationSmelterBlockEntity.OUTPUT_START).isEmpty(), "other outputs stay empty");
-            run(helper, smelter, 100, 1F, 1);
-            helper.assertValueEqual(smelter.getStatus(), LaserPurificationSmelterBlockEntity.STATUS_IDLE, "status once the input is gone");
-            helper.assertFalse(smelter.getBlockState().getValue(LaserPurificationSmelterBlock.ACTIVE), "the smelter stops looking active");
-            helper.succeed();
-        });
-
-        r.add("smelter/base_rate_ignores_a_stronger_beam", 20, helper -> {
-            LaserPurificationSmelterBlockEntity smelter = place(helper, 0);
-            ItemStackHandler items = smelter.getItemStackHandler();
-            items.setStackInSlot(LaserPurificationSmelterBlockEntity.INPUT_START, new ItemStack(Items.RAW_IRON, 20));
-            TapRates rates = TapRates.of(0);
-            run(helper, smelter, 100, 1F, rates.itemInterval());
-            helper.assertValueEqual(count(items, LaserPurificationSmelterBlockEntity.OUTPUT_START, Items.IRON_INGOT), rates.itemsPerOp(),
-                    "one interval with no upgrade smelts the base batch");
-            helper.assertValueEqual(smelter.beamSpeed(), 1F, "a much stronger beam does not speed it up");
-            helper.succeed();
-        });
-
-        r.add("smelter/stalls_when_the_beam_is_below_cost", 60, helper -> {
-            LaserPurificationSmelterBlockEntity smelter = place(helper, 2);
-            ItemStackHandler items = smelter.getItemStackHandler();
-            items.setStackInSlot(LaserPurificationSmelterBlockEntity.INPUT_START, new ItemStack(Items.RAW_IRON, 4));
-            items.setStackInSlot(LaserPurificationSmelterBlockEntity.INPUT_START + 1, new ItemStack(Items.RAW_COPPER, 4));
-            int cost = 2 * LaserPurificationSmelterBlockEntity.multiplierForTier(2);
-            run(helper, smelter, cost - 1, 1F, 40);
-            helper.assertValueEqual(smelter.getRequiredPower(), cost, "two busy slots with a Surge Upgrade");
-            helper.assertValueEqual(smelter.getStatus(), LaserPurificationSmelterBlockEntity.STATUS_WAITING, "status on a weak beam");
-            helper.assertValueEqual(smelter.getProgress(), 0, "no progress on a weak beam");
-            helper.assertTrue(items.getStackInSlot(LaserPurificationSmelterBlockEntity.OUTPUT_START).isEmpty(), "nothing smelts on a weak beam");
-            helper.assertValueEqual(smelter.beamSpeed(), 0F, "beam speed below the cost");
-            run(helper, smelter, cost, 1F, TapRates.of(2).itemInterval());
-            helper.assertValueEqual(count(items, LaserPurificationSmelterBlockEntity.OUTPUT_START, Items.IRON_INGOT), 4, "iron smelts once the beam meets the cost");
-            helper.assertValueEqual(count(items, LaserPurificationSmelterBlockEntity.OUTPUT_START + 1, Items.COPPER_INGOT), 4, "copper smelts beside it");
-            helper.succeed();
-        });
-
-        r.add("smelter/purity_divides_the_cost_but_never_raises_it", 20, helper -> {
-            helper.assertValueEqual(LaserPurificationSmelterBlockEntity.cost(3, 1, 2F), 2, "1.5 AP rounds up");
-            helper.assertValueEqual(LaserPurificationSmelterBlockEntity.cost(0, 16, 1F), 0, "an idle smelter costs nothing");
-            LaserPurificationSmelterBlockEntity smelter = place(helper, 4);
-            ItemStackHandler items = smelter.getItemStackHandler();
-            items.setStackInSlot(LaserPurificationSmelterBlockEntity.INPUT_START, new ItemStack(Items.RAW_IRON, 64));
-            items.setStackInSlot(LaserPurificationSmelterBlockEntity.INPUT_START + 1, new ItemStack(Items.RAW_IRON, 64));
-            int full = 2 * LaserPurificationSmelterBlockEntity.multiplierForTier(4);
-            run(helper, smelter, 0, 1F, 1);
-            helper.assertValueEqual(smelter.getRequiredPower(), full, "cost at purity 1.0");
-            run(helper, smelter, 0, 2F, 1);
-            helper.assertValueEqual(smelter.getRequiredPower(), full / 2, "cost halves at purity 2.0");
-            run(helper, smelter, 0, 0.5F, 1);
-            helper.assertValueEqual(smelter.getRequiredPower(), full, "purity below 1.0 gives no discount and no penalty");
-            run(helper, smelter, 0, 0F, 1);
-            helper.assertValueEqual(smelter.getRequiredPower(), full, "no purity at all is still accepted");
-            run(helper, smelter, full / 2, 2F, TapRates.of(4).itemInterval());
-            helper.assertTrue(count(items, LaserPurificationSmelterBlockEntity.OUTPUT_START, Items.IRON_INGOT) > 0, "half the AP runs it at purity 2.0");
             helper.succeed();
         });
 

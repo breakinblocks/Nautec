@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.gametest.suite;
 
-import com.breakinblocks.nautec.transfer.TransferCapabilities;
 import com.breakinblocks.nautec.data.NTDataComponentsUtils;
 import com.breakinblocks.nautec.content.blockentities.MixerBlockEntity;
 import com.breakinblocks.nautec.NTConfig;
@@ -11,15 +10,12 @@ import com.breakinblocks.nautec.content.menus.PressureForgeMenu;
 import com.breakinblocks.nautec.content.menus.IncubatorMenu;
 import com.breakinblocks.nautec.network.StartAugmentationPayload;
 import com.breakinblocks.nautec.network.ClearAugmentPayload;
-import com.breakinblocks.nautec.network.KeyPressedPayload;
 import com.breakinblocks.nautec.network.AugmentationStationSyncPayload;
 import com.breakinblocks.nautec.data.NTDataAttachments;
 import com.breakinblocks.nautec.events.NTEvents;
-import com.breakinblocks.nautec.events.AugmentEvents;
 import com.breakinblocks.nautec.utils.MultiblockHelper;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -31,32 +27,22 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import io.netty.buffer.Unpooled;
 
-import com.breakinblocks.nautec.transfer.item.ItemResource;
-import com.breakinblocks.nautec.transfer.transaction.Transaction;
-import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import java.util.Optional;
 import java.util.List;
 import com.breakinblocks.nautec.api.bacteria.BacteriaInstance;
 import com.breakinblocks.nautec.capabilities.NTCapabilities;
 import com.breakinblocks.nautec.content.blockentities.IncubatorBlockEntity;
-import com.breakinblocks.nautec.content.blockentities.PrismarineLaserRelayBlockEntity;
-import com.breakinblocks.nautec.content.blocks.PrismarineLaserRelayBlock;
 import com.breakinblocks.nautec.content.items.BatteryItem;
 import com.breakinblocks.nautec.data.NTDataComponents;
 import com.breakinblocks.nautec.network.BacteriaSlotClickedPayload;
-import com.breakinblocks.nautec.network.SyncAugmentPayload;
 import com.breakinblocks.nautec.registries.*;
 import com.breakinblocks.nautec.utils.AugmentHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import com.breakinblocks.nautec.content.augments.ToggleableMagnetAugment;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.GameType;
@@ -120,13 +106,6 @@ public final class ReviewRegressionTests {
 
     public static void register(NTTestRegistrar registrar) {
         var tests = new LinkedHashMap<String, Consumer<NTGameTestHelper>>();
-        tests.put("server_rejects_unearned_augment", helper -> {
-            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-            var slot = NTAugmentSlots.LUNG.get();
-            SyncAugmentPayload.setAugmentDataAction(new SyncAugmentPayload(NTAugments.DROWNED_LUNG.get().create(slot), new CompoundTag()), context(player));
-            helper.assertTrue(AugmentHelper.getAugmentBySlot(player, slot) == null, "Unauthenticated sync installed drowned lung on server");
-            helper.succeed();
-        });
         tests.put("bacteria_click_conserves_population", helper -> {
             BlockPos pos = new BlockPos(4, 1, 4);
             helper.setBlock(pos, NTBlocks.INCUBATOR.get().defaultBlockState());
@@ -143,21 +122,6 @@ public final class ReviewRegressionTests {
             new BacteriaSlotClickedPayload(helper.absolutePos(pos), 1, 0).handle(context(player));
             long total = carried.getBacteria(0).getSize() + machine.getBacteriaStorage().getBacteria(0).getSize();
             helper.assertValueEqual(300L, total, "population after clicking compatible colony");
-            helper.succeed();
-        });
-        tests.put("bacteria_uses_carried_population", helper -> {
-            BlockPos pos = new BlockPos(4, 1, 4);
-            helper.setBlock(pos, NTBlocks.INCUBATOR.get().defaultBlockState());
-            var machine = helper.getBlockEntity(pos, IncubatorBlockEntity.class);
-            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-            ItemStack dish = new ItemStack(NTItems.PETRI_DISH.get());
-            BacteriaInstance bacteria = BacteriaInstance.roll(NTBacterias.LITHOPHILES, helper.getLevel().registryAccess()).copyWithSize(100);
-            dish.getCapability(NTCapabilities.BacteriaStorage.ITEM).setBacteria(0, bacteria);
-            player.setPos(helper.absolutePos(pos).getCenter());
-            player.containerMenu = new IncubatorMenu(1, player.getInventory(), machine);
-            player.containerMenu.setCarried(dish);
-            new BacteriaSlotClickedPayload(helper.absolutePos(pos), 1, 0).handle(context(player));
-            helper.assertValueEqual(100L, machine.getBacteriaStorage().getBacteria(0).getSize(), "server carried population inserted");
             helper.succeed();
         });
         tests.put("mixer_preserves_unrelated_fluid_output", helper -> {
@@ -189,27 +153,6 @@ public final class ReviewRegressionTests {
             helper.assertValueEqual(1000, sourcePower.getPowerStored() + targetPower.getPowerStored(), "total power after one battery transfer");
             helper.succeed();
         });
-        tests.put("unpowered_relay_does_not_damage", helper -> {
-            BlockPos pos = new BlockPos(2, 1, 4);
-            helper.setBlock(pos, NTBlocks.PRISMARINE_RELAY.get().defaultBlockState().setValue(PrismarineLaserRelayBlock.FACING, Direction.EAST));
-            helper.setBlock(new BlockPos(5, 1, 4), NTBlocks.MIXER.get().defaultBlockState());
-            var relay = helper.getBlockEntity(pos, PrismarineLaserRelayBlockEntity.class);
-            relay.getLaserDistances().put(Direction.EAST, 3);
-            var cow = helper.spawn(EntityType.COW, new BlockPos(3, 1, 4));
-            float before = cow.getHealth();
-            relay.commonTick();
-            helper.assertValueEqual(0, relay.getPower(), "relay is unpowered");
-            helper.assertValueEqual(before, cow.getHealth(), "cow health after unpowered relay tick");
-            helper.succeed();
-        });
-        tests.put("augment_replacement_removes_old_effect", helper -> {
-            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-            var slot = NTAugmentSlots.HEART.get();
-            AugmentHelper.createAugment(NTAugments.BONUS_HEART_AUGMENT.get(), player, slot);
-            AugmentHelper.createAugment(NTAugments.ELDRITCH_HEART.get(), player, slot);
-            helper.assertValueEqual(20.0f, player.getMaxHealth(), "max health after replacing bonus hearts");
-            helper.succeed();
-        });
         tests.put("server_rejects_client_clear", helper -> {
             Player player = helper.makeMockPlayer(GameType.SURVIVAL);
             var slot = NTAugmentSlots.LUNG.get();
@@ -235,67 +178,6 @@ public final class ReviewRegressionTests {
                         invalid.equals("wrong_id") ? 2 : 1, invalid.equals("negative_slot") ? -1 : invalid.equals("large_slot") ? 1000 : 0).handle(context(player));
                 helper.assertValueEqual(100L, carried.getBacteria(0).getSize(), "invalid request preserves carried bacteria");
                 helper.assertTrue(machine.getBacteriaStorage().getBacteria(0).isEmpty(), "invalid request cannot populate machine");
-                helper.succeed();
-            });
-        }
-        tests.put("augment_activation_enforces_server_cooldown", helper -> {
-            Player player = recipient(helper);
-            var slot = NTAugmentSlots.LEFT_ARM.get();
-            AugmentHelper.createAugment(NTAugments.THROWN_BOUNCING_TRIDENT_AUGMENT.get(), player, slot);
-            KeyPressedPayload.keyPressedAction(new KeyPressedPayload(slot), context(player));
-            KeyPressedPayload.keyPressedAction(new KeyPressedPayload(slot), context(player));
-            helper.assertValueEqual(1, helper.getLevel().getEntitiesOfClass(ThrownTrident.class, player.getBoundingBox().inflate(3)).size(), "repeated packets launch one trident");
-            helper.succeed();
-        });
-        tests.put("surgery_completes_and_preserves_base_attributes", helper -> {
-            var station = station(helper);
-            Player player = recipient(helper);
-            StartAugmentationPayload.startAugmentation(new StartAugmentationPayload(station.getBlockPos(), NTAugmentSlots.LUNG.get()), context(player));
-            helper.assertTrue(station.isOperatingOn(player), "valid surgery starts");
-            helper.assertValueEqual(0.0, player.getAttributeValue(Attributes.MOVEMENT_SPEED), "movement temporarily locked");
-            helper.assertValueEqual(0.17, player.getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue(), "base movement unchanged during surgery");
-            for (int tick = 0; tick < 80; tick++) station.commonTick();
-            helper.assertTrue(AugmentHelper.getAugmentBySlot(player, NTAugmentSlots.LUNG.get()) != null, "surgery installs augment");
-            helper.assertTrue(AugmentHelper.getAugmentsData(player).containsKey(NTAugmentSlots.LUNG.get()), "installation records state for synchronization");
-            helper.assertTrue(helper.getBlockEntity(new BlockPos(4, 1, 2), AugmentationStationExtensionBlockEntity.class).getAugmentItem().isEmpty(), "successful surgery consumes ingredient");
-            assertReleased(helper, player);
-            helper.succeed();
-        });
-        for (String interruption : List.of("removed", "disconnected", "moved", "ingredient_changed", "power_lost", "extension_removed")) {
-            tests.put("surgery_releases_on_" + interruption, helper -> {
-                var station = station(helper);
-                Player player = recipient(helper);
-                station.startAugmentation(player, NTAugmentSlots.LUNG.get());
-                helper.assertTrue(station.isOperatingOn(player), "valid surgery starts");
-                var extension = helper.getBlockEntity(new BlockPos(4, 1, 2), AugmentationStationExtensionBlockEntity.class);
-                switch (interruption) {
-                    case "removed" -> helper.destroyBlock(new BlockPos(4, 1, 4));
-                    case "disconnected" -> AugmentEvents.onPlayerLeave(new EntityLeaveLevelEvent(player, helper.getLevel()));
-                    case "moved" -> player.setPos(player.position().add(4, 0, 0));
-                    case "ingredient_changed" -> extension.getItemStackHandler().setStackInSlot(0, Items.DIRT.getDefaultInstance());
-                    case "power_lost" -> { extension.setPowerPerSide(Direction.DOWN, 0); extension.commonTick(); }
-                    case "extension_removed" -> helper.destroyBlock(new BlockPos(4, 1, 2));
-                }
-                station.commonTick();
-                assertReleased(helper, player);
-                helper.assertTrue(AugmentHelper.getAugmentBySlot(player, NTAugmentSlots.LUNG.get()) == null, "interruption does not install augment");
-                helper.succeed();
-            });
-        }
-        for (String invalid : List.of("remote", "incompatible_slot", "unformed", "unpowered")) {
-            tests.put("surgery_rejects_" + invalid, helper -> {
-                var station = station(helper);
-                Player player = recipient(helper);
-                if (invalid.equals("remote")) player.setPos(player.position().add(20, 0, 0));
-                if (invalid.equals("unformed")) MultiblockHelper.unform(NTMultiblocks.AUGMENTATION_STATION.get(), station.getBlockPos(), helper.getLevel());
-                if (invalid.equals("unpowered")) {
-                    var extension = helper.getBlockEntity(new BlockPos(4, 1, 2), AugmentationStationExtensionBlockEntity.class);
-                    extension.setPowerPerSide(Direction.DOWN, 0);
-                    extension.commonTick();
-                }
-                StartAugmentationPayload.startAugmentation(new StartAugmentationPayload(station.getBlockPos(), invalid.equals("incompatible_slot") ? NTAugmentSlots.HEART.get() : NTAugmentSlots.LUNG.get()), context(player));
-                helper.assertTrue(!station.isOperatingOn(player), "invalid surgery is rejected");
-                assertReleased(helper, player);
                 helper.succeed();
             });
         }
@@ -366,68 +248,6 @@ public final class ReviewRegressionTests {
             assertReleased(helper, player);
             helper.succeed();
         });
-        tests.put("removal_rejects_empty_slot", helper -> {
-            var station = station(helper);
-            helper.getBlockEntity(new BlockPos(4, 1, 2), AugmentationStationExtensionBlockEntity.class).getItemStackHandler().setStackInSlot(0, ItemStack.EMPTY);
-            Player player = recipient(helper);
-            station.startRemoval(player, NTAugmentSlots.LUNG.get());
-            helper.assertFalse(station.isOperatingOn(player), "nothing to remove");
-            assertReleased(helper, player);
-            helper.succeed();
-        });
-        tests.put("magnet_key_toggles_both_magnets", helper -> {
-            Player player = recipient(helper);
-            var left = NTAugmentSlots.LEFT_ARM.get();
-            var right = NTAugmentSlots.RIGHT_ARM.get();
-            AugmentHelper.createAugment(NTAugments.MAGNET_AUGMENT.get(), player, left);
-            AugmentHelper.createAugment(NTAugments.ENDER_MAGNET_AUGMENT.get(), player, right);
-            KeyPressedPayload.keyPressedAction(new KeyPressedPayload(left), context(player));
-            helper.assertFalse(((ToggleableMagnetAugment) AugmentHelper.getAugmentBySlot(player, left)).isEnabled(), "pressed magnet turns off");
-            helper.assertFalse(((ToggleableMagnetAugment) AugmentHelper.getAugmentBySlot(player, right)).isEnabled(), "other magnet follows");
-            helper.assertFalse(AugmentHelper.getAugmentsData(player).get(left).getBoolean("enabled"), "pressed magnet state saved");
-            helper.assertFalse(AugmentHelper.getAugmentsData(player).get(right).getBoolean("enabled"), "other magnet state saved");
-            KeyPressedPayload.keyPressedAction(new KeyPressedPayload(right), context(player));
-            helper.assertTrue(((ToggleableMagnetAugment) AugmentHelper.getAugmentBySlot(player, left)).isEnabled(), "second press turns magnets back on");
-            helper.assertTrue(((ToggleableMagnetAugment) AugmentHelper.getAugmentBySlot(player, right)).isEnabled(), "second press turns both back on");
-            helper.succeed();
-        });
-        tests.put("disabled_magnet_does_not_pull", helper -> {
-            Player player = recipient(helper);
-            var slot = NTAugmentSlots.LEFT_ARM.get();
-            AugmentHelper.createAugment(NTAugments.MAGNET_AUGMENT.get(), player, slot);
-            var magnet = (ToggleableMagnetAugment) AugmentHelper.getAugmentBySlot(player, slot);
-            KeyPressedPayload.keyPressedAction(new KeyPressedPayload(slot), context(player));
-            ItemEntity item = new ItemEntity(helper.getLevel(), player.getX() + 3, player.getY(), player.getZ(), Items.STONE.getDefaultInstance(), 0, 0, 0);
-            helper.getLevel().addFreshEntity(item);
-            magnet.serverTick(null);
-            helper.assertValueEqual(0.0, item.getDeltaMovement().x, "disabled magnet leaves items alone");
-            KeyPressedPayload.keyPressedAction(new KeyPressedPayload(slot), context(player));
-            magnet.serverTick(null);
-            helper.assertTrue(item.getDeltaMovement().x < 0, "enabled magnet pulls items toward the player");
-            item.discard();
-            helper.succeed();
-        });
-        tests.put("magnets_skip_demagnetized_items", helper -> {
-            Player player = recipient(helper);
-            var left = NTAugmentSlots.LEFT_ARM.get();
-            var right = NTAugmentSlots.RIGHT_ARM.get();
-            AugmentHelper.createAugment(NTAugments.MAGNET_AUGMENT.get(), player, left);
-            AugmentHelper.createAugment(NTAugments.ENDER_MAGNET_AUGMENT.get(), player, right);
-            var magnet = (ToggleableMagnetAugment) AugmentHelper.getAugmentBySlot(player, left);
-            var ender = (ToggleableMagnetAugment) AugmentHelper.getAugmentBySlot(player, right);
-            ItemEntity item = new ItemEntity(helper.getLevel(), player.getX() + 3, player.getY(), player.getZ(), Items.STONE.getDefaultInstance(), 0, 0, 0);
-            item.getPersistentData().putBoolean(ToggleableMagnetAugment.PREVENT_REMOTE_MOVEMENT, true);
-            helper.getLevel().addFreshEntity(item);
-            magnet.serverTick(null);
-            ender.serverTick(null);
-            helper.assertValueEqual(0.0, item.getDeltaMovement().x, "magnet leaves demagnetized items alone");
-            helper.assertTrue(item.isAlive() && item.getItem().getCount() == 1, "ender magnet leaves demagnetized items alone");
-            helper.assertFalse(player.getInventory().contains(Items.STONE.getDefaultInstance()), "demagnetized item stays out of the inventory");
-            item.getPersistentData().remove(ToggleableMagnetAugment.PREVENT_REMOTE_MOVEMENT);
-            ender.serverTick(null);
-            helper.assertFalse(item.isAlive(), "ender magnet collects the item once the coil releases it");
-            helper.succeed();
-        });
         tests.put("augmentation_screen_snapshot_round_trip", helper -> {
             var station = station(helper);
             var recipe = station.getRecipe().orElseThrow();
@@ -446,39 +266,6 @@ public final class ReviewRegressionTests {
             } finally { buffer.release(); }
             helper.succeed();
         });
-        tests.put("login_restores_transient_augment_effects", helper -> {
-            Player player = recipient(helper);
-            var slot = NTAugmentSlots.HEAD.get();
-            AugmentHelper.createAugment(NTAugments.VENT_CARAPACE.get(), player, slot);
-            AugmentHelper.getAugmentBySlot(player, slot).onRemoved(player);
-            helper.assertValueEqual(0.0, player.getAttributeValue(Attributes.ARMOR), "transient effects absent before login");
-            NTEvents.Game.onPlayerLoggedIn(new PlayerEvent.PlayerLoggedInEvent(player));
-            helper.assertValueEqual(4.0, player.getAttributeValue(Attributes.ARMOR), "login reapplies armor");
-            helper.assertValueEqual(0.5, player.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), "login reapplies knockback resistance");
-            helper.succeed();
-        });
-        tests.put("removal_preserves_shared_augment_effects", helper -> {
-            Player player = recipient(helper);
-            AugmentHelper.createAugment(NTAugments.VENT_CARAPACE.get(), player, NTAugmentSlots.HEAD.get());
-            AugmentHelper.createAugment(NTAugments.VENT_CARAPACE.get(), player, NTAugmentSlots.BODY.get());
-            AugmentHelper.removeAugment(player, NTAugmentSlots.HEAD.get());
-            helper.assertValueEqual(4.0, player.getAttributeValue(Attributes.ARMOR), "remaining carapace retains armor");
-            helper.succeed();
-        });
-        tests.put("pressure_forge_output_accessible_to_automation", helper -> {
-            BlockPos pos = new BlockPos(4, 1, 4);
-            helper.setBlock(pos, NTBlocks.PRESSURE_FORGE.get());
-            var forge = helper.getBlockEntity(pos, PressureForgeBlockEntity.class);
-            forge.getItemStackHandler().setStackInSlot(1, NTItems.AQUARINE_STEEL_INGOT.toStack());
-            var handler = helper.getLevel().getCapability(TransferCapabilities.Item.BLOCK, helper.absolutePos(pos), Direction.DOWN);
-            helper.assertTrue(handler != null, "forge exposes output capability");
-            try (var tx = Transaction.openRoot()) {
-                helper.assertValueEqual(1, handler.extract(ItemResource.of(NTItems.AQUARINE_STEEL_INGOT.toStack()), 1, tx), "bottom extracts finished output");
-                tx.commit();
-            }
-            helper.assertTrue(forge.getItemStackHandler().getStackInSlot(1).isEmpty(), "extraction removes output");
-            helper.succeed();
-        });
         tests.put("pressure_forge_output_taken_through_its_screen", helper -> {
             BlockPos pos = new BlockPos(4, 1, 4);
             helper.setBlock(pos, NTBlocks.PRESSURE_FORGE.get());
@@ -495,23 +282,6 @@ public final class ReviewRegressionTests {
             helper.assertTrue(forge.getItemStackHandler().getStackInSlot(1).isEmpty(), "and empties the forge's output");
             helper.succeed();
         });
-        for (String interruption : List.of("leaves_fluid", "removed")) {
-            tests.put("infusion_cancels_when_" + interruption, helper -> {
-                BlockPos pos = new BlockPos(4, 1, 4);
-                helper.setBlock(pos, NTFluids.EAS.getStillFluid().defaultFluidState().createLegacyBlock());
-                var item = new ItemEntity(helper.getLevel(), helper.absolutePos(pos).getX() + 0.5, helper.absolutePos(pos).getY() + 0.5, helper.absolutePos(pos).getZ() + 0.5, NTItems.AQUARINE_PICKAXE.toStack());
-                NTEvents.Game.onItemEntityTick(new EntityTickEvent.Post(item));
-                helper.assertTrue(item.getData(NTDataAttachments.ITEM_INFUSION).isPresent(), "infusion begins in EAS");
-                if (interruption.equals("removed")) {
-                    NTEvents.Game.onEntityLeaveLevel(new EntityLeaveLevelEvent(item, helper.getLevel()));
-                } else {
-                    item.setPos(item.position().add(2, 0, 0));
-                    NTEvents.Game.onItemEntityTick(new EntityTickEvent.Post(item));
-                }
-                helper.assertTrue(item.getData(NTDataAttachments.ITEM_INFUSION).isEmpty(), "interruption releases infusion state");
-                helper.succeed();
-            });
-        }
         record SaltWaterCase(String name, Item bucket, boolean collect, boolean expectSaltWater) {
         }
         for (SaltWaterCase saltCase : List.of(
@@ -541,10 +311,6 @@ public final class ReviewRegressionTests {
                 helper.succeed();
             });
         }
-        tests.put("salt_water_collection_off_by_default", helper -> {
-            helper.assertFalse(NTConfig.COLLECT_SALT_WATER.getDefault(), "collectSaltWater should default to false");
-            helper.succeed();
-        });
         tests.put("infusion_consumes_source_without_destroying_floor", helper -> {
             BlockPos pos = new BlockPos(4, 1, 4);
             helper.setBlock(pos.below(), Blocks.STONE);

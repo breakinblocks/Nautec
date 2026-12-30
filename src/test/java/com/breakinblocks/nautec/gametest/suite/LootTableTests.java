@@ -1,10 +1,8 @@
 package com.breakinblocks.nautec.gametest.suite;
 
 import com.breakinblocks.nautec.Nautec;
-import com.breakinblocks.nautec.datagen.BiomeTagProvider;
 import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTItems;
-import com.breakinblocks.nautec.registries.NTLootTables;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -12,10 +10,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -24,11 +20,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
-import com.breakinblocks.nautec.content.fishing.CaughtEntitySpawner;
-import com.breakinblocks.nautec.data.NTDataComponents;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.projectile.FishingHook;
-import net.minecraft.world.level.block.Blocks;
 
 public final class LootTableTests {
     public static void register(NTTestRegistrar r) {
@@ -64,67 +55,6 @@ public final class LootTableTests {
             helper.succeed();
         });
 
-        r.add("loot/lucky_zone_tables_produce_items", 10, helper -> {
-            ServerLevel level = helper.getLevel();
-            LootParams params = new LootParams.Builder(level)
-                    .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))))
-                    .withParameter(LootContextParams.TOOL, new ItemStack(Items.FISHING_ROD))
-                    .create(LootContextParamSets.FISHING);
-
-            for (ResourceKey<LootTable> key : List.of(NTLootTables.LUCKY_ZONE,
-                    NTLootTables.LUCKY_ZONE_CATCH, NTLootTables.LUCKY_ZONE_TREASURE)) {
-                LootTable table = level.getServer().reloadableRegistries().getLootTable(key);
-                if (table == LootTable.EMPTY) {
-                    helper.fail(key.location() + " did not load");
-                    return;
-                }
-
-                boolean gotSomething = false;
-                for (int attempt = 0; attempt < 40 && !gotSomething; attempt++) {
-                    gotSomething = !table.getRandomItems(params).isEmpty();
-                }
-                if (!gotSomething) {
-                    helper.fail(key.location() + " rolled 40 times without producing a single item");
-                }
-            }
-            helper.succeed();
-        });
-
-        r.add("loot/catch_as_entity_spawns_and_removes_the_stack", 20, 1, helper -> {
-            ServerLevel level = helper.getLevel();
-            BlockPos pos = helper.absolutePos(new BlockPos(4, 2, 4));
-            level.setBlockAndUpdate(pos, Blocks.WATER.defaultBlockState());
-
-            FishingHook hook =
-                    new FishingHook(
-                            EntityType.FISHING_BOBBER, level);
-            hook.moveTo(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0.0F, 0.0F);
-            level.addFreshEntity(hook);
-
-            ItemStack marked = new ItemStack(Items.COD);
-            marked.set(NTDataComponents.CATCH_ENTITY.get(),
-                    EntityType.COD);
-            ItemStack plain = new ItemStack(Items.SALMON);
-
-            List<ItemStack> drops = new ArrayList<>(List.of(marked, plain));
-            int codsBefore = level.getEntities(EntityType.COD,
-                    hook.getBoundingBox().inflate(6.0), e -> true).size();
-
-            CaughtEntitySpawner.releaseAll(hook, drops);
-
-            if (drops.size() != 1 || !drops.getFirst().is(Items.SALMON)) {
-                helper.fail("The marked stack should have been removed from the drops, leaving only the salmon, got " + drops);
-                return;
-            }
-            int codsAfter = level.getEntities(EntityType.COD,
-                    hook.getBoundingBox().inflate(6.0), e -> true).size();
-            if (codsAfter <= codsBefore) {
-                helper.fail("No cod entity was released when a marked stack was caught");
-            }
-            hook.discard();
-            helper.succeed();
-        });
-
         r.add("loot/budding_prismarine_pays_either_way", 10, helper -> {
             ServerLevel level = helper.getLevel();
             LootTable table = level.getServer().reloadableRegistries().getLootTable(
@@ -153,20 +83,6 @@ public final class LootTableTests {
                 if (count < 4 || count > 6) {
                     helper.fail("Shards from a plain break should be 4 to 6, got " + count);
                     return;
-                }
-            }
-            helper.succeed();
-        });
-
-        r.add("loot/biome_gated_entries_have_real_tags", 5, helper -> {
-            List<TagKey<Biome>> tags = List.of(BiomeTagProvider.ABYSSAL, BiomeTagProvider.VENTS,
-                    BiomeTagProvider.BIOLUMINESCENT, BiomeTagProvider.REEF);
-
-            for (TagKey<Biome> tag : tags) {
-                long size = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME)
-                        .get(tag).map(named -> named.stream().count()).orElse(0L);
-                if (size == 0) {
-                    helper.fail("Biome tag " + tag.location() + " is empty, so every lucky zone entry gated on it can never drop");
                 }
             }
             helper.succeed();

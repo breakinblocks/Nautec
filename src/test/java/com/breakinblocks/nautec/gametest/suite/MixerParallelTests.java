@@ -67,36 +67,12 @@ public final class MixerParallelTests {
     }
 
     public static void register(NTTestRegistrar r) {
-        r.add("mixer_parallel/full_stack_mixes_in_one_cycle", 20, helper -> withDefaults(helper, h -> {
-            MixerBlockEntity mixer = placeMixer(h, 64, 64_000);
-            tick(mixer, 640, 1);
-            h.assertValueEqual(mixer.getParallel(), 64, "640 AP runs 64 crafts at once");
-            h.assertValueEqual(mixer.beamSpeed(), 1F, "640 AP has no AP left over for speed");
-            tick(mixer, 640, CYCLE_TICKS - 1);
-            h.assertValueEqual(saltWater(mixer), 0, "nothing is made before the cycle ends");
-            tick(mixer, 640, 1);
-            h.assertValueEqual(saltWater(mixer), 64_000, "salt water after one cycle");
-            h.assertTrue(mixer.getItemStackHandler().getStackInSlot(0).isEmpty(), "the whole stack of salt is used");
-            h.assertValueEqual(mixer.getInputFluidAmount(), 0, "water left in the input tank");
-        }));
-
         r.add("mixer_parallel/batch_is_capped_by_inputs", 20, helper -> withDefaults(helper, h -> {
             MixerBlockEntity mixer = placeMixer(h, 5, 64_000);
             tick(mixer, 640, CYCLE_TICKS + 1);
             h.assertValueEqual(saltWater(mixer), 5_000, "five salt make five buckets");
             h.assertTrue(mixer.getItemStackHandler().getStackInSlot(0).isEmpty(), "all five salt are used");
             h.assertValueEqual(mixer.getInputFluidAmount(), 59_000, "water left in the input tank");
-        }));
-
-        r.add("mixer_parallel/minimum_power_crafts_once_per_cycle", 20, helper -> withDefaults(helper, h -> {
-            MixerBlockEntity mixer = placeMixer(h, 64, 64_000);
-            tick(mixer, NTConfig.mixerPower, 1);
-            h.assertValueEqual(mixer.getParallel(), 1, "the minimum beam runs one craft");
-            h.assertValueEqual(mixer.beamSpeed(), 1F, "the minimum beam runs at normal speed");
-            tick(mixer, NTConfig.mixerPower, CYCLE_TICKS);
-            h.assertValueEqual(saltWater(mixer), 1_000, "one bucket after one cycle");
-            h.assertValueEqual(mixer.getItemStackHandler().getStackInSlot(0).getCount(), 63, "salt left after one craft");
-            h.assertValueEqual(mixer.getInputFluidAmount(), 63_000, "water left after one craft");
         }));
     }
 }

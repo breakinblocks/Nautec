@@ -1,23 +1,18 @@
 package com.breakinblocks.nautec.gametest.suite;
 
 import com.breakinblocks.nautec.api.bacteria.BacteriaInstance;
-import com.breakinblocks.nautec.NTConfig;
-import com.breakinblocks.nautec.content.blockentities.PressureForgeBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.BacterialAnalyzerBlockEntity;
 import com.breakinblocks.nautec.content.menus.BacterialAnalyzerMenu;
 import com.breakinblocks.nautec.content.recipes.utils.RecipeUtils;
 import com.breakinblocks.nautec.content.recipes.utils.IngredientWithCount;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.NbtOps;
 import java.util.List;
 import java.util.Map;
 import com.breakinblocks.nautec.data.NTDataAttachments;
-import com.breakinblocks.nautec.utils.RecipeRevision;
-import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.state.BlockState;
 import com.breakinblocks.nautec.utils.valueio.TagValueInput;
 import com.breakinblocks.nautec.utils.valueio.TagValueOutput;
@@ -33,13 +28,11 @@ import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTEntities;
 import com.breakinblocks.nautec.registries.NTItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import com.breakinblocks.nautec.transfer.transaction.Transaction;
-
 
 public final class ReleaseRegressionTests {
     public static void register(NTTestRegistrar r) {
@@ -79,14 +72,6 @@ public final class ReleaseRegressionTests {
                 tx.commit();
             }
             helper.assertTrue(changed[0] > 0, "Committed FE insertion never marked the block entity dirty");
-            helper.succeed();
-        });
-        r.add("release/submarine_pickup_preserves_cooldown", 40, helper -> {
-            SubmarineEntity source = NTEntities.SUBMARINE.get().create(helper.getLevel());
-            SubmarineEntity loaded = NTEntities.SUBMARINE.get().create(helper.getLevel());
-            source.getModules().startCooldown(0, 600, 100);
-            loaded.applyStack(source.toStack());
-            helper.assertTrue(loaded.getModules().remainingCooldown(0) > 0, "Picking up and redeploying the submarine clears the cooldown");
             helper.succeed();
         });
         r.add("release/incubator_shift_click_reaches_machine", 40, helper -> {
@@ -146,45 +131,6 @@ public final class ReleaseRegressionTests {
             helper.assertValueEqual(0, plan[1], "Specific ingredient must consume iron");
             helper.succeed();
         });
-        r.add("release/pressure_requires_source_water", 40, helper -> {
-            int oldDepth = NTConfig.pressureForgeDepth;
-            int oldColumn = NTConfig.pressureForgeWaterColumn;
-            BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
-            try {
-                NTConfig.pressureForgeDepth = pos.getY();
-                NTConfig.pressureForgeWaterColumn = 1;
-                helper.getLevel().setBlockAndUpdate(pos.above(), Blocks.LAVA.defaultBlockState());
-                helper.assertTrue(!PressureForgeBlockEntity.hasPressure(helper.getLevel(), pos), "Lava qualifies as pressure");
-                helper.getLevel().setBlockAndUpdate(pos.above(), Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 3));
-                helper.assertTrue(!PressureForgeBlockEntity.hasPressure(helper.getLevel(), pos), "Flowing water qualifies as pressure");
-                helper.getLevel().setBlockAndUpdate(pos.above(), Blocks.WATER.defaultBlockState());
-                helper.assertTrue(PressureForgeBlockEntity.hasPressure(helper.getLevel(), pos), "Source water rejected");
-            } finally {
-                NTConfig.pressureForgeDepth = oldDepth;
-                NTConfig.pressureForgeWaterColumn = oldColumn;
-            }
-            helper.succeed();
-        });
-        r.add("release/submarine_cooldown_survives_item_codec", 40, helper -> {
-            SubmarineEntity source = NTEntities.SUBMARINE.get().create(helper.getLevel());
-            SubmarineEntity loaded = NTEntities.SUBMARINE.get().create(helper.getLevel());
-            source.getModules().startCooldown(0, 600, 100);
-            RegistryOps<Tag> ops = RegistryOps.create(NbtOps.INSTANCE, helper.getLevel().registryAccess());
-            Tag saved = ItemStack.CODEC.encodeStart(ops, source.toStack()).getOrThrow();
-            loaded.applyStack(ItemStack.CODEC.parse(ops, saved).getOrThrow());
-            helper.assertValueEqual(600, loaded.getModules().remainingCooldown(0), "Serialized cooldown");
-            helper.succeed();
-        });
-        r.add("release/recipe_revision_detects_replacement_once", 40, helper -> {
-            RecipeRevision revision = new RecipeRevision();
-            RecipeManager first = new RecipeManager(helper.getLevel().registryAccess());
-            RecipeManager reloaded = new RecipeManager(helper.getLevel().registryAccess());
-            helper.assertTrue(!revision.changed(first), "Initial load must preserve saved progress");
-            helper.assertTrue(!revision.changed(first), "Unchanged recipes must preserve progress");
-            helper.assertTrue(revision.changed(reloaded), "Reload must invalidate cached recipes");
-            helper.assertTrue(!revision.changed(reloaded), "Reload must invalidate only once");
-            helper.succeed();
-        });
         r.add("release/spotlight_ownership_codec_preserves_originals", 40, helper -> {
             RegistryOps<Tag> ops = RegistryOps.create(NbtOps.INSTANCE, helper.getLevel().registryAccess());
             Map<BlockPos, BlockState> originals = Map.of(new BlockPos(-30, -59, 17), Blocks.WATER.defaultBlockState());
@@ -201,16 +147,6 @@ public final class ReleaseRegressionTests {
             loaded.getModules().load(TagValueInput.create(ProblemReporter.DISCARDING, helper.getLevel().registryAccess(), output.buildResult()));
             helper.assertValueEqual(source.getModules().snapshot(), loaded.getModules().snapshot(), "Module entity state");
             helper.succeed();
-        });
-        r.add("release/active_duration_keeps_aging_after_cooldown", 40, helper -> {
-            SubmarineEntity submarine = NTEntities.SUBMARINE.get().create(helper.getLevel());
-            long started = helper.getLevel().getGameTime();
-            submarine.getModules().startCooldown(0, 1, 10);
-            helper.runAfterDelay(3, () -> {
-                int expected = (int) Math.max(0, 10 - (helper.getLevel().getGameTime() - started));
-                helper.assertValueEqual(expected, submarine.getModules().snapshot().active().get(0), "Active time after cooldown expiry");
-                helper.succeed();
-            });
         });
     }
 

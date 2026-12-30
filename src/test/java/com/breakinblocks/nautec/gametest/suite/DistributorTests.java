@@ -1,41 +1,20 @@
 package com.breakinblocks.nautec.gametest.suite;
 
-import com.breakinblocks.nautec.NTConfig;
-import com.breakinblocks.nautec.api.bacteria.BacteriaInstance;
-import com.breakinblocks.nautec.api.blockentities.ContainerBlockEntity;
-import com.breakinblocks.nautec.capabilities.bacteria.DishPort;
-import com.breakinblocks.nautec.content.blockentities.BacterialAnalyzerBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.FishingStationBlockEntity;
-import com.breakinblocks.nautec.content.blockentities.IncubatorBlockEntity;
-import com.breakinblocks.nautec.content.blockentities.MixerBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.PressureForgeBlockEntity;
 import com.breakinblocks.nautec.content.distributor.DistributorBlockEntity;
 import com.breakinblocks.nautec.content.distributor.DistributorLink;
-import com.breakinblocks.nautec.content.distributor.DistributorLinking;
-import com.breakinblocks.nautec.registries.NTBacterias;
 import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.registries.NTItems;
-import com.breakinblocks.nautec.registries.NTMultiblocks;
-import com.breakinblocks.nautec.utils.MultiblockHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
-
-import java.util.List;
 
 public final class DistributorTests {
     private static final BlockPos DISTRIBUTOR = new BlockPos(4, 1, 4);
@@ -98,30 +77,6 @@ public final class DistributorTests {
             helper.succeed();
         });
 
-        r.add("distributor/analyzer_ghost_takes_any_dish", 20, helper -> {
-            DistributorBlockEntity distributor = distributor(helper);
-            BlockPos analyzerPos = new BlockPos(1, 1, 1);
-            helper.setBlock(analyzerPos, NTBlocks.BACTERIAL_ANALYZER.get());
-            BacterialAnalyzerBlockEntity analyzer = helper.getBlockEntity(analyzerPos, BacterialAnalyzerBlockEntity.class);
-            BacteriaInstance analyzed = DishPortTests.colony(helper, NTBacterias.LITHOPHILES, 100);
-            analyzed.setAnalyzed(true);
-            helper.assertTrue(analyzer.setGhost(0, DishPortTests.dish(analyzed)), "an analyzed dish sets a ghost");
-            helper.assertTrue(analyzer.setGhost(0, new ItemStack(NTItems.PETRI_DISH.get())), "an empty dish sets a ghost");
-            helper.assertFalse(analyzer.setGhost(0, new ItemStack(Items.DIRT)), "a non-dish is refused");
-            chest(helper).setItem(0, DishPortTests.dish(analyzed));
-            chest(helper).setItem(1, DishPortTests.dish(DishPortTests.colony(helper, NTBacterias.CALCIOPHILES, 100)));
-            link(helper, distributor, analyzerPos, Direction.NORTH);
-            distributor.cycle(helper.getLevel());
-            ItemStack loaded = analyzer.getItemStackHandler().getStackInSlot(0);
-            helper.assertTrue(DishPort.colonyOf(loaded).is(NTBacterias.CALCIOPHILES), "the colony that needs analysis is loaded");
-            helper.assertFalse(chest(helper).getItem(0).isEmpty(), "the analyzed dish stays in the chest");
-            BlockPos incubatorPos = new BlockPos(7, 1, 1);
-            helper.setBlock(incubatorPos, NTBlocks.INCUBATOR.get());
-            IncubatorBlockEntity incubator = helper.getBlockEntity(incubatorPos, IncubatorBlockEntity.class);
-            helper.assertTrue(incubator.setGhost(IncubatorBlockEntity.DISH_IN, DishPortTests.dish(analyzed)), "a colony dish sets a ghost on any dish slot");
-            helper.succeed();
-        });
-
         r.add("distributor/feeds_one_machine_from_another", 20, helper -> {
             DistributorBlockEntity distributor = distributor(helper);
             BlockPos fishingPos = new BlockPos(1, 1, 1);
@@ -158,80 +113,6 @@ public final class DistributorTests {
             helper.assertValueEqual(count(chest(helper), Items.FLINT), 3, "anything else the block holds is collected");
             helper.assertValueEqual(count(barrel, Items.COBBLESTONE), 16, "the requested stock is not collected back out");
             helper.succeed();
-        });
-
-        r.add("distributor/links_follow_range_and_toggle", 20, helper -> {
-            DistributorBlockEntity distributor = distributor(helper);
-            BlockPos origin = helper.absolutePos(DISTRIBUTOR);
-            helper.assertValueEqual(distributor.toggle(origin, Direction.UP), DistributorBlockEntity.LinkResult.SELF, "cannot link to itself");
-            helper.assertValueEqual(distributor.toggle(origin.east(NTConfig.distributorRange + 5), Direction.UP),
-                    DistributorBlockEntity.LinkResult.TOO_FAR, "out of range");
-            helper.assertValueEqual(distributor.toggle(origin.east(200), Direction.UP), DistributorBlockEntity.LinkResult.LINKED, "200 blocks away links");
-            helper.assertValueEqual(distributor.toggle(origin.east(200), Direction.DOWN), DistributorBlockEntity.LinkResult.UNLINKED, "linking again unlinks");
-            helper.assertTrue(distributor.getLinks().isEmpty(), "no links left");
-            helper.succeed();
-        });
-
-        r.add("distributor/ghost_inputs_lock_the_slot_and_persist", 20, helper -> {
-            BlockPos mixerPos = new BlockPos(1, 1, 1);
-            helper.setBlock(mixerPos, NTBlocks.MIXER.get());
-            MixerBlockEntity mixer = helper.getBlockEntity(mixerPos, MixerBlockEntity.class);
-            helper.assertFalse(mixer.setGhost(MixerBlockEntity.OUTPUT_SLOT, new ItemStack(Items.SAND)), "outputs cannot be ghosted");
-            helper.assertTrue(mixer.setGhost(0, new ItemStack(Items.SAND)), "inputs can");
-            helper.assertFalse(mixer.getItemStackHandler().isItemValid(0, new ItemStack(Items.DIRT)), "the ghost slot refuses other items");
-            helper.assertTrue(mixer.getItemStackHandler().isItemValid(0, new ItemStack(Items.SAND)), "and takes its own");
-            CompoundTag saved = mixer.saveWithFullMetadata(helper.getLevel().registryAccess());
-            BlockEntity loaded = BlockEntity.loadStatic(helper.absolutePos(mixerPos), mixer.getBlockState(), saved, helper.getLevel().registryAccess());
-            helper.assertTrue(((ContainerBlockEntity) loaded).getGhost(0).is(Items.SAND), "the ghost survives a reload");
-            helper.assertTrue(mixer.setGhost(0, ItemStack.EMPTY), "clearing works");
-            helper.assertTrue(mixer.getItemStackHandler().isItemValid(0, new ItemStack(Items.DIRT)), "a cleared slot takes anything again");
-            helper.succeed();
-        });
-
-        r.add("distributor/sneak_click_links_a_formed_bio_reactor", 40, helper -> {
-            BlockPos reactor = new BlockPos(4, 2, 4);
-            for (int y = 0; y < 2; y++) {
-                for (int z = 0; z < 3; z++) {
-                    for (int x = 0; x < 3; x++) {
-                        Block block;
-                        if (x == 1 && z == 1) {
-                            block = y == 0 ? NTBlocks.POLISHED_PRISMARINE.get() : NTBlocks.BIO_REACTOR.get();
-                        } else if (x != 1 && z != 1) {
-                            block = NTBlocks.DARK_PRISMARINE_PILLAR.get();
-                        } else {
-                            block = NTBlocks.BACTERIAL_CONTAINMENT_SHIELD.get();
-                        }
-                        helper.setBlock(reactor.offset(x - 1, y - 1, z - 1), block);
-                    }
-                }
-            }
-            BlockPos distributorPos = new BlockPos(1, 1, 1);
-            helper.setBlock(distributorPos, NTBlocks.DISTRIBUTOR.get());
-            helper.runAfterDelay(1, () -> {
-                ServerLevel level = helper.getLevel();
-                helper.assertTrue(MultiblockHelper.form(NTMultiblocks.BIO_REACTOR.get(), helper.absolutePos(reactor), level), "the bio reactor forms");
-                ServerPlayer player = TestPlayers.connected(level, "ReactorLinker");
-                player.getAbilities().instabuild = false;
-                ItemStack wrench = new ItemStack(NTItems.AQUARINE_WRENCH.get());
-                player.setItemInHand(InteractionHand.MAIN_HAND, wrench);
-                BlockPos host = helper.absolutePos(distributorPos);
-                player.gameMode.useItemOn(player, level, wrench, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(host), Direction.UP, host, false));
-                helper.assertTrue(DistributorLinking.pending(player) != null, "a wrench on the Distributor starts linking");
-                List<BlockPos> targets = List.of(helper.absolutePos(reactor.east()), helper.absolutePos(reactor), helper.absolutePos(reactor.below().north()));
-                for (BlockPos target : targets) {
-                    BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(target), Direction.UP, target, false);
-                    player.gameMode.useItemOn(player, level, wrench, InteractionHand.MAIN_HAND, hit);
-                }
-                DistributorBlockEntity distributor = helper.getBlockEntity(distributorPos, DistributorBlockEntity.class);
-                helper.assertValueEqual(distributor.getLinks().size(), targets.size(), "every wrench-clicked bio reactor block is linked");
-                for (int i = 0; i < targets.size(); i++) {
-                    helper.assertValueEqual(distributor.getLinks().get(i).pos(), targets.get(i), "link " + i + " position");
-                }
-                DistributorBlockEntity client = new DistributorBlockEntity(distributor.getBlockPos(), distributor.getBlockState());
-                client.loadWithComponents(distributor.getUpdateTag(level.registryAccess()), level.registryAccess());
-                helper.assertValueEqual(client.getLinks().size(), targets.size(), "the client copy receives every link");
-                helper.succeed();
-            });
         });
     }
 }

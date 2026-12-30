@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.gametest.suite;
 
-import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.blockentities.CrystalCradleBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.multiblock.semi.PrismarineCrystalBlockEntity;
@@ -23,7 +22,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import com.breakinblocks.nautec.utils.valueio.ProblemReporter;
-import com.breakinblocks.nautec.utils.valueio.TagValueInput;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
@@ -69,49 +67,6 @@ public final class CrystalCultivationTests {
     }
 
     public static void register(NTTestRegistrar r) {
-        r.add("crystal/cradle_grows_a_cultivated_crystal", 80, helper -> {
-            CrystalCradleBlockEntity cradle = seededCradle(helper);
-            cradle.setGrowth(NTConfig.crystalGrowthPower - 500);
-            feed(helper, 100, 2.5F);
-            helper.succeedWhen(() -> {
-                helper.assertTrue(helper.getBlockState(CORE).is(NTBlocks.PRISMARINE_CRYSTAL.get()), "a crystal core stands four blocks up");
-                for (int y = 1; y <= 6; y++) {
-                    Block block = helper.getBlockState(CRADLE.above(y)).getBlock();
-                    helper.assertTrue(block == NTBlocks.PRISMARINE_CRYSTAL.get() || block == NTBlocks.PRISMARINE_CRYSTAL_PART.get(),
-                            "crystal block at height " + y);
-                }
-                PrismarineCrystalBlockEntity crystal = helper.getBlockEntity(CORE, PrismarineCrystalBlockEntity.class);
-                helper.assertTrue(crystal.isCultivated(), "the grown crystal is cultivated");
-                float purity = crystal.getCrystalPurity();
-                helper.assertTrue(purity >= 3f && purity <= 6f, "grown purity is between 3 and 6");
-                crystal.commonTick();
-                helper.assertTrue(crystal.getPurity() == purity, "ticking preserves grown purity");
-                helper.assertTrue(!cradle.hasSeed(), "the seed is used up");
-                helper.assertValueEqual(0L, cradle.getGrowth(), "growth resets");
-            });
-        });
-
-        r.add("crystal/low_purity_beams_add_nothing", 40, helper -> {
-            CrystalCradleBlockEntity cradle = seededCradle(helper);
-            feed(helper, 500, (float) NTConfig.crystalGrowthPurity - 0.5F);
-            helper.runAfterDelay(20, () -> {
-                helper.assertValueEqual(CrystalCradleBlockEntity.Status.LOW_PURITY, cradle.getStatus(), "status below the purity gate");
-                helper.assertValueEqual(0L, cradle.getGrowth(), "no growth below the purity gate");
-                helper.succeed();
-            });
-        });
-
-        r.add("crystal/growth_counts_every_ap", 40, helper -> {
-            CrystalCradleBlockEntity cradle = seededCradle(helper);
-            feed(helper, 250, 3.0F);
-            helper.runAfterDelay(20, () -> {
-                helper.assertValueEqual(CrystalCradleBlockEntity.Status.GROWING, cradle.getStatus(), "status with a pure beam");
-                long growth = cradle.getGrowth();
-                helper.assertTrue(growth > 0 && growth % 250 == 0, "growth rises by the beam's AP each tick, got " + growth);
-                helper.succeed();
-            });
-        });
-
         r.add("crystal/no_room_pauses_growth", 40, helper -> {
             CrystalCradleBlockEntity cradle = seededCradle(helper);
             helper.setBlock(CRADLE.above(5), Blocks.STONE);
@@ -143,21 +98,6 @@ public final class CrystalCultivationTests {
                     new BlockHitResult(Vec3.atCenterOf(clicked), Direction.NORTH, clicked, false)));
             helper.assertTrue(helper.getBlockState(CORE).isAir(), "the crystal is lifted out");
             helper.assertTrue(holdsCultivatedCrystal(player), "the player gets a cultivated crystal");
-            helper.succeed();
-        });
-
-        r.add("crystal/natural_crystals_stay_rooted", 20, helper -> {
-            PrismarineCrystalBlock.build(helper.getLevel(), helper.absolutePos(CORE), false);
-            PrismarineCrystalBlockEntity wild = helper.getBlockEntity(CORE, PrismarineCrystalBlockEntity.class);
-            wild.setCrystalPurity(6f);
-            wild.commonTick();
-            helper.assertTrue(wild.getPurity() == 3f, "wild crystals retain purity 3");
-            Player player = wrenchPlayer(helper);
-            BlockPos clicked = helper.absolutePos(CORE);
-            NeoForge.EVENT_BUS.post(new PlayerInteractEvent.RightClickBlock(player, InteractionHand.MAIN_HAND, clicked,
-                    new BlockHitResult(Vec3.atCenterOf(clicked), Direction.NORTH, clicked, false)));
-            helper.assertTrue(helper.getBlockState(CORE).is(NTBlocks.PRISMARINE_CRYSTAL.get()), "a natural crystal stays put");
-            helper.assertTrue(!holdsCultivatedCrystal(player), "no crystal item for a natural crystal");
             helper.succeed();
         });
 

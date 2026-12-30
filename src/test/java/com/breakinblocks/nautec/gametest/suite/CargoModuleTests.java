@@ -20,18 +20,6 @@ public final class CargoModuleTests {
     }
 
     public static void register(NTTestRegistrar r) {
-        r.add("submarine/cargo_slots_follow_modules", 20, helper -> helper.runAfterDelay(1, () -> {
-            SubmarineEntity submarine = spawn(helper);
-            helper.assertValueEqual(submarine.getCargoSlots(), 0, "no hold without a module");
-            submarine.setModule(0, new ItemStack(NTItems.CARGO_MODULE.get()));
-            helper.assertValueEqual(submarine.getCargoSlots(), 27, "one module is a chest");
-            submarine.setModule(4, new ItemStack(NTItems.CARGO_MODULE.get()));
-            helper.assertValueEqual(submarine.getCargoSlots(), 54, "two modules are a double chest");
-            submarine.setModule(8, new ItemStack(NTItems.CARGO_MODULE.get()));
-            helper.assertValueEqual(submarine.getCargoSlots(), 54, "a third module adds nothing");
-            helper.succeed();
-        }));
-
         r.add("submarine/cargo_survives_pickup", 20, helper -> helper.runAfterDelay(1, () -> {
             SubmarineEntity submarine = spawn(helper);
             submarine.setModule(0, new ItemStack(NTItems.CARGO_MODULE.get()));

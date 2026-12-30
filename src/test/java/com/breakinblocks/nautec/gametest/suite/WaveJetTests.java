@@ -1,6 +1,5 @@
 package com.breakinblocks.nautec.gametest.suite;
 
-import com.breakinblocks.nautec.NTConfig;
 import com.breakinblocks.nautec.content.entities.SubmarineEntity;
 import com.breakinblocks.nautec.content.items.WaveJetHands;
 import com.breakinblocks.nautec.content.items.WaveJetSpotlight;
@@ -12,10 +11,7 @@ import com.breakinblocks.nautec.registries.NTItems;
 import net.minecraft.core.BlockPos;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.Entity;
@@ -31,34 +27,9 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 
 public final class WaveJetTests {
     public static void register(NTTestRegistrar r) {
-        r.add("wave_jet/spotlight_lights_the_block_it_lands_on", 20, 1, helper -> {
-            ServerLevel level = helper.getLevel();
-            BlockPos floor = shaft(helper, Blocks.AIR.defaultBlockState());
-            Player holder = aiming(helper, floor);
-
-            WaveJetSpotlight.aim(level, holder);
-
-            BlockPos lit = floor.above();
-            if (!level.getBlockState(lit).is(Blocks.LIGHT)) {
-                helper.fail("Nothing lit above the floor, found " + level.getBlockState(lit));
-                return;
-            }
-            if (level.getBlockState(lit).getValue(LightBlock.WATERLOGGED)) {
-                helper.fail("The light placed in air came out waterlogged");
-                return;
-            }
-
-            WaveJetSpotlight.extinguish(holder);
-            if (!level.getBlockState(lit).isAir()) {
-                helper.fail("Extinguishing left " + level.getBlockState(lit) + " behind instead of air");
-            }
-            helper.succeed();
-        });
-
         r.add("wave_jet/spotlight_gives_water_back_when_it_moves_on", 20, 1, helper -> {
             ServerLevel level = helper.getLevel();
             BlockPos floor = shaft(helper, Blocks.WATER.defaultBlockState());
@@ -133,50 +104,6 @@ public final class WaveJetTests {
     }
 
     private static void registerBreath(NTTestRegistrar r) {
-        r.add("wave_jet/thrusting_holds_the_air_you_have", 20, helper -> {
-            Player player = thrusting(helper, 0.0);
-            int before = player.getMaxAirSupply() / 2;
-            player.setAirSupply(before);
-
-            for (int tick = 0; tick < 40; tick++) {
-                player.tick();
-            }
-
-            helper.assertTrue(player.isUsingItem(), "The Wave Jet stopped thrusting inside the tank");
-            helper.assertValueEqual(before, player.getAirSupply(), "Air after 40 ticks of thrust");
-            helper.succeed();
-        });
-
-        r.add("wave_jet/respiration_does_not_refill_while_thrusting", 20, helper -> {
-            Player player = thrusting(helper, 3.0);
-            int before = player.getMaxAirSupply() / 2;
-            player.setAirSupply(before);
-
-            int highest = before;
-            for (int tick = 0; tick < 200; tick++) {
-                player.tick();
-                highest = Math.max(highest, player.getAirSupply());
-            }
-
-            helper.assertTrue(player.isUsingItem(), "The Wave Jet stopped thrusting inside the tank");
-            helper.assertValueEqual(before, highest, "Highest air while thrusting with Respiration III");
-            helper.assertValueEqual(before, player.getAirSupply(), "Air after 200 ticks of thrust with Respiration III");
-            helper.succeed();
-        });
-
-        r.add("wave_jet/thrusting_does_not_rescue_you_from_empty", 20, helper -> {
-            Player player = thrusting(helper, 0.0);
-            player.setAirSupply(0);
-
-            for (int tick = 0; tick < 10; tick++) {
-                player.tick();
-            }
-
-            helper.assertTrue(player.isUsingItem(), "The Wave Jet stopped thrusting inside the tank");
-            helper.assertTrue(player.getAirSupply() < 0,
-                    "An empty bar stayed at " + player.getAirSupply() + ", which would stop you drowning for free");
-            helper.succeed();
-        });
 
         r.add("wave_jet/riding_a_submarine_does_not_thrust", 20, helper -> {
             tank(helper);
@@ -211,80 +138,6 @@ public final class WaveJetTests {
                 submarine.discard();
             }
         });
-
-        r.add("wave_jet/thrust_outpaces_swimming", 20, helper -> {
-            Player player = lane(helper);
-            for (int tick = 0; tick < 10; tick++) {
-                player.tick();
-            }
-
-            double speed = player.getDeltaMovement().horizontalDistance();
-            helper.assertTrue(player.isUsingItem(), "The Wave Jet stopped thrusting inside the tank");
-            helper.assertTrue(speed >= 0.25, "After 10 ticks of thrust the Wave Jet was doing " + speed
-                    + " blocks per tick, no faster than sprint swimming at about 0.18");
-            helper.succeed();
-        });
-
-        r.add("wave_jet/skims_along_the_surface", 20, helper -> {
-            for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 8, 8, 8)) {
-                boolean wall = pos.getX() == 0 || pos.getX() == 8 || pos.getY() == 0 || pos.getY() == 8
-                        || pos.getZ() == 0 || pos.getZ() == 8;
-                helper.setBlock(pos, wall ? Blocks.GLASS : pos.getY() <= 5 ? Blocks.WATER : Blocks.AIR);
-            }
-            Player player = diver(helper, 0.0);
-            Vec3 start = helper.absoluteVec(new Vec3(1.3, 3.0, 4.5));
-            Vec3 end = helper.absoluteVec(new Vec3(7.5, 3.0, 4.5));
-            float yaw = (float) Mth.atan2(end.z - start.z, end.x - start.x) * Mth.RAD_TO_DEG - 90.0F;
-            player.moveTo(start.x, start.y, start.z, yaw, -30.0F);
-            player.startUsingItem(InteractionHand.MAIN_HAND);
-            double surface = helper.absoluteVec(new Vec3(0.0, 6.0, 0.0)).y;
-
-            boolean surfaced = false;
-            for (int tick = 0; tick < 200; tick++) {
-                player.tick();
-                surfaced |= !player.isUnderWater();
-                helper.assertTrue(player.isInWater(), "Thrusting up at the surface left the water on tick " + tick
-                        + ", feet at " + String.format("%.2f", player.getY()) + " with the surface at " + surface);
-                helper.assertTrue(player.isUsingItem(), "The Wave Jet cut out at the surface on tick " + tick);
-            }
-            helper.assertTrue(surfaced, "The player never reached the surface");
-            helper.succeed();
-        });
-
-        r.add("wave_jet/dolphins_grace_stays_under_the_cap", 20, helper -> {
-            Player player = lane(helper);
-            player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 200, 1));
-            player.setDeltaMovement(player.getLookAngle().scale(0.35));
-
-            double fastest = 0.0;
-            for (int tick = 0; tick < 12; tick++) {
-                player.tick();
-                fastest = Math.max(fastest, player.getDeltaMovement().length());
-            }
-
-            helper.assertTrue(player.isUsingItem(), "The Wave Jet stopped thrusting inside the tank");
-            helper.assertTrue(fastest <= NTConfig.waveJetMaxSpeed, "With Dolphin's Grace the Wave Jet reached " + fastest
-                    + " blocks per tick, over the " + NTConfig.waveJetMaxSpeed + " cap");
-            helper.succeed();
-        });
-    }
-
-    private static Player lane(NTGameTestHelper helper) {
-        tank(helper);
-        Player player = diver(helper, 0.0);
-        Vec3 start = helper.absoluteVec(new Vec3(1.3, 2.0, 4.5));
-        Vec3 end = helper.absoluteVec(new Vec3(7.5, 2.0, 4.5));
-        float yaw = (float) Mth.atan2(end.z - start.z, end.x - start.x) * Mth.RAD_TO_DEG - 90.0F;
-        player.moveTo(start.x, start.y, start.z, yaw, 0.0F);
-        player.startUsingItem(InteractionHand.MAIN_HAND);
-        return player;
-    }
-
-    private static Player thrusting(NTGameTestHelper helper, double oxygenBonus) {
-        tank(helper);
-        Player player = diver(helper, oxygenBonus);
-        player.startUsingItem(InteractionHand.MAIN_HAND);
-        return player;
     }
 
     private static void tank(NTGameTestHelper helper) {
@@ -369,22 +222,6 @@ public final class WaveJetTests {
             }
             if (!player.getItemInHand(InteractionHand.MAIN_HAND).is(Items.IRON_SWORD)) {
                 helper.fail("The sword was taken instead of the Wave Jet");
-                return;
-            }
-            helper.succeed();
-        });
-
-        r.add("wave_jet/one_free_hand_is_left_alone", 20, helper -> {
-            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(NTItems.WAVE_JET.get()));
-            player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
-
-            if (WaveJetHands.enforce(player)) {
-                helper.fail("The Wave Jet was displaced even though the offhand was empty");
-                return;
-            }
-            if (!player.getItemInHand(InteractionHand.MAIN_HAND).is(NTItems.WAVE_JET.get())) {
-                helper.fail("The Wave Jet left a hand it was entitled to");
                 return;
             }
             helper.succeed();

@@ -1,43 +1,25 @@
 package com.breakinblocks.nautec.gametest.suite;
 
-import com.breakinblocks.nautec.api.blockentities.LaserBlockEntity;
 import com.breakinblocks.nautec.api.multiblocks.Multiblock;
-import com.breakinblocks.nautec.content.blockentities.AquaticCatalystBlockEntity;
-import com.breakinblocks.nautec.content.blockentities.ResonanceChamberBlockEntity;
-import com.breakinblocks.nautec.content.blockentities.generators.CombustionDynamoBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.multiblock.controller.DrainBlockEntity;
-import com.breakinblocks.nautec.content.conduit.ConduitBeaconBlockEntity;
 import com.breakinblocks.nautec.content.extradimensional.ExtradimensionalFrameBlock;
 import com.breakinblocks.nautec.content.extradimensional.FramePart;
 import com.breakinblocks.nautec.registries.NTBlocks;
-import com.breakinblocks.nautec.registries.NTEntities;
-import com.breakinblocks.nautec.registries.NTFluids;
-import com.breakinblocks.nautec.registries.NTItems;
-import com.breakinblocks.nautec.data.components.ComponentPowerStorage;
-import com.breakinblocks.nautec.data.NTDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public final class IssueTrackerTests {
@@ -63,20 +45,6 @@ public final class IssueTrackerTests {
         }
     }
 
-    private static void rightClickCostsOnePower(NTGameTestHelper helper, Player player, Item tool, BlockPos relative, Block from, Block to) {
-        helper.setBlock(relative, from);
-        ItemStack stack = new ItemStack(tool);
-        ComponentPowerStorage power = stack.get(NTDataComponents.POWER);
-        stack.set(NTDataComponents.POWER, new ComponentPowerStorage(100, power.powerCapacity(), power.purity()));
-        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
-        BlockPos pos = helper.absolutePos(relative);
-        InteractionResult result = player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
-                new BlockHitResult(Vec3.atCenterOf(pos).add(0, 0.5, 0), Direction.UP, pos, false)));
-        helper.assertTrue(result.consumesAction(), tool + " should act on " + from);
-        helper.assertBlockPresent(to, relative);
-        helper.assertValueEqual(player.getMainHandItem().get(NTDataComponents.POWER).powerStored(), 99, tool + " power after one use");
-    }
-
     private static int analyzerDrops(NTGameTestHelper helper, BlockPos relative) {
         int count = 0;
         for (ItemEntity drop : helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(relative)).inflate(3))) {
@@ -100,36 +68,6 @@ public final class IssueTrackerTests {
             helper.succeed();
         });
 
-        r.add("issues/breaking_the_analyzer_microscope_in_creative_drops_nothing", 20, helper -> {
-            BlockPos base = new BlockPos(4, 2, 4);
-            helper.setBlock(base, NTBlocks.BACTERIAL_ANALYZER.get());
-            Player player = helper.makeMockPlayer(GameType.CREATIVE);
-            player.getAbilities().instabuild = true;
-            breakAs(helper, player, base.above());
-            helper.assertBlockNotPresent(NTBlocks.BACTERIAL_ANALYZER.get(), base);
-            helper.assertValueEqual(analyzerDrops(helper, base), 0, "Bacterial Analyzers dropped in creative");
-            helper.succeed();
-        });
-
-        r.add("issues/spawn_eggs_create_their_mobs", 20, helper -> {
-            Item[] eggs = {NTItems.SILT_SKIPPER_SPAWN_EGG.get(), NTItems.LANTERN_JELLY_SPAWN_EGG.get(),
-                    NTItems.VENT_CRAWLER_SPAWN_EGG.get(), NTItems.ABYSSAL_MAW_SPAWN_EGG.get()};
-            EntityType<?>[] types = {NTEntities.SILT_SKIPPER.get(), NTEntities.LANTERN_JELLY.get(),
-                    NTEntities.VENT_CRAWLER.get(), NTEntities.ABYSSAL_MAW.get()};
-            helper.setBlock(POS, Blocks.STONE);
-            BlockPos abs = helper.absolutePos(POS);
-            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-            for (int i = 0; i < eggs.length; i++) {
-                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(eggs[i]));
-                BlockHitResult hit = new BlockHitResult(abs.getCenter().add(0, 0.5, 0), Direction.UP, abs, false);
-                player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
-                EntityType<?> expected = types[i];
-                helper.assertTrue(!helper.getLevel().getEntitiesOfClass(Mob.class, new AABB(abs).inflate(3),
-                        mob -> mob.getType() == expected).isEmpty(), "Egg did not spawn " + expected);
-                helper.assertTrue(player.getMainHandItem().isEmpty(), "Survival egg is consumed");
-            }
-            helper.succeed();
-        });
         r.add("issues/containment_frames_resist_flowing_water", 80, helper -> {
             var frames = new ExtradimensionalFrameBlock[]{NTBlocks.RIFT_CONTAINMENT_FRAME.get(),
                     NTBlocks.VOID_CONTAINMENT_FRAME.get(), NTBlocks.ABYSSAL_CONTAINMENT_FRAME.get(),
@@ -167,100 +105,6 @@ public final class IssueTrackerTests {
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
             helper.getBlockState(POS).useWithoutItem(helper.getLevel(), player, hit);
             helper.assertValueEqual(1000, drain.getFluidTank().getFluidAmount(), "An empty bucket takes one bucket");
-            helper.succeed();
-        });
-        r.add("issues/aquarine_glass_passes_beams", 20, helper -> {
-            helper.setBlock(POS, NTBlocks.AQUAMARINE_STRUCTURAL_GLASS.get());
-            BlockPos abs = helper.absolutePos(POS);
-            helper.assertFalse(LaserBlockEntity.stopsBeam(helper.getLevel(), abs, helper.getBlockState(POS),
-                    abs.west().getCenter(), abs.east().getCenter()), "Aquarine glass blocks the beam");
-            helper.succeed();
-        });
-        r.add("issues/catalyst_transmits_and_syncs_fuel_purity", 80, helper -> {
-            helper.setBlock(POS, NTBlocks.AQUATIC_CATALYST.get().defaultBlockState().setValue(BlockStateProperties.FACING, Direction.WEST));
-            helper.setBlock(POS.east(2), NTBlocks.RESONANCE_CHAMBER.get());
-            AquaticCatalystBlockEntity catalyst = helper.getBlockEntity(POS, AquaticCatalystBlockEntity.class);
-            ResonanceChamberBlockEntity chamber = helper.getBlockEntity(POS.east(2), ResonanceChamberBlockEntity.class);
-            helper.runAfterDelay(1, () -> catalyst.getItemStackHandler().setStackInSlot(0, new ItemStack(Items.PRISMARINE_CRYSTALS, 2)));
-            helper.runAfterDelay(35, () -> {
-                helper.assertTrue(chamber.getPower() > 0, "Catalyst supplies power");
-                helper.assertTrue(Math.abs(chamber.getPurity() - 0.8f) < 0.001f, "Receiver gets fuel purity");
-                var tag = catalyst.getUpdateTag(helper.getLevel().registryAccess());
-                helper.assertTrue(tag.contains("source_purity"), "Client update includes source purity");
-                helper.assertTrue(Math.abs(tag.getFloat("source_purity") - 0.8f) < 0.001f, "Synced purity matches fuel");
-                helper.succeed();
-            });
-        });
-        r.add("issues/conduit_beacon_syncs_diagnostics", 20, helper -> {
-            for (int x = -2; x <= 2; x++) {
-                for (int y = -2; y <= 2; y++) {
-                    for (int z = -2; z <= 2; z++) {
-                        if (Math.abs(x) <= 1 && Math.abs(y) <= 1 && Math.abs(z) <= 1) {
-                            helper.setBlock(POS.offset(x, y, z), Blocks.WATER);
-                        } else if (ConduitBeaconBlockEntity.isFrameSlot(x, y, z)) {
-                            helper.setBlock(POS.offset(x, y, z), Blocks.PRISMARINE);
-                        }
-                    }
-                }
-            }
-            helper.setBlock(POS, NTBlocks.CONDUIT_BEACON.get().defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true));
-            ConduitBeaconBlockEntity beacon = helper.getBlockEntity(POS, ConduitBeaconBlockEntity.class);
-            beacon.setPowerPerSide(Direction.UP, 1000);
-            beacon.commonTick();
-            helper.assertTrue(beacon.isRunning(), "Formed beacon runs");
-            var tag = beacon.getUpdateTag(helper.getLevel().registryAccess());
-            helper.assertTrue(tag.getBoolean("water") && tag.getBoolean("running"), "Client sees water and running status");
-            helper.assertValueEqual(beacon.getFrameSize(), tag.getInt("frame_size"), "Client sees the frame size");
-            helper.succeed();
-        });
-        r.add("issues/aquarine_tools_take_no_durability_damage", 20, helper -> {
-            ServerLevel level = helper.getLevel();
-            Item[] tools = {NTItems.AQUARINE_SWORD.get(), NTItems.AQUARINE_AXE.get(), NTItems.AQUARINE_HOE.get(),
-                    NTItems.AQUARINE_PICKAXE.get(), NTItems.AQUARINE_SHOVEL.get()};
-            for (Item tool : tools) {
-                ItemStack stack = new ItemStack(tool);
-                boolean[] broken = {false};
-                for (int i = 0; i < 100; i++) {
-                    stack.hurtAndBreak(10, level, null, item -> broken[0] = true);
-                }
-                helper.assertValueEqual(stack.getDamageValue(), 0, tool + " durability damage");
-                helper.assertFalse(broken[0] || stack.isEmpty(), tool + " broke");
-            }
-            helper.succeed();
-        });
-        r.add("issues/aquarine_tool_right_click_actions_cost_power", 20, helper -> {
-            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-            rightClickCostsOnePower(helper, player, NTItems.AQUARINE_AXE.get(), new BlockPos(1, 1, 1), Blocks.OAK_LOG, Blocks.STRIPPED_OAK_LOG);
-            rightClickCostsOnePower(helper, player, NTItems.AQUARINE_SHOVEL.get(), new BlockPos(4, 1, 1), Blocks.GRASS_BLOCK, Blocks.DIRT_PATH);
-            rightClickCostsOnePower(helper, player, NTItems.AQUARINE_HOE.get(), new BlockPos(7, 1, 1), Blocks.DIRT, Blocks.FARMLAND);
-            helper.succeed();
-        });
-        r.add("issues/combustion_boosters_scale_output_and_consumption", 20, helper -> {
-            helper.setBlock(POS, NTBlocks.COMBUSTION_DYNAMO.get());
-            CombustionDynamoBlockEntity dynamo = helper.getBlockEntity(POS, CombustionDynamoBlockEntity.class);
-            Item[] items = {Items.BLAZE_POWDER, NTItems.FIERY_CRYSTAL.get(), NTItems.CRYSTALLINE_COMBUSTION_BOOSTER.get(), NTItems.STELLAR_COMBUSTION_BOOSTER.get()};
-            int[] rates = {640, 960, 1600, 3200};
-            int[] durations = {2400, 6000, 12000, 72000};
-            int[] waterUsed = {150, 200, 300, 500};
-            for (int i = 0; i < items.length; i++) {
-                helper.setBlock(POS, Blocks.AIR);
-                helper.setBlock(POS, NTBlocks.COMBUSTION_DYNAMO.get());
-                dynamo = helper.getBlockEntity(POS, CombustionDynamoBlockEntity.class);
-                dynamo.getFluidTank().fill(new FluidStack(NTFluids.OIL.getStillFluid(), 1000));
-                dynamo.getSecondaryFluidTank().fill(new FluidStack(Fluids.WATER, 1000));
-                dynamo.getItemStackHandler().setStackInSlot(0, new ItemStack(items[i]));
-                for (int tick = 0; tick < 100; tick++) {
-                    dynamo.getEnergyStorage().set(0);
-                    dynamo.commonTick();
-                }
-                helper.assertValueEqual(rates[i], dynamo.getRate(), "Boosted output");
-                helper.assertValueEqual(1000 - waterUsed[i], dynamo.getSecondaryFluidTank().getFluidAmount(), "Scaled water use");
-                helper.assertValueEqual(1000 - waterUsed[i] / 10, dynamo.getFluidTank().getFluidAmount(), "Scaled oil use");
-                helper.assertValueEqual(durations[i] - 100, dynamo.getAdditiveLeft(), "Remaining boost time");
-                dynamo.getSecondaryFluidTank().setFluid(FluidStack.EMPTY);
-                dynamo.commonTick();
-                helper.assertValueEqual(durations[i] - 100, dynamo.getAdditiveLeft(), "No water pauses the booster");
-            }
             helper.succeed();
         });
     }

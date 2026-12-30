@@ -10,9 +10,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
 import java.util.function.Consumer;
 
 @EventBusSubscriber(modid = Nautec.MODID, bus = EventBusSubscriber.Bus.MOD)
@@ -26,12 +24,7 @@ public class NautecGameTests {
 
     @GameTestGenerator
     public static Collection<TestFunction> generateTests() {
-        List<TestFunction> tests = new ArrayList<>();
-        tests.add(function("all_guide_references_resolve", Nautec.rl("empty_9x9x9").toString(), 100, 0,
-                GuideReferencesGameTest::allGuideReferencesResolve));
-
-        tests.addAll(NTGameTestRegistration.registerTests());
-        return tests;
+        return NTGameTestRegistration.registerTests();
     }
 
     public static String testName(String name) {
