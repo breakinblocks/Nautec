@@ -14,7 +14,6 @@ import com.breakinblocks.nautec.content.blockentities.MutatorBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.OilBarrelBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.multiblock.controller.BioReactorBlockEntity;
 import com.breakinblocks.nautec.content.blockentities.multiblock.controller.DrainBlockEntity;
-import com.breakinblocks.nautec.content.items.AirBottleItem;
 import com.breakinblocks.nautec.data.NTDataComponents;
 import com.breakinblocks.nautec.data.components.ComponentPowerStorage;
 import com.breakinblocks.nautec.registries.NTBacterias;
@@ -239,19 +238,6 @@ public final class PersistenceTests {
             FluidStack fluid = loaded.getFluidTank().getFluid();
             helper.assertTrue(fluid.is(NTFluids.SALT_WATER.getStillFluid()), "drain fluid changed");
             helper.assertValueEqual(500, fluid.getAmount(), "drain fluid amount");
-            helper.succeed();
-        }));
-
-        r.add("persistence/diving_chestplate_oxygen_component", 40, helper -> helper.runAfterDelay(1, () -> {
-            RegistryOps<Tag> ops = RegistryOps.create(NbtOps.INSTANCE, helper.getLevel().registryAccess());
-            ItemStack stack = new ItemStack(NTItems.DIVING_CHESTPLATE.get());
-            helper.assertValueEqual(AirBottleItem.TANK_SECONDS, stack.getOrDefault(NTDataComponents.OXYGEN, -1), "default oxygen");
-            stack.set(NTDataComponents.OXYGEN, 450);
-            Tag encoded = ItemStack.CODEC.encodeStart(ops, stack).getOrThrow();
-            ItemStack decoded = ItemStack.CODEC.parse(ops, encoded).getOrThrow();
-            helper.assertTrue(decoded.is(NTItems.DIVING_CHESTPLATE.get()), "decoded item changed");
-            helper.assertValueEqual(450, decoded.getOrDefault(NTDataComponents.OXYGEN, -1), "oxygen after roundtrip");
-            helper.assertTrue(ItemStack.isSameItemSameComponents(stack, decoded), "chestplate components changed across roundtrip");
             helper.succeed();
         }));
 

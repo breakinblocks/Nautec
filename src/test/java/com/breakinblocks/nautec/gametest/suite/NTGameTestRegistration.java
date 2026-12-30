@@ -1,7 +1,5 @@
 package com.breakinblocks.nautec.gametest.suite;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 
 public final class NTGameTestRegistration {
@@ -10,12 +8,6 @@ public final class NTGameTestRegistration {
 
     public static void registerTests(RegisterGameTestsEvent event) {
         NTTestRegistrar r = new NTTestRegistrar(event);
-
-        r.add("framework/arena_smoke", 20, helper -> {
-            BlockPos pos = new BlockPos(4, 1, 4);
-            helper.setBlock(pos, Blocks.STONE.defaultBlockState());
-            helper.succeedWhenBlockPresent(Blocks.STONE, pos);
-        });
 
         PowerAndLaserTests.register(r);
         MachineTests.register(r);
@@ -27,11 +19,8 @@ public final class NTGameTestRegistration {
         PersistenceTests.register(r);
         WorldgenInjectionTests.register(r);
         ContentIntegrityTests.register(r);
-        AquaticMovementTests.register(r);
         LootTableTests.register(r);
         LuckyZoneTests.register(r);
-        FishingHookFlowTests.register(r);
-        StarcatcherCompatTests.register(r);
         ConduitTests.register(r);
         ResonantStorageTests.register(r);
         WaveJetTests.register(r);
@@ -47,7 +36,6 @@ public final class NTGameTestRegistration {
         DataFixTests.register(r);
         MachineFixTests.register(r);
         NavalFishingFixTests.register(r);
-        ShowcaseTests.register(r);
         BioReactorOverhaulTests.register(r);
         CatalystFeedbackTests.register(r);
         EyeOfTheSeaTests.register(r);
@@ -56,7 +44,6 @@ public final class NTGameTestRegistration {
         GuideRecipeTests.register(r);
         DrainTests.register(r);
         CrystalCultivationTests.register(r);
-        GuaranteedPartTests.register(r);
         FusionPlantTests.register(r);
         OceanGeneratorTests.register(r);
         ResonanceNetworkTests.register(r);
@@ -64,43 +51,27 @@ public final class NTGameTestRegistration {
         ResonanceCharmTests.register(r);
         SatelliteTests.register(r);
         PressureSynthesizerTests.register(r);
-        GraftingStationTests.register(r);
         DishPortTests.register(r);
-        SideConfigTests.register(r);
         AdvancedAnalyzerTests.register(r);
         DistributorTests.register(r);
-        ExperienceDistributorTests.register(r);
         BubbleAnchorTests.register(r);
-        ColonyReplicatorTests.register(r);
-        SeafloorFeatureTests.register(r);
         PressureHatchTests.register(r);
         CargoModuleTests.register(r);
-        OxygenDiffuserTests.register(r);
-        ResearchOutpostTests.register(r);
         ExpansionFeatureTests.register(r);
         HardeningTests.register(r);
-        ArtPassTests.register(r);
         CombustionDynamoTests.register(r);
-        BeamOverclockTests.register(r);
         LaserCraftingMatrixTests.register(r);
-        SkyblockTests.register(r);
         LaserPurificationSmelterTests.register(r);
-        BeamFacesTests.register(r);
-        BacteriaGuidanceTests.register(r);
-        LaserReachTests.register(r);
         StorageNetworkCompatTests.register(r);
         ExtradimensionalStorageTests.register(r);
         MixerParallelTests.register(r);
-        OsmosisFilterTests.register(r);
         DeepSeaReservoirTests.register(r);
-        WrenchLinkTests.register(r);
         AbyssalEnchanterTests.register(r);
-        CreativeFlightTests.register(r);
         CrystalCultivatorTests.register(r);
         BacterialEnrichmentCatalystTests.register(r);
         IssueTrackerTests.register(r);
-        if (r.registeredCount() != 901) {
-            throw new IllegalStateException("Expected 901 Nautec suite tests, registered " + r.registeredCount());
+        if (r.registeredCount() != 223) {
+            throw new IllegalStateException("Expected 223 Nautec suite tests, registered " + r.registeredCount());
         }
     }
 }

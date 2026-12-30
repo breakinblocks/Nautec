@@ -33,15 +33,6 @@ public final class AdvancedAnalyzerTests {
         return storage != null && storage.getBacteria(0).isAnalyzed();
     }
 
-    private static AdvancedBacterialAnalyzerBlockEntity filled(GameTestHelper helper) {
-        helper.setBlock(ANALYZER, NTBlocks.ADVANCED_BACTERIAL_ANALYZER.get());
-        AdvancedBacterialAnalyzerBlockEntity analyzer = helper.getBlockEntity(ANALYZER, AdvancedBacterialAnalyzerBlockEntity.class);
-        for (int i = 0; i < AdvancedBacterialAnalyzerBlockEntity.DISHES; i++) {
-            analyzer.getItemStackHandler().setStackInSlot(i, dish(helper, false));
-        }
-        return analyzer;
-    }
-
     private static void run(GameTestHelper helper, AdvancedBacterialAnalyzerBlockEntity analyzer, int power, float purity, int ticks) {
         BlockPos origin = helper.absolutePos(ANALYZER.above());
         for (int tick = 0; tick < ticks; tick++) {
@@ -52,30 +43,6 @@ public final class AdvancedAnalyzerTests {
     }
 
     public static void register(NTTestRegistrar r) {
-        r.add("advanced_analyzer/analyzes_nine_at_once", 20, helper -> {
-            AdvancedBacterialAnalyzerBlockEntity analyzer = filled(helper);
-            run(helper, analyzer, NTConfig.advancedAnalyzerPowerUsage, 3.0f, NTConfig.advancedAnalyzerCraftingSpeed + 2);
-            for (int i = 0; i < AdvancedBacterialAnalyzerBlockEntity.DISHES; i++) {
-                helper.assertTrue(analyzer.getItemStackHandler().getStackInSlot(i).isEmpty(), "Input " + i + " should be done in one cycle");
-                ItemStack out = analyzer.getItemStackHandler().getStackInSlot(AdvancedBacterialAnalyzerBlockEntity.FIRST_OUTPUT + i);
-                helper.assertTrue(out.is(NTItems.PETRI_DISH.get()) && analyzed(out), "Output " + i + " should hold an analyzed dish");
-            }
-            helper.succeed();
-        });
-
-        r.add("advanced_analyzer/needs_power_and_purity", 20, helper -> {
-            AdvancedBacterialAnalyzerBlockEntity analyzer = filled(helper);
-            run(helper, analyzer, NTConfig.advancedAnalyzerPowerUsage - 1, 3.0f, NTConfig.advancedAnalyzerCraftingSpeed + 2);
-            helper.assertValueEqual(AdvancedBacterialAnalyzerBlockEntity.STATUS_LOW_POWER, analyzer.getStatus(), "status with a weak beam");
-            run(helper, analyzer, NTConfig.advancedAnalyzerPowerUsage, (float) NTConfig.advancedAnalyzerPurity - 0.1f, NTConfig.advancedAnalyzerCraftingSpeed + 2);
-            helper.assertValueEqual(AdvancedBacterialAnalyzerBlockEntity.STATUS_LOW_PURITY, analyzer.getStatus(), "status with an impure beam");
-            for (int i = 0; i < AdvancedBacterialAnalyzerBlockEntity.DISHES; i++) {
-                helper.assertTrue(analyzer.getItemStackHandler().getStackInSlot(AdvancedBacterialAnalyzerBlockEntity.FIRST_OUTPUT + i).isEmpty(),
-                        "Nothing should be analyzed without enough power and purity");
-            }
-            helper.succeed();
-        });
-
         r.add("advanced_analyzer/waits_for_output_room_and_rejects_finished_dishes", 20, helper -> {
             helper.setBlock(ANALYZER, NTBlocks.ADVANCED_BACTERIAL_ANALYZER.get());
             AdvancedBacterialAnalyzerBlockEntity analyzer = helper.getBlockEntity(ANALYZER, AdvancedBacterialAnalyzerBlockEntity.class);

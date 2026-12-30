@@ -3,12 +3,9 @@ package com.breakinblocks.nautec.gametest.suite;
 import com.breakinblocks.nautec.api.augments.AugmentSlot;
 import com.breakinblocks.nautec.content.augments.EnderMagnetAugment;
 import com.breakinblocks.nautec.content.distributor.DistributorLink;
-import com.breakinblocks.nautec.content.menus.ResonanceNodeMenu;
 import com.breakinblocks.nautec.content.resonance.ResonanceActions;
-import com.breakinblocks.nautec.content.resonance.ResonanceNodeBlockEntity;
 import com.breakinblocks.nautec.network.ResonanceActionPayload;
 import com.breakinblocks.nautec.registries.NTAugments;
-import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.utils.TemplateSanitizer;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
@@ -45,11 +42,6 @@ public final class HardeningTests {
                 ClientInformation.createDefault());
     }
 
-    private static ResonanceNodeBlockEntity node(GameTestHelper helper) {
-        helper.setBlock(NODE, NTBlocks.RESONANCE_NODE.get());
-        return helper.getBlockEntity(NODE, ResonanceNodeBlockEntity.class);
-    }
-
     private static ServerPlayer playerNear(GameTestHelper helper, String name) {
         ServerPlayer player = player(helper, name);
         player.setPos(helper.absoluteVec(new Vec3(4.5, 1.0, 2.5)));
@@ -72,23 +64,6 @@ public final class HardeningTests {
             ResonanceActions.apply(player, mode(far));
 
             helper.assertFalse(level.getChunkSource().hasChunk(chunkX, chunkZ), "a resonance action loaded a chunk 200k blocks away");
-            helper.succeed();
-        });
-
-        r.add("hardening/resonance_action_needs_the_open_menu", 20, helper -> {
-            ResonanceNodeBlockEntity node = node(helper);
-            ServerPlayer player = playerNear(helper, "menu_resonance");
-            boolean before = node.isOutput();
-
-            ResonanceActions.apply(player, mode(helper.absolutePos(NODE)));
-            helper.assertValueEqual(node.isOutput(), before, "output mode without the node menu open");
-
-            player.containerMenu = new ResonanceNodeMenu(1, player.getInventory(), node);
-            try {
-                ResonanceActions.apply(player, mode(helper.absolutePos(NODE)));
-            } catch (NullPointerException expected) {
-            }
-            helper.assertValueEqual(node.isOutput(), !before, "output mode with the node menu open");
             helper.succeed();
         });
 

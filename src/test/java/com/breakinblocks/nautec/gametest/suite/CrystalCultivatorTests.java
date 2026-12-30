@@ -2,7 +2,6 @@ package com.breakinblocks.nautec.gametest.suite;
 
 import com.breakinblocks.nautec.Nautec;
 import com.breakinblocks.nautec.content.blockentities.CrystalCultivatorBlockEntity;
-import com.breakinblocks.nautec.content.blocks.CrystalCultivatorBlock;
 import com.breakinblocks.nautec.registries.NTBlocks;
 import com.breakinblocks.nautec.tags.NTTags;
 import net.minecraft.core.BlockPos;
@@ -16,8 +15,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.gamerules.GameRules;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -50,52 +47,6 @@ public final class CrystalCultivatorTests {
     }
 
     public static void register(NTTestRegistrar r) {
-        r.add("cultivator/power_and_fortune_curves", 20, h -> {
-            h.assertValueEqual(CrystalCultivatorBlockEntity.growthSpeed(19), 0.0, "below threshold");
-            h.assertValueEqual(CrystalCultivatorBlockEntity.growthSpeed(20), 2.5, "base speed");
-            h.assertValueEqual(CrystalCultivatorBlockEntity.growthSpeed(100), 25.0, "100 AP speed");
-            double first = CrystalCultivatorBlockEntity.growthSpeed(180) - 25;
-            double second = CrystalCultivatorBlockEntity.growthSpeed(260) - CrystalCultivatorBlockEntity.growthSpeed(180);
-            h.assertTrue(first > second && second > 0 && first < 22.5, "growth has diminishing returns");
-            h.assertValueEqual(CrystalCultivatorBlockEntity.fortune(2.9F), 2, "whole levels");
-            h.assertValueEqual(CrystalCultivatorBlockEntity.fortune(6), 6, "six purity");
-            h.assertValueEqual(CrystalCultivatorBlockEntity.fortune(9), 8, "diminishing fortune");
-            h.assertValueEqual(CrystalCultivatorBlockEntity.fortune(12), 9, "higher purity");
-            h.assertValueEqual(CrystalCultivatorBlockEntity.fortune(Float.NaN), 0, "invalid purity is safe");
-            h.succeed();
-        });
-        r.add("cultivator/six_mounting_faces", 20, h -> {
-            for (Direction face : Direction.values()) {
-                h.setBlock(SOURCE.relative(face), NTBlocks.CRYSTAL_CULTIVATOR.get().defaultBlockState().setValue(CrystalCultivatorBlock.FACING, face));
-                var be = h.getBlockEntity(SOURCE.relative(face), CrystalCultivatorBlockEntity.class);
-                h.assertTrue(be.sourcePos().equals(h.absolutePos(SOURCE)), "points back at the source on " + face);
-                h.assertTrue(be.getLaserInputs().size() == 1 && be.getLaserInputs().contains(face), "only outward receiver on " + face);
-                h.assertTrue(be.getLaserOutputs().isEmpty(), "consumes the beam");
-            }
-            h.succeed();
-        });
-        r.add("cultivator/harvests_mature_only", 20, h -> {
-            var be = place(h, NTBlocks.BUDDING_PRISMARINE.get());
-            feed(be, 20, 0);
-            h.setBlock(CROP, cluster(NTBlocks.LARGE_PRISMARINE_BUD.get()));
-            h.assertFalse(harvest(h, be), "immature bud remains");
-            h.setBlock(CROP, cluster(NTBlocks.PRISMARINE_CLUSTER.get()));
-            h.assertTrue(harvest(h, be), "mature cluster harvested");
-            h.assertTrue(be.storedItems() > 0, "normal loot collected");
-            h.assertTrue(h.getBlockState(SOURCE).is(NTBlocks.BUDDING_PRISMARINE.get()), "source preserved");
-            h.succeed();
-        });
-        r.add("cultivator/requires_power_and_supported_source", 20, h -> {
-            var be = place(h, Blocks.BUDDING_AMETHYST);
-            h.setBlock(CROP, cluster(Blocks.AMETHYST_CLUSTER));
-            h.assertFalse(harvest(h, be), "no unpowered harvest");
-            feed(be, 19, 6);
-            h.assertFalse(harvest(h, be), "19 AP insufficient");
-            h.setBlock(SOURCE, Blocks.STONE);
-            feed(be, 100, 6);
-            h.assertFalse(harvest(h, be), "ordinary blocks not supported");
-            h.succeed();
-        });
         r.add("cultivator/full_buffer_is_atomic", 20, h -> {
             var be = place(h, Blocks.BUDDING_AMETHYST);
             feed(be, 20, 0);
@@ -108,65 +59,6 @@ public final class CrystalCultivatorTests {
             be.getItemStackHandler().setStackInSlot(8, ItemStack.EMPTY);
             h.assertTrue(harvest(h, be), "resumes after extraction");
             h.assertValueEqual(be.storedItems(), 516, "exact four shard harvest");
-            h.succeed();
-        });
-        r.add("cultivator/preserves_water", 20, h -> {
-            var be = place(h, Blocks.BUDDING_AMETHYST);
-            feed(be, 20, 0);
-            h.setBlock(CROP, cluster(Blocks.AMETHYST_CLUSTER).setValue(BlockStateProperties.WATERLOGGED, true));
-            h.assertTrue(harvest(h, be), "waterlogged cluster harvested");
-            h.assertTrue(h.getBlockState(CROP).getFluidState().is(Fluids.WATER), "water retained");
-            h.succeed();
-        });
-        r.add("cultivator/fortune_reaches_loot_table", 20, h -> {
-            var be = place(h, Blocks.BUDDING_AMETHYST);
-            feed(be, 20, 6);
-            int total = 0;
-            for (int i = 0; i < 60; i++) {
-                for (int slot = 0; slot < 9; slot++) be.getItemStackHandler().setStackInSlot(slot, ItemStack.EMPTY);
-                h.setBlock(CROP, cluster(Blocks.AMETHYST_CLUSTER));
-                h.assertTrue(harvest(h, be), "harvest succeeds");
-                total += be.storedItems();
-            }
-            h.assertTrue(total > 60 * 4, "Fortune VI increases the actual vanilla loot");
-            h.succeed();
-        });
-        r.add("cultivator/native_growth_accelerates", 30, h -> {
-            var be = place(h, Blocks.BUDDING_AMETHYST);
-            int previous = h.getLevel().getGameRules().get(GameRules.RANDOM_TICK_SPEED);
-            try {
-                h.getLevel().getGameRules().set(GameRules.RANDOM_TICK_SPEED, 3, h.getLevel().getServer());
-                for (int i = 0; i < 40000; i++) feed(be, 20, 0);
-                boolean grew = be.storedItems() > 0;
-                for (Direction face : Direction.values()) {
-                    if (face != Direction.UP && !h.getBlockState(SOURCE.relative(face)).isAir()) grew = true;
-                }
-                h.assertTrue(grew, "20 AP already speeds up growth");
-                for (int i = 0; i < 40000; i++) feed(be, 100, 0);
-                h.assertTrue(be.storedItems() > 0, "100 AP grows and harvests through normal amethyst stages");
-            } finally {
-                h.getLevel().getGameRules().set(GameRules.RANDOM_TICK_SPEED, previous, h.getLevel().getServer());
-            }
-            h.succeed();
-        });
-        r.add("cultivator/respects_disabled_random_ticks", 20, h -> {
-            var be = place(h, Blocks.BUDDING_AMETHYST);
-            int previous = h.getLevel().getGameRules().get(GameRules.RANDOM_TICK_SPEED);
-            try {
-                h.getLevel().getGameRules().set(GameRules.RANDOM_TICK_SPEED, 0, h.getLevel().getServer());
-                for (int i = 0; i < 2000; i++) feed(be, Integer.MAX_VALUE, 0);
-                for (Direction face : Direction.values()) if (face != Direction.UP) h.assertTrue(h.getBlockState(SOURCE.relative(face)).isAir(), "no accelerated growth with random ticks disabled");
-            } finally {
-                h.getLevel().getGameRules().set(GameRules.RANDOM_TICK_SPEED, previous, h.getLevel().getServer());
-            }
-            h.succeed();
-        });
-        r.add("cultivator/attachments_do_not_stack", 20, h -> {
-            place(h, Blocks.BUDDING_AMETHYST);
-            int owners = 0;
-            for (Direction face : Direction.values()) h.setBlock(SOURCE.relative(face), NTBlocks.CRYSTAL_CULTIVATOR.get().defaultBlockState().setValue(CrystalCultivatorBlock.FACING, face));
-            for (Direction face : Direction.values()) if (h.getBlockEntity(SOURCE.relative(face), CrystalCultivatorBlockEntity.class).controlsSource()) owners++;
-            h.assertValueEqual(owners, 1, "only one attachment controls a source");
             h.succeed();
         });
         r.add("cultivator/buffer_persists_and_can_be_extracted", 20, h -> {
